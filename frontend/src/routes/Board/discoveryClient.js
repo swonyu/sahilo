@@ -8,12 +8,15 @@ const SEEDS = [
     ['movie', 'tt0108052'], ['series', 'tt0141842'], ['series', 'tt2560140', true],
     ['movie', 'tt0050083'], ['series', 'tt0108778'], ['series', 'tt0388629', true],
 ];
-const FIELDS = ['id', 'type', 'name', 'description', 'background', 'logo', 'poster', 'releaseInfo', 'runtime', 'imdbRating', 'links'];
+const FIELDS = ['id', 'type', 'name', 'description', 'releaseInfo', 'runtime', 'imdbRating', 'links'];
 const normalizeMeta = (meta, seed) => {
     if (!meta || meta.id !== seed[1] || meta.type !== seed[0] || typeof meta.name !== 'string') return null;
     const item = Object.fromEntries(FIELDS.map((field) => [field,
         field === 'links' ? (Array.isArray(meta.links) ? meta.links.filter((link) => link && typeof link === 'object') : [])
             : (typeof meta[field] === 'string' || typeof meta[field] === 'number' ? meta[field] : null)]));
+    for (const field of ['background', 'logo', 'poster']) {
+        item[field] = typeof meta[field] === 'string' ? meta[field].trim() || null : null;
+    }
     item.posterShape = 'poster';
     item.genres = (Array.isArray(meta.genres) ? meta.genres : []).filter((value) => typeof value === 'string' && value.length <= 60).slice(0, 12);
     item.streamioAnime = seed[2] === true;

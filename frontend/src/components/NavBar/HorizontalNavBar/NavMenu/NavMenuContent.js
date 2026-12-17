@@ -21,6 +21,7 @@ const styles = require('./styles');
 const { servicesCopy } = require('stremio/routes/StreamingServices/servicesCopy');
 const { default: useWorkspaceAccess } = require('stremio/common/useWorkspaceAccess');
 const websiteAvatar = require('stremio/common/websiteAvatar');
+const { cinemaActive } = require('stremio/common/remoteSources');
 const { isWebsiteAccount } = require('stremio/core/accountStorage');
 const { canAccessAddons } = require('stremio/common/addonsAccess');
 
@@ -31,6 +32,7 @@ const NavMenuContent = ({ onClick, onAccountRequested }) => {
     const core = useCore();
     const profile = useProfile();
     const workspace = useWorkspaceAccess();
+    const showReading = workspace && !cinemaActive();
     const showAddons = canAccessAddons({ websiteAccount: isWebsiteAccount(), workspaceAccess: workspace });
     const streamingServer = useStreamingServer();
     const { handlePlayUrl } = usePlayUrl();
@@ -127,10 +129,10 @@ const NavMenuContent = ({ onClick, onAccountRequested }) => {
                 <Button className={styles['nav-menu-option-container']} href={'#/services'} title={servicesCopy(i18n.language).title}>
                     <div className={styles['nav-menu-option-label']}>{servicesCopy(i18n.language).title}</div>
                 </Button>
-                {workspace ? <Button className={styles['nav-menu-option-container']} href={'#/books'} title={copy.books}>
+                {showReading ? <Button className={styles['nav-menu-option-container']} href={'#/books'} title={copy.books}>
                     <div className={styles['nav-menu-option-label']}>{copy.books}</div>
                 </Button> : null}
-                {workspace ? <Button className={styles['nav-menu-option-container']} href={'#/manga'} title={copy.manga}>
+                {showReading ? <Button className={styles['nav-menu-option-container']} href={'#/manga'} title={copy.manga}>
                     <div className={styles['nav-menu-option-label']}>{copy.manga}</div>
                 </Button> : null}
                 <Button className={styles['nav-menu-option-container']} href={'#/calendar'} title={t('Calendar')}>

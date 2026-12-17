@@ -12,6 +12,7 @@ import FeedbackDialog from './FeedbackDialog';
 import { servicesCopy } from 'stremio/routes/StreamingServices/servicesCopy';
 import useWorkspaceAccess from 'stremio/common/useWorkspaceAccess';
 import { getVisibleNavigationTabs } from 'stremio/common/addonsAccess';
+import { cinemaActive } from 'stremio/common/remoteSources';
 import { isWebsiteAccount } from 'stremio/core/accountStorage';
 import { watchViewportFocus } from './viewportFocusRecovery';
 
@@ -56,7 +57,8 @@ const MainNavBars = memo(({ className, route, query, children }: Props) => {
     useVerticalNavGamepadNavigation(navRef, navRoute);
     const serviceText = servicesCopy(i18n.language);
     const isArabic = i18n.language?.startsWith('ar');
-    const tabs = TABS.map((tab) => {
+    const availableTabs = cinemaActive() ? TABS.filter(({ id }) => id !== 'books' && id !== 'manga') : TABS;
+    const tabs = availableTabs.map((tab) => {
         if (tab.id === 'board') {
             return { ...tab, label: isArabic ? 'الرئيسية' : 'Home', description: isArabic ? 'متابعة واقتراحات' : 'Continue & picks' };
         }

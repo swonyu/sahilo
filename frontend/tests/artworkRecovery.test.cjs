@@ -142,12 +142,13 @@ test('Image exhausts distinct declared candidates in order before the neutral fa
     assert.match(text(h.tree), /Artwork unavailable/);
 });
 
-test('missing or blank primary artwork uses the declared alternate without an empty URL request', () => {
+test('missing or invalid primary artwork uses the alternate without the primary srcSet', () => {
     const { imageHarness } = fixture();
-    for (const src of [undefined, '', '   ']) {
-        const h = imageHarness({ src, fallbackSources: [background], renderFallback: missing });
+    for (const src of [undefined, '', '   ', 42, { url: poster }]) {
+        const h = imageHarness({ src, srcSet: poster + ' 2x', fallbackSources: [background], renderFallback: missing });
         assert.equal(h.tree.type, 'img');
         assert.equal(h.tree.props.src, background);
+        assert.equal(h.tree.props.srcSet, undefined);
         h.fail(); assert.equal(h.tree.type, 'span');
     }
     const absent = imageHarness({ src: '', fallbackSources: [null, undefined, ''], renderFallback: missing });
@@ -312,6 +313,18 @@ test('Home backdrop failures use the same title poster and preserve carousel ima
     assert.equal(h.tree.props.title, 'Illustrated placeholder');
     assert.equal(tree.props['aria-roledescription'], 'carousel');
     assert.equal(find(tree, (child) => child.type === 'h2' && text(child) === 'Featured title').length, 1);
+});
+
+test('Home keeps the title and details link when no featured artwork is available', () => {
+    const f = fixture(), BoardHero = f.load('routes/Board/BoardHero.js');
+    const item = featuredTitle({ poster: null, background: null, logo: null });
+    const tree = f.componentHarness(BoardHero, { items: [item], preserveOrder: true }).tree;
+    assert.equal(tree.props['aria-roledescription'], 'carousel');
+    assert.equal(find(tree, (node) => node.type === 'h2' && text(node) === item.name).length, 1);
+    assert.equal(find(tree, (node) => node.props?.href === '#/detail/movie/fixture%3Afeatured').length, 1);
+    const art = f.imageHarness(artworkNode(tree, 'backdrop').props).tree;
+    assert.equal(art.props.title, 'Illustrated placeholder');
+    assert.match(art.props.style.background, /\/books-assets\/illustrations\/[a-z-]+\.webp/);
 });
 
 test('a corrected Home logo URL retries for the same title without duplicating the accessible heading', () => {

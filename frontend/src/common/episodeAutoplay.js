@@ -61,10 +61,13 @@ const isReadyAutomaticSource = (stream, pageOrigin = typeof window === 'object' 
     if (url.protocol !== 'https:' && !local || url.username || url.password) return false;
     const label = typeof stream.name === 'string' ? stream.name : '';
     if (/\b(?:uncached|downloading|download|queued|error|failed)\b/i.test(label)) return false;
-    if (/\[(?:TB|RD|AD|PM|DL)(?:\+|\s*[^\]]*)?\]/i.test(label)
-        && !/\[(?:TB|RD|AD|PM|DL)\+\]/i.test(label)) return false;
-    // A Torrentio resolver without a cache marker may enqueue content; do not auto-open it.
-    if (url.hostname === 'torrentio.strem.fun' && !/\[(?:TB|RD|AD|PM|DL)\+\]/i.test(label)) return false;
+    const cached = /\[(?:TB|RD|AD|PM|DL)\+\]/i.test(label);
+    if (/\[(?:TB|RD|AD|PM|DL)(?:\+|\s*[^\]]*)?\]/i.test(label) && !cached) return false;
+    // Torrentio can return a direct URL on a different host. Require the same
+    // cache marker before automatic selection, leaving manual selection intact.
+    const torrentio = url.hostname === 'torrentio.strem.fun' || /\btorrentio\b/i.test(label)
+        || (typeof stream.addonName === 'string' && /\btorrentio\b/i.test(stream.addonName));
+    if (torrentio && !cached) return false;
     const path = stream.deepLinks?.player?.replace(/^#/, '');
     return typeof path === 'string' && /^\/player\//.test(path) && !/[\\\r\n]/.test(path);
 };

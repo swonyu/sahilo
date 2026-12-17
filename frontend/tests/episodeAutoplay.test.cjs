@@ -53,6 +53,14 @@ test('uncached, raw torrents, queue placeholders, external apps and unsafe route
     }
     assert.equal(policy.isReadyAutomaticSource(source('cached')), true);
 });
+test('a third-party URL from Torrentio still needs a cached marker for episode autoplay', () => {
+    const unmarked = source('direct', '1080p H264 AAC', { addonName: 'Torrentio' });
+    assert.equal(policy.isReadyAutomaticSource(unmarked), false);
+    assert.equal(policy.isReadyAutomaticSource(source('direct', 'Torrentio 1080p')), false);
+    assert.equal(policy.isReadyAutomaticSource({ ...unmarked, name: '[TB+] 1080p' }), true);
+    assert.equal(policy.isReadyAutomaticSource({ ...unmarked, addonName: 'Public Domain Movies' }), true);
+});
+
 test('capability probe accepts only browser responses and handles absent/throwing media support', () => {
     assert.equal(policy.getBrowserPlaybackCapabilities({ canPlayType: () => 'probably' }).hevc, true);
     assert.equal(policy.getBrowserPlaybackCapabilities({ canPlayType: () => '' }).hevc, false);

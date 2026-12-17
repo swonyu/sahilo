@@ -1,7 +1,8 @@
 // Streamio Local setup additions, 2026. GPL-2.0; see frontend/LICENSE.md.
 const SETUP_ERROR = 'Your viewing setup could not be loaded. Retry to load your configured add-ons.';
+const { CinemaSetupError, CinemaProfileError, checkCinemaProfile, isCoreDefault, validManifest } = require('./cinemaProfile');
 const { queueSettingsUpdate } = require('./settingsUpdates');
-const { isStandaloneConfig, configureRemoteSources } = require('../common/remoteSources');
+const { isStandaloneConfig, configureRemoteSources, cinemaActive } = require('../common/remoteSources');
 const { withOfficialCatalogCapabilities } = require('./officialCatalogCapabilities');
 
 const normalizedUrl = (value, origin) => {
@@ -52,38 +53,11 @@ const manifestSignature = (manifest) => JSON.stringify({
         name: catalog.name ?? null, extra: catalogExtraSignature(catalog) })),
 });
 
-const stringList = (value) => Array.isArray(value) && value.every((item) => typeof item === 'string');
-// Validate the fields used by the core's chosen extra representation before any
-// profile dispatch. Invalid modern entries can otherwise silently become legacy
-// empty capabilities in the core and cause repeated reinstalls.
-const validCatalogExtra = (catalog) => {
-    if (catalog.extra !== undefined && catalog.extra !== null) {
-        return Array.isArray(catalog.extra) && catalog.extra.every((extra) =>
-            extra && typeof extra === 'object' && !Array.isArray(extra) && typeof extra.name === 'string'
-            && (extra.isRequired === undefined || typeof extra.isRequired === 'boolean')
-            && (extra.options === undefined || extra.options === null || stringList(extra.options))
-            && (extra.optionsLimit === undefined || (Number.isInteger(extra.optionsLimit)
-                && extra.optionsLimit >= 0 && extra.optionsLimit <= 0xffffffff)));
-    }
-    return (catalog.extraRequired === undefined || stringList(catalog.extraRequired))
-        && (catalog.extraSupported === undefined || stringList(catalog.extraSupported));
-};
 const normalizeDescriptors = (descriptors, origin) => {
     if (!Array.isArray(descriptors) || descriptors.length > 100) throw new Error(SETUP_ERROR);
     const unique = new Map();
     for (const addon of descriptors) {
-        const manifest = addon?.manifest;
-        if (!manifest || typeof manifest.id !== 'string' || !manifest.id
-            || typeof manifest.version !== 'string' || !manifest.version || !stringList(manifest.types)
-            || (manifest.catalogs !== undefined && (!Array.isArray(manifest.catalogs) || manifest.catalogs.some((catalog) =>
-                !catalog || typeof catalog.id !== 'string' || typeof catalog.type !== 'string' || !validCatalogExtra(catalog))))
-            || (manifest.idPrefixes !== undefined && manifest.idPrefixes !== null && !stringList(manifest.idPrefixes))
-            || (manifest.resources !== undefined && (!Array.isArray(manifest.resources) || manifest.resources.some((resource) =>
-                typeof resource !== 'string' && (!resource || typeof resource.name !== 'string'
-                    || (resource.types !== undefined && resource.types !== null && !stringList(resource.types))
-                    || (resource.idPrefixes !== undefined && resource.idPrefixes !== null && !stringList(resource.idPrefixes))))))) {
-            throw new Error(SETUP_ERROR);
-        }
+        if (!validManifest(addon?.manifest)) throw new Error(SETUP_ERROR);
         const transportUrl = normalizedUrl(addon.transportUrl, origin);
         const normalized = withOfficialCatalogCapabilities({ ...addon, transportUrl });
         const previous = unique.get(transportUrl);
@@ -103,17 +77,7 @@ const validatePrivateDescriptors = (descriptors, origin) => {
             || typeof addon.legacyTransportHash !== 'string' || !/^[a-f0-9]{64}$/.test(addon.legacyTransportHash);
     })) throw new Error(SETUP_ERROR);
 };
-// Exact transport URLs observed in the installed Stremio 0.67.1 WASM default
-// profile. Do not infer these from addon IDs or mutable `flags` metadata.
-const REVIEWED_PUBLIC_DEFAULT_URLS = new Set([
-    'https://v3-cinemeta.strem.io/manifest.json',
-    'https://v3-channels.strem.io/manifest.json',
-    'https://watchhub.strem.io/manifest.json',
-    'https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json',
-    'https://opensubtitles-v3.strem.io/manifest.json',
-    'http://127.0.0.1:11470/local-addon/manifest.json',
-]);
-const isReviewedPublicDefault = (value, origin) => REVIEWED_PUBLIC_DEFAULT_URLS.has(normalizedUrl(value, origin));
+const isReviewedPublicDefault = (value, origin) => isCoreDefault(normalizedUrl(value, origin));
 
 // Rewrite only exact provider URLs named by the authenticated server config,
 // before the WASM core reads profile.addons. The core protects its own
@@ -140,6 +104,12 @@ const preparePrivateAddonProfile = async ({ storage, origin, isManaged, fetchImp
         if (!response.ok) throw new Error(SETUP_ERROR);
         const config = await response.json();
         if (!config || typeof config !== 'object') throw new Error(SETUP_ERROR);
+        if (config.catalogPreset !== undefined) {
+            if (!isStandaloneConfig(config, origin)) throw new Error(SETUP_ERROR);
+            checkCinemaProfile(profile, origin);
+            if (storage.getItem('profile') !== raw) throw new Error(SETUP_ERROR);
+            return { migrated: false };
+        }
         if (config.privateAddonTransport !== true) return { migrated: false };
         if (config.sharedAddons !== true) throw new Error(SETUP_ERROR);
         const descriptors = normalizeDescriptors(config.addonDescriptors, origin);
@@ -198,7 +168,8 @@ const preparePrivateAddonProfile = async ({ storage, origin, isManaged, fetchImp
             if (storage.getItem('profile') !== serialized) throw new Error(SETUP_ERROR);
         } catch { throw new Error(SETUP_ERROR); }
         return { migrated: true };
-    } catch {
+    } catch (error) {
+        if (error instanceof CinemaProfileError) throw error;
         throw new Error(SETUP_ERROR);
     } finally {
         clearTimeout(timeout);
@@ -223,10 +194,14 @@ const createSiteDefaults = ({ transport, dispatchLocal, storage, origin, isManag
         } catch { return false; }
     };
     const apply = async (newGuest) => {
-        if (await guestProfile() === null) return;
+        const wasCinema = cinemaActive();
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
         try {
+            if (await guestProfile() === null) {
+                if (wasCinema) throw new CinemaProfileError();
+                return;
+            }
             const response = await fetchImpl('/site-config.json', {
                 credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
                 headers: { Accept: 'application/json' },
@@ -234,10 +209,18 @@ const createSiteDefaults = ({ transport, dispatchLocal, storage, origin, isManag
             if (!response.ok) throw new Error(SETUP_ERROR);
             const config = await response.json();
             if (!config || typeof config !== 'object') throw new Error(SETUP_ERROR);
-            // The local CLI starts without a shared catalog. Never treat an empty
-            // server response or a remote account as that explicit loopback mode.
+            // A malformed preset must never fall through to shared or private setup.
             const standalone = isStandaloneConfig(config, origin);
+            if (wasCinema && (!standalone || config.catalogPreset !== 'cinema')) throw new CinemaSetupError();
+            let resetCinemaServer = false;
+            if (standalone && config.catalogPreset === 'cinema') {
+                const current = await guestProfile();
+                if (current === null) return;
+                checkCinemaProfile(current, origin, true);
+                resetCinemaServer = current.settings.streamingServerUrl !== origin + '/server/';
+            }
             configureRemoteSources(config, origin);
+            if (config.catalogPreset !== undefined && !standalone) throw new Error(SETUP_ERROR);
             if (isManaged() && config.sharedAddons !== true && !standalone) throw new Error(SETUP_ERROR);
             const privateAddonTransport = config.privateAddonTransport === true;
             let descriptors;
@@ -281,7 +264,8 @@ const createSiteDefaults = ({ transport, dispatchLocal, storage, origin, isManag
             const revisionKey = `streamio-addon-defaults:${config.addonProfileKey ?? 'guest'}`;
             const changedRevision = config.sharedAddons && typeof config.addonDefaultsRevision === 'string'
                 && readMarker(revisionKey) !== config.addonDefaultsRevision;
-            const switchingToDirect = config.directPlayback === true && readMarker('streamio-direct-playback') !== '1';
+            const switchingToDirect = config.directPlayback === true
+                && (resetCinemaServer || readMarker('streamio-direct-playback') !== '1');
             const serverUrl = switchingToDirect ? `${origin}/server/` : newGuest ? config.streamingServerUrl : null;
             // Validate the complete incoming bundle before changing any profile state.
             const server = typeof serverUrl === 'string' ? new URL(normalizedUrl(serverUrl, origin)) : null;
@@ -332,7 +316,11 @@ const createSiteDefaults = ({ transport, dispatchLocal, storage, origin, isManag
             if (typeof config.addonDefaultsRevision === 'string') {
                 writeMarker(revisionKey, config.addonDefaultsRevision);
             }
-        } catch {
+        } catch (error) {
+            if (error instanceof CinemaSetupError || wasCinema || cinemaActive()) {
+                configureRemoteSources(null, origin);
+                throw error instanceof CinemaSetupError ? error : new CinemaSetupError();
+            }
             // Native Stremio does not require this site's optional configuration endpoint.
             if (isManaged()) throw new Error(SETUP_ERROR);
         } finally {
@@ -362,4 +350,4 @@ const createSiteDefaults = ({ transport, dispatchLocal, storage, origin, isManag
     };
 };
 
-module.exports = { createSiteDefaults, preparePrivateAddonProfile, SETUP_ERROR };
+module.exports = { createSiteDefaults, preparePrivateAddonProfile, SETUP_ERROR, CinemaSetupError };

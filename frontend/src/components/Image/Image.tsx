@@ -26,7 +26,7 @@ const ImageContent = ({ className, src, alt, sources, srcSet, renderFallback, lo
     if (!source) return typeof renderFallback === 'function' ? renderFallback() : null;
 
     return <img {...props} key={source} className={className} src={source}
-        srcSet={source === src?.trim() ? srcSet : undefined} alt={alt}
+        srcSet={typeof src === 'string' && source === src.trim() ? srcSet : undefined} alt={alt}
         loading={loading} decoding={decoding} onError={onError} />;
 };
 

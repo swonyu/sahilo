@@ -17,6 +17,12 @@ Open [Sahilo on this computer](http://127.0.0.1:8080). Sign in as **viewer** wit
 
 The app uses loopback HTTP. The gateway listens on 127.0.0.1 port 8080 and serves the compiled frontend through a second loopback listener on port 8081. Use the gateway URL to sign in. If a port is occupied, set **SAHILO_PORT** and **SAHILO_WEB_PORT** to distinct unused ports from 1024 through 65535. This local setup is unsuitable for public hosting.
 
+## Cinema preset
+
+After building and initializing, stop the standard server and run `npm run cinema` in this directory. Use [port 8082](http://127.0.0.1:8082) for the gateway. The internal server uses 8083. The default Cinema URL has its own browser storage origin. The two modes share the local viewer database, and cookies on the same host can be shared across ports. Run one mode at a time.
+
+Cinema serves the [fixed movie and TV preset](../README.md#cinema-settings) to signed-in viewers. It bypasses saved add-on files. It permits the client to contact third parties and leaves general gateway provider access disabled unless you set `SAHILO_ALLOW_REMOTE=1` separately. The [core worker policy](local.mjs) allows the preset origins and Cinemeta’s catalog host. The page can fetch HTTPS playback resources from other hosts. Review [these tests](local.test.mjs) for configuration and isolation checks.
+
 ## Local data and features
 
 All account and activity data stays under **.local/**. Keep that directory out of version control and shared archives. People with access to the local OS account can read it.

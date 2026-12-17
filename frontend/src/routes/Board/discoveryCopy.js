@@ -1,6 +1,7 @@
 // UI copy follows the selected app language; provider title metadata keeps its original language.
 const en = {
     direction: 'ltr',
+    cataloguesLeft: (count) => count === 1 ? '1 catalogue left to try' : `${count} catalogues left to try`,
     moreCatalogues: 'More catalogues', catalogueCount: (shown, total) => `Showing ${shown} of ${total} catalogues`,
     animeSpotlight: 'Anime spotlight', animeIntro: 'Featured anime.',
     seriesTitle: 'TV series', seriesIntro: 'Highly rated series.',
@@ -22,6 +23,13 @@ const en = {
 };
 const ar = {
     direction: 'rtl',
+    cataloguesLeft: (count) => {
+        if (count === 1) return 'بقي فهرس واحد للتجربة';
+        if (count === 2) return 'بقي فهرسان للتجربة';
+        const lastTwo = count % 100;
+        const noun = lastTwo < 3 ? 'فهرس' : lastTwo <= 10 ? 'فهارس' : 'فهرسًا';
+        return `بقي ${count} ${noun} للتجربة`;
+    },
     moreCatalogues: 'المزيد من الفهارس', catalogueCount: (shown, total) => `عرض ${shown} من ${total} فهرس`,
     animeSpotlight: 'أنمي مميز', animeIntro: 'عوالم واسعة وقصص لا تُنسى.',
     seriesTitle: 'مسلسلات تستحق وقتك', seriesIntro: 'مسلسلات عالية التقييم تستحق المتابعة.',

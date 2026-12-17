@@ -77,7 +77,7 @@ function AccountShelves({ identity }) {
         previousReading(identity, controller.signal).then((items) => {
             if (active && !controller.signal.aborted && peekWorkspaceAccess()?.accountId === identity) setResults((old) => ({ ...old, previous: items }));
         }).catch(() => { /* Older positions may be unavailable in this browser. */ });
-        const sources = remoteSourcesAllowed() ? ['books', 'manga', 'resume'] : ['books', 'resume'];
+        const sources = remoteSourcesAllowed('reading') ? ['books', 'manga', 'resume'] : ['books', 'resume'];
         const requests = sources.map((kind) => {
             const write = async (result) => {
                 if (active && (peekWorkspaceAccess() || await getWorkspaceAccess())?.accountId === identity && active) {
@@ -107,7 +107,7 @@ function AccountShelves({ identity }) {
         .filter((row) => !seen.has(row.href) && seen.add(row.href)).slice(0, 8);
     return <>
         {entries.length > 0 && <Shelf title={copy.resume} items={entries} />}
-        {(remoteSourcesAllowed() ? ['books', 'manga'] : ['books']).map((kind) => <Shelf key={kind} title={copy[kind]} href={'#/' + kind} items={results[kind]} failed={results[kind] === null}
+        {(remoteSourcesAllowed('reading') ? ['books', 'manga'] : ['books']).map((kind) => <Shelf key={kind} title={copy[kind]} href={'#/' + kind} items={results[kind]} failed={results[kind] === null}
             retry={() => setRevision((value) => value + 1)} />)}
     </>;
 }

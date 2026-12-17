@@ -8,7 +8,7 @@ import { appRelease } from './release.mjs';
 
 export function mountAtlas(
   app,
-  { requireAuth, owners, integrationsDirectory, readTorbox, readMonitor, store, directoryFile, originCheck, requests, allowAttempt, runBoundedCrypto, readRecoveryStatus, recovery, revokeUser },
+  { requireAuth, owners, integrationsDirectory, readTorbox, readMonitor, store, directoryFile, originCheck, requests, allowAttempt, runBoundedCrypto, readRecoveryStatus, recovery, revokeUser, cinema },
 ) {
   const reader = readTorbox || createTorboxReader({ directory: integrationsDirectory });
   const canAccess = (username) => owners.has(username);
@@ -19,6 +19,7 @@ export function mountAtlas(
       avatar: req.auth.avatar,
       atlas: canAccess(req.auth.username),
       release: appRelease,
+      ...(cinema ? { catalogPreset: 'cinema' } : {}),
     }),
   );
   app.use('/atlas', requireAuth, (req, res, next) => {

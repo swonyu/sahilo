@@ -31,6 +31,28 @@ test('featured rotation includes movie, TV, anime rather than first catalog only
     assert.deepEqual(featuredOf(values).slice(0, 3).map((value) => value.id), ['tt1', 'tt3', 'tt4']);
     assert.deepEqual(featuredOf(values, 'anime').map((value) => value.id), ['tt4']);
 });
+test('featured titles use illustrations only when no title declares usable artwork', () => {
+    const movie = { ...item('tt1'), background: null };
+    const show = { ...item('tt2', 'series'), poster: 42, background: '   ' };
+    const posterOnly = { ...item('tt3'), background: null, poster: '/poster.jpg' };
+    const backdropOnly = item('tt4', 'series');
+    const ranked = [show, movie, show];
+    assert.deepEqual(featuredOf(ranked, 'all', { preserveOrder: true }), [show, movie]);
+    assert.deepEqual(featuredOf(ranked, 'series'), [show]);
+    assert.deepEqual(featuredOf([...ranked, posterOnly, backdropOnly]), [posterOnly, backdropOnly]);
+    assert.deepEqual(featuredOf([], 'all'), []);
+});
+test('a movie poster cannot disable series and anime with missing artwork', () => {
+    const film = item('tt1');
+    const show = { ...item('tt2', 'series'), background: '' };
+    const anime = { ...item('tt3', 'series'), background: null, streamioAnime: true };
+    assert.deepEqual(featuredOf([film, show, anime]), [film]);
+    assert.deepEqual(featuredOf([film, show, anime], 'series'), [show]);
+    assert.deepEqual(featuredOf([film, show, anime], 'anime'), [anime]);
+    const illustrated = item('tt4', 'series');
+    assert.deepEqual(featuredOf([show, illustrated], 'series'), [illustrated]);
+    assert.deepEqual(featuredOf([film, show, anime], 'unknown'), []);
+});
 test('home preview dedupe keeps original catalog indices and See All links', () => {
     const a = item('tt1'), b = item('tt2'), c = item('tt3');
     const input = [catalog([a, a, b]), catalog([a, c], { id: 'year', deepLinks: { discover: '#/discover/year' } }), catalog([a])];
@@ -77,6 +99,17 @@ test('metadata validation rejects wrong type/id and never carries stream payload
     assert.equal(ratingOf({ links: 'invalid' }), null);
     assert.deepEqual(normalizeMeta({ ...item('tt1'), links: 'invalid' }, ['movie', 'tt1']).links, []);
     assert.match(meta.deepLinks.metaDetailsVideos, /^#\/detail\//);
+});
+test('metadata discards invalid artwork without losing a valid alternative or numeric rating', () => {
+    const movie = normalizeMeta({ ...item('tt1', 'movie', 8.1), poster: 42, logo: '   ' }, ['movie', 'tt1']);
+    assert.equal(movie.poster, null);
+    assert.equal(movie.logo, null);
+    assert.equal(movie.background, item('tt1').background);
+    assert.equal(movie.imdbRating, 8.1);
+    const show = normalizeMeta({ ...item('tt2', 'series'), poster: ' /poster.jpg ', background: 42, logo: 7 }, ['series', 'tt2']);
+    assert.equal(show.poster, '/poster.jpg');
+    assert.equal(show.background, null);
+    assert.equal(show.logo, null);
 });
 test('loader is bounded to 3 concurrent public metadata calls, tolerates partial failure', async () => {
     let active = 0, peak = 0, calls = 0;

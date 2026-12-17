@@ -20,7 +20,7 @@ The PDF.js preparation step downloads the official `pdfjs-dist` 6.5.438 archive 
 
 The renderer verifier accepts two complete runtime builds. Some compiler outputs differ between the reference environment and Linux amd64 containers on Apple silicon. The verifier hashes the package members itself and checks the entire set against fixed fingerprints. It also checks the source tree, build recipe, native patch and notices. Run `python3 scripts/libass/test_prepare.py` to check the rejection rules. If the build produces a new fingerprint, stop and inspect the toolchain and source before using it.
 
-The output is `frontend/build`. Start the gateway using the [root instructions](../README.md). Open the gateway URL to sign in. The static preview server alone cannot authenticate a viewer. Remote providers are disabled by default. Enabling them allows the browser to request external metadata, covers, and the optional Google Cast and Apple sign-in SDKs.
+The output is `frontend/build`. Start the gateway using the [root instructions](../README.md). Open the gateway URL to sign in. The static preview server alone cannot authenticate a viewer. Remote providers are disabled by default. The [Cinema preset](../README.md#cinema-settings) enables movie and TV metadata, covers, source lists and subtitles. The [startup check](src/core/cinemaProfile.js) inspects existing profile and streaming settings before starting the core. [Source selection](src/common/remoteSources.js) keeps remote reading services and optional Cast and Apple sign-in scripts out of Cinema. General remote mode allows those additional requests.
 
 ## Test
 

@@ -21,6 +21,7 @@ const useDiscovery = require('./useDiscovery');
 const useRecommendations = require('./useRecommendations');
 const DiscoveryShelves = require('./DiscoveryShelves');
 const ReadingShelves = require('./ReadingShelves');
+const { cinemaActive } = require('../../common/remoteSources');
 const CommunityShelf = require('./CommunityShelf');
 const SurpriseMe = require('./SurpriseMe');
 const { readyItems, distinct, eligible, isAnime, classicsOf, keyOf, homeCatalogs, CLASSIC_AGE } = require('./discoveryPolicy');
@@ -60,13 +61,24 @@ const Board = () => {
     const pendingCatalogFocus = React.useRef(null);
     const catalogFocusVisibility = React.useRef(null);
     const catalogRowLayout = React.useRef(null);
-    const preview = React.useMemo(() => catalogPreview(visibleCatalogs, catalogLimit), [visibleCatalogs, catalogLimit]);
+    const moreCatalogsButton = React.useRef(null);
+    const cinema = cinemaActive();
+    const preview = React.useMemo(() => catalogPreview(visibleCatalogs, catalogLimit, { cinema }),
+        [visibleCatalogs, catalogLimit, cinema]);
+    const loadPreviewRows = React.useCallback(({ start, end }) => {
+        // The core takes inclusive ranges. Keep the original indices on both sides of the hidden row.
+        const skip = preview.channelIndex;
+        if (skip < start || skip > end) return loadBoardRows({ start, end });
+        if (start < skip) loadBoardRows({ start, end: skip - 1 });
+        if (end > skip) loadBoardRows({ start: skip + 1, end });
+    }, [loadBoardRows, preview.channelIndex]);
     const notifications = useNotifications();
     const profile = useProfile();
-    const categoryLinks = React.useMemo(() => getWatchCategoryLinks({ addons: profile.addons, catalogs: board.catalogs, reading: true }),
-        [profile.addons, board.catalogs]);
+    const categoryLinks = React.useMemo(() => getWatchCategoryLinks({ addons: profile.addons, catalogs: board.catalogs, reading: !cinema }),
+        [profile.addons, board.catalogs, cinema]);
     const showNeonRound = neonFeatureFlags.roundPanel && isWebsiteAccount();
     const showCommunity = isWebsiteAccount();
+    const showReading = showCommunity && !cinema;
     const liveTvCatalog = React.useMemo(() => ({
         items: (Array.isArray(liveTvContinueWatching.items) ? liveTvContinueWatching.items : [])
             .map((item) => ({ ...item, posterShape: 'landscape' })),
@@ -82,8 +94,8 @@ const Board = () => {
     }, [profile.settings, streamingServer.settings]);
     const { catalogRows, scrollContainerRef, onScroll } = useVisibleCatalogs({
         catalogs: preview.catalogs,
-        loadRange: loadBoardRows,
-        leadingRows: boardCatalogsOffset + 3 + (categoryLinks.length ? 1 : 0) + (showCommunity ? 2 : 0), // Surprise, hero, discovery, category links and optional community; Neon is a portal
+        loadRange: loadPreviewRows,
+        leadingRows: boardCatalogsOffset + 3 + (categoryLinks.length ? 1 : 0) + Number(showCommunity) + Number(showReading),
         preloadRows: THRESHOLD,
     });
     const readCatalogFocus = React.useCallback(() => {
@@ -154,7 +166,7 @@ const Board = () => {
             row.scrollIntoView({ block: 'start' });
         } else {
             pendingCatalogFocus.current = null;
-            if (request.element) container.focus({ preventScroll: true });
+            if (request.element) (moreCatalogsButton.current || container).focus({ preventScroll: true });
         }
     }, [catalogRows, boardCatalogsOffset, scrollContainerRef, routeActive]);
     React.useLayoutEffect(() => {
@@ -211,7 +223,7 @@ const Board = () => {
                             :
                             null
                     }
-                    {showCommunity && <ReadingShelves active={routeActive} />}
+                    {showReading && <ReadingShelves active={routeActive} />}
                     <DiscoveryShelves sections={sections} pool={pool} loading={discovery.loading} failures={discovery.failures} onRetry={discovery.retry} />
                     {showCommunity ? <CommunityShelf /> : null}
                     {catalogRows.map(({ catalog, index }) => {
@@ -253,9 +265,11 @@ const Board = () => {
                             }
                         }
                     })}
-                    {preview.total > CATALOG_PREVIEW_BATCH ? <div className={styles['catalogue-navigation']}>
-                        <p role={'status'}>{copy.catalogueCount(preview.shown, preview.total)}</p>
-                        {preview.hasMore ? <button type={'button'} onClick={showMoreCatalogs}>
+                    {preview.hasMore || preview.total > CATALOG_PREVIEW_BATCH ? <div className={styles['catalogue-navigation']}>
+                        <p role={'status'}>{preview.hasMore && preview.shown === 0
+                            ? copy.cataloguesLeft(preview.total)
+                            : copy.catalogueCount(preview.shown, preview.total)}</p>
+                        {preview.hasMore ? <button ref={moreCatalogsButton} type={'button'} onClick={showMoreCatalogs}>
                             {copy.moreCatalogues}
                         </button> : null}
                     </div> : null}

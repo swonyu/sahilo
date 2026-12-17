@@ -1,0 +1,683 @@
+[
+  {
+    "transportUrl": "https://v3-cinemeta.strem.io/manifest.json",
+    "manifest": {
+      "id": "com.linvo.cinemeta",
+      "version": "3.0.0",
+      "name": "Cinemeta",
+      "types": ["movie", "series"],
+      "resources": ["catalog", "meta"],
+      "catalogs": [
+        {"type": "movie", "id": "top"},
+        {"type": "series", "id": "top"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://jjjulianleon.github.io/StremioMUBI/manifest.json",
+    "manifest": {
+      "id": "com.jjjulianleon.mubi-collections",
+      "version": "1.0.0",
+      "name": "MUBI Collections",
+      "types": ["movie"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "wong-kar-wai", "name": "Wong Kar-wai: In the Mood for Hong Kong"},
+        {"type": "movie", "id": "inarritu", "name": "Alejandro G. Iñárritu: Fractured Lives"},
+        {"type": "movie", "id": "david-lynch", "name": "David Lynch: Dreams & Nightmares"},
+        {"type": "movie", "id": "palme-dor", "name": "The Palme d'Or: Recent Winners"},
+        {"type": "movie", "id": "three-colours", "name": "Three Colours: Blue, White, Red"},
+        {"type": "movie", "id": "before-trilogy", "name": "The Before Trilogy: One Conversation, Eighteen Years"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://nuvio-anime.vercel.app/manifest.json",
+    "manifest": {
+      "id": "community.nuvio.animekids",
+      "version": "1.0.0",
+      "name": "Nuvio Anime & Kids",
+      "types": ["series", "movie"],
+      "resources": [{"name": "catalog", "types": ["series", "movie"]}, {"name": "meta", "types": ["series", "movie"], "idPrefixes": ["anilist:", "mal:", "kitsu:", "tmdb:"]}],
+      "idPrefixes": ["tt", "tmdb:", "anilist:", "mal:", "kitsu:"],
+      "catalogs": [
+        {"type": "series", "id": "recently-aired", "name": "🆕 Recently Aired", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "latest-episodes", "name": "📼 Latest Episodes", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "airing-today", "name": "📅 Airing Today", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "last-hour", "name": "⏰ Released in the Last Hour", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "trending", "name": "🔥 Trending", "extra": [{"name": "search"}, {"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror", "Mahou Shoujo", "Mecha", "Music", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"]}, {"name": "skip"}], "extraSupported": ["search", "genre", "skip"]},
+        {"type": "series", "id": "top-rated", "name": "⭐ Top Rated", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror", "Mahou Shoujo", "Mecha", "Music", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"]}, {"name": "skip"}], "extraSupported": ["genre", "skip"]},
+        {"type": "series", "id": "continue-watching", "name": "📺 Continue Watching", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "new-episode", "name": "📢 New Episode Available", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "movie", "id": "movies", "name": "🎬 Anime Movies", "extra": [{"name": "search"}, {"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror", "Mahou Shoujo", "Mecha", "Music", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"]}, {"name": "skip"}], "extraSupported": ["search", "genre", "skip"]},
+        {"type": "series", "id": "seasonal", "name": "📆 Seasonal Anime", "extra": [{"name": "genre", "options": ["This season", "Next season", "Previous season", "Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror", "Mahou Shoujo", "Mecha", "Music", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"]}, {"name": "skip"}], "extraSupported": ["genre", "skip"]},
+        {"type": "series", "id": "recommended", "name": "❤️ Recommended For You", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "pbskids", "name": "PBS Kids", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "movie", "id": "pbskids", "name": "PBS Kids", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "disneyjr", "name": "Disney Junior", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "movie", "id": "disneyjr", "name": "Disney Junior", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "nickjr", "name": "Nick Jr.", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "movie", "id": "nickjr", "name": "Nick Jr.", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "series", "id": "cbeebies", "name": "CBeebies", "extra": [{"name": "skip"}], "extraSupported": ["skip"]},
+        {"type": "movie", "id": "cbeebies", "name": "CBeebies", "extra": [{"name": "skip"}], "extraSupported": ["skip"]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://thespookiechaa.github.io/Marvel-Addon-for-Stremio/manifest.json",
+    "manifest": {
+      "id": "com.marvel.catalogs.stremio.63",
+      "version": "1.3.1",
+      "name": "Marvel Addon for Stremio",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "catalogs": [
+        {"type": "movie", "id": "marvel-chronological-movie", "name": "MCU • Chronological Order • Movies", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "series", "id": "marvel-chronological-series", "name": "MCU • Chronological Order • TV Shows", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "marvel-release-movie", "name": "MCU • Release Order • Movies", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "series", "id": "marvel-release-series", "name": "MCU • Release Order • TV Shows", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "marvel-xmen-movie", "name": "X-Men • Timeline • Movies", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "marvel-movies-movie", "name": "Marvel • All Movies • Movies", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "series", "id": "marvel-series-series", "name": "Marvel • All TV Shows • TV Shows", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "marvel-animations-movie", "name": "Marvel • Animation • Movies", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "series", "id": "marvel-animations-series", "name": "Marvel • Animation • TV Shows", "extra": [{"name": "skip", "isRequired": false}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://davecollections.github.io/nuvio-extra-catalogs/presets/academy/manifest.json",
+    "manifest": {
+      "id": "com.davecollections.nuvio.extra.academy",
+      "version": "1.4.0",
+      "name": "Xtra — Academy Awards",
+      "types": ["movie"],
+      "resources": ["catalog"],
+      "catalogs": [
+        {"type": "movie", "id": "academy-best-picture-winners", "name": "Academy Awards — Best Picture Winners"},
+        {"type": "movie", "id": "academy-best-actor-winning-films", "name": "Academy Awards — Best Actor Winning Films"},
+        {"type": "movie", "id": "academy-best-actress-winning-films", "name": "Academy Awards — Best Actress Winning Films"},
+        {"type": "movie", "id": "academy-best-supporting-actor-winning-films", "name": "Academy Awards — Best Supporting Actor Winning Films"},
+        {"type": "movie", "id": "academy-best-supporting-actress-winning-films", "name": "Academy Awards — Best Supporting Actress Winning Films"},
+        {"type": "movie", "id": "academy-best-director-winning-films", "name": "Academy Awards — Best Director Winning Films"},
+        {"type": "movie", "id": "academy-animated-feature-film-winning-films", "name": "Academy Awards — Animated Feature Film Winners"},
+        {"type": "movie", "id": "academy-animated-short-film-winning-films", "name": "Academy Awards — Animated Short Film Winners"},
+        {"type": "movie", "id": "academy-casting-winning-films", "name": "Academy Awards — Casting Winning Films"},
+        {"type": "movie", "id": "academy-cinematography-winning-films", "name": "Academy Awards — Cinematography Winning Films"},
+        {"type": "movie", "id": "academy-costume-design-winning-films", "name": "Academy Awards — Costume Design Winning Films"},
+        {"type": "movie", "id": "academy-documentary-feature-film-winning-films", "name": "Academy Awards — Documentary Feature Film Winners"},
+        {"type": "movie", "id": "academy-documentary-short-film-winning-films", "name": "Academy Awards — Documentary Short Film Winners"},
+        {"type": "movie", "id": "academy-film-editing-winning-films", "name": "Academy Awards — Film Editing Winning Films"},
+        {"type": "movie", "id": "academy-international-feature-film-winning-films", "name": "Academy Awards — International Feature Film Winners"},
+        {"type": "movie", "id": "academy-live-action-short-film-winning-films", "name": "Academy Awards — Live Action Short Film Winners"},
+        {"type": "movie", "id": "academy-makeup-and-hairstyling-winning-films", "name": "Academy Awards — Makeup and Hairstyling Winning Films"},
+        {"type": "movie", "id": "academy-original-score-winning-films", "name": "Academy Awards — Original Score Winning Films"},
+        {"type": "movie", "id": "academy-original-song-winning-films", "name": "Academy Awards — Original Song Winning Films"},
+        {"type": "movie", "id": "academy-production-design-winning-films", "name": "Academy Awards — Production Design Winning Films"},
+        {"type": "movie", "id": "academy-sound-winning-films", "name": "Academy Awards — Sound Winning Films"},
+        {"type": "movie", "id": "academy-visual-effects-winning-films", "name": "Academy Awards — Visual Effects Winning Films"},
+        {"type": "movie", "id": "academy-adapted-screenplay-winning-films", "name": "Academy Awards — Adapted Screenplay Winning Films"},
+        {"type": "movie", "id": "academy-original-screenplay-winning-films", "name": "Academy Awards — Original Screenplay Winning Films"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://davecollections.github.io/nuvio-extra-catalogs/presets/bafta-television/manifest.json",
+    "manifest": {
+      "id": "com.davecollections.nuvio.extra.baftatelevision",
+      "version": "1.4.0",
+      "name": "Xtra — BAFTA Television Awards",
+      "types": ["movie", "series"],
+      "resources": ["catalog", {"name": "meta", "types": ["movie", "series"], "idPrefixes": ["tt0212512", "tt0296863", "tt0296864", "tt0305390", "tt0313343", "tt0329927", "tt0357396", "tt0367296", "tt0397125", "tt0397203", "tt0443534", "tt0835702", "tt0913749", "tt10069230", "tt10137860", "tt10998480", "tt11608566", "tt12740018", "tt12752438", "tt13839292", "tt1498696", "tt15194044", "tt1540109", "tt1646040", "tt19268738", "tt20447178", "tt2058136", "tt2266799", "tt22987508", "tt28500169", "tt31846918", "tt31848311", "tt32085850", "tt32189654", "tt36564052", "tt37740869", "tt38526010", "tt39074249", "tt4326224", "tt43277628", "tt43710601", "tt5123004", "tt5448310", "tt5763260", "tt6433734", "tt6556570", "tt6758316", "tt7205604", "tt8039182", "tt9090184", "tt9406728"]}],
+      "catalogs": [
+        {"type": "movie", "id": "bafta-television-actor-comedy-winning-films", "name": "BAFTA Television — Actor in a Comedy — Films"},
+        {"type": "series", "id": "bafta-television-actor-comedy-winning-series", "name": "BAFTA Television — Actor in a Comedy — Series"},
+        {"type": "series", "id": "bafta-television-actress-comedy-winning-series", "name": "BAFTA Television — Actress in a Comedy — Series"},
+        {"type": "series", "id": "bafta-television-childrens-non-scripted-winning-series", "name": "BAFTA Television — Children’s: Non-Scripted — Series"},
+        {"type": "movie", "id": "bafta-television-childrens-scripted-winning-films", "name": "BAFTA Television — Children’s: Scripted — Films"},
+        {"type": "series", "id": "bafta-television-childrens-scripted-winning-series", "name": "BAFTA Television — Children’s: Scripted — Series"},
+        {"type": "movie", "id": "bafta-television-current-affairs-winning-films", "name": "BAFTA Television — Current Affairs — Films"},
+        {"type": "series", "id": "bafta-television-current-affairs-winning-series", "name": "BAFTA Television — Current Affairs — Series"},
+        {"type": "series", "id": "bafta-television-daytime-winning-series", "name": "BAFTA Television — Daytime — Series"},
+        {"type": "series", "id": "bafta-television-drama-series-winners", "name": "BAFTA Television — Drama Series Winners"},
+        {"type": "movie", "id": "bafta-television-entertainment-winning-films", "name": "BAFTA Television — Entertainment — Films"},
+        {"type": "series", "id": "bafta-television-entertainment-winning-series", "name": "BAFTA Television — Entertainment — Series"},
+        {"type": "movie", "id": "bafta-television-entertainment-performance-winning-films", "name": "BAFTA Television — Entertainment Performance — Films"},
+        {"type": "series", "id": "bafta-television-entertainment-performance-winning-series", "name": "BAFTA Television — Entertainment Performance — Series"},
+        {"type": "series", "id": "bafta-television-factual-entertainment-winning-series", "name": "BAFTA Television — Factual Entertainment — Series"},
+        {"type": "movie", "id": "bafta-television-factual-series-winning-films", "name": "BAFTA Television — Factual Series — Films"},
+        {"type": "series", "id": "bafta-television-factual-series-winning-series", "name": "BAFTA Television — Factual Series — Series"},
+        {"type": "movie", "id": "bafta-television-international-winning-films", "name": "BAFTA Television — International — Films"},
+        {"type": "series", "id": "bafta-television-international-winning-series", "name": "BAFTA Television — International — Series"},
+        {"type": "movie", "id": "bafta-television-leading-actor-winning-films", "name": "BAFTA Television — Leading Actor — Films"},
+        {"type": "series", "id": "bafta-television-leading-actor-winning-series", "name": "BAFTA Television — Leading Actor — Series"},
+        {"type": "movie", "id": "bafta-television-leading-actress-winning-films", "name": "BAFTA Television — Leading Actress — Films"},
+        {"type": "series", "id": "bafta-television-leading-actress-winning-series", "name": "BAFTA Television — Leading Actress — Series"},
+        {"type": "movie", "id": "bafta-television-limited-drama-winning-films", "name": "BAFTA Television — Limited Drama — Films"},
+        {"type": "series", "id": "bafta-television-limited-drama-winning-series", "name": "BAFTA Television — Limited Drama — Series"},
+        {"type": "movie", "id": "bafta-television-live-event-coverage-winning-films", "name": "BAFTA Television — Live Event Coverage — Films"},
+        {"type": "series", "id": "bafta-television-live-event-coverage-winning-series", "name": "BAFTA Television — Live Event Coverage — Series"},
+        {"type": "movie", "id": "bafta-television-news-coverage-winning-films", "name": "BAFTA Television — News Coverage — Films"},
+        {"type": "series", "id": "bafta-television-news-coverage-winning-series", "name": "BAFTA Television — News Coverage — Series"},
+        {"type": "series", "id": "bafta-television-memorable-moment-winning-series", "name": "BAFTA Television — P&O Cruises Memorable Moment — Series"},
+        {"type": "series", "id": "bafta-television-reality-winning-series", "name": "BAFTA Television — Reality — Series"},
+        {"type": "movie", "id": "bafta-television-scripted-comedy-winning-films", "name": "BAFTA Television — Scripted Comedy — Films"},
+        {"type": "series", "id": "bafta-television-scripted-comedy-winning-series", "name": "BAFTA Television — Scripted Comedy — Series"},
+        {"type": "movie", "id": "bafta-television-short-form-winning-films", "name": "BAFTA Television — Short Form — Films"},
+        {"type": "series", "id": "bafta-television-short-form-winning-series", "name": "BAFTA Television — Short Form — Series"},
+        {"type": "movie", "id": "bafta-television-single-documentary-winning-films", "name": "BAFTA Television — Single Documentary — Films"},
+        {"type": "series", "id": "bafta-television-single-documentary-winning-series", "name": "BAFTA Television — Single Documentary — Series"},
+        {"type": "series", "id": "bafta-television-soap-winning-series", "name": "BAFTA Television — Soap — Series"},
+        {"type": "movie", "id": "bafta-television-specialist-factual-winning-films", "name": "BAFTA Television — Specialist Factual — Films"},
+        {"type": "series", "id": "bafta-television-specialist-factual-winning-series", "name": "BAFTA Television — Specialist Factual — Series"},
+        {"type": "movie", "id": "bafta-television-sports-coverage-winning-films", "name": "BAFTA Television — Sports Coverage — Films"},
+        {"type": "series", "id": "bafta-television-sports-coverage-winning-series", "name": "BAFTA Television — Sports Coverage — Series"},
+        {"type": "series", "id": "bafta-television-supporting-actor-winning-series", "name": "BAFTA Television — Supporting Actor — Series"},
+        {"type": "movie", "id": "bafta-television-supporting-actress-winning-films", "name": "BAFTA Television — Supporting Actress — Films"},
+        {"type": "series", "id": "bafta-television-supporting-actress-winning-series", "name": "BAFTA Television — Supporting Actress — Series"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://kellogs12.github.io/marvel-dc-stremio/dc/manifest.json",
+    "manifest": {
+      "id": "selfhosted.heroes.dc",
+      "version": "1.0.0",
+      "name": "DC Universe",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "catalogs": [
+        {"type": "DC", "id": "dc-chronological", "name": "DCEU Chronological Order"},
+        {"type": "DC", "id": "dc-release", "name": "Release Order"},
+        {"type": "DC", "id": "dcu", "name": "DCU: Gods and Monsters"},
+        {"type": "DC", "id": "dc-movies", "name": "Movies"},
+        {"type": "DC", "id": "dceu_movies", "name": "DCEU Movies"},
+        {"type": "DC", "id": "dc-series", "name": "Series"},
+        {"type": "DC", "id": "dc_modern_series", "name": "DC Modern Series"},
+        {"type": "DC", "id": "dc-animations", "name": "Animations"},
+        {"type": "DC", "id": "dc-batman-animations", "name": "Batman Animations"},
+        {"type": "DC", "id": "dc-superman-animations", "name": "Superman Animations"},
+        {"type": "DC", "id": "dc-batman", "name": "Batman Collection"},
+        {"type": "DC", "id": "dc-superman", "name": "Superman Collection"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://addon-star-wars-u9e3.onrender.com/manifest.json",
+    "manifest": {
+      "id": "com.starwars.addon",
+      "version": "1.1.1",
+      "name": "Star Wars Universe",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["sw_"],
+      "catalogs": [
+        {"type": "StarWars", "id": "sw-movies-series-chronological", "name": "Movies & Series Chronological"},
+        {"type": "StarWars", "id": "sw-movies-series-release", "name": "Movies & Series Release"},
+        {"type": "StarWars", "id": "sw-skywalker-saga", "name": "Skywalker Saga"},
+        {"type": "StarWars", "id": "sw-anthology-films", "name": "Anthology Films"},
+        {"type": "StarWars", "id": "sw-live-action-series", "name": "Live-Action Series"},
+        {"type": "StarWars", "id": "sw-animated-series", "name": "Animated Series"},
+        {"type": "StarWars", "id": "sw-micro-series-shorts", "name": "Micro-Series & Shorts"},
+        {"type": "StarWars", "id": "sw-high-republic-era", "name": "High Republic Era"},
+        {"type": "StarWars", "id": "sw-empire-era", "name": "Empire Era"},
+        {"type": "StarWars", "id": "sw-new-republic-era", "name": "New Republic Era"},
+        {"type": "StarWars", "id": "sw-bounty-hunters-underworld", "name": "Bounty Hunters & Underworld"},
+        {"type": "StarWars", "id": "sw-jedi-sith-lore", "name": "Jedi & Sith Lore"},
+        {"type": "StarWars", "id": "sw-droids-creatures", "name": "Droids & Creatures"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://nuvio-golden-catalogue-mocha.vercel.app/r/US/c/world/manifest.json",
+    "manifest": {
+      "id": "com.nuvio.golden.catalogue.world.us",
+      "version": "3.0.0",
+      "name": "Golden Catalogue: Anime and World",
+      "types": ["series"],
+      "resources": ["catalog", "meta"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "series", "id": "anime", "name": "Anime", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "korean-dramas", "name": "Korean Dramas", "extra": [{"name": "skip"}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://horror.debrid.in/manifest.json",
+    "manifest": {
+      "id": "org.debridin.horror",
+      "version": "1.118.11",
+      "name": "Horror",
+      "types": ["movie", "series"],
+      "resources": [{"name": "catalog", "types": ["movie", "series"]}],
+      "catalogs": [
+        {"type": "movie", "id": "h-sp-year-m", "name": "2026 Horror", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-year-s", "name": "2026 Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-a24-m", "name": "A24 Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-asian-m", "name": "Asian Horror", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-asian-s", "name": "Asian Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-auteur-m", "name": "Auteur Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-acclaimed-m", "name": "Best Rated", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-acclaimed-s", "name": "Best Rated", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-blumhouse-m", "name": "Blumhouse", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-body-m", "name": "Body Horror", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-body-s", "name": "Body Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-cannibal-m", "name": "Cannibal", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-cannibal-s", "name": "Cannibal", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-cult-m", "name": "Cult Classics", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-cult-s", "name": "Cult Classics", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-possession-m", "name": "Demonic / Possession", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-possession-s", "name": "Demonic / Possession", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-festival-m", "name": "Festival Favorites", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-found-m", "name": "Found Footage", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-found-s", "name": "Found Footage", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-haunted-m", "name": "Haunted House", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-haunted-s", "name": "Haunted House", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-gems-m", "name": "Hidden Gems", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-gems-s", "name": "Hidden Gems", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-indie-m", "name": "Indie Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-jhorror-m", "name": "J-Horror", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-jhorror-s", "name": "J-Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-khorror-m", "name": "K-Horror", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-khorror-s", "name": "K-Horror", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-news-m", "name": "New & Updates", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-news-s", "name": "New & Updates", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-cinemas-m", "name": "Now in Cinemas", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-trending-s", "name": "Popular Shows", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-psychological-m", "name": "Psychological", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-psychological-s", "name": "Psychological", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-scariest-m", "name": "Scariest Ever", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sp-scariest-s", "name": "Scariest Ever", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-serialkiller-m", "name": "Serial Killer", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-serialkiller-s", "name": "Serial Killer", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-slasher-m", "name": "Slasher", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-slasher-s", "name": "Slasher", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-supernatural-m", "name": "Supernatural", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-supernatural-s", "name": "Supernatural", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-trending-m", "name": "Trending This Week", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sp-upcoming-m", "name": "Upcoming", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-whodunit-m", "name": "Whodunit", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "h-sub-zombie-m", "name": "Zombie", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "h-sub-zombie-s", "name": "Zombie", "extra": [{"name": "skip"}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://arabcinemeta.osamayousry.com/manifest.json",
+    "manifest": {
+      "id": "community.elcinema.metadata",
+      "version": "1.10.4",
+      "name": "ArabCinemeta",
+      "types": ["movie", "series"],
+      "resources": ["catalog", {"name": "meta", "types": ["movie", "series"], "idPrefixes": ["tt", "tmdb:"]}],
+      "catalogs": [
+        {"type": "movie", "id": "elcinema-now", "name": "elCinema · Now Playing", "extra": [{"name": "genre", "options": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Kuwait", "Lebanon", "Jordan", "Iraq", "Bahrain", "Qatar", "Oman"]}]},
+        {"type": "movie", "id": "elcinema-boxoffice", "name": "elCinema · Box Office", "extra": [{"name": "genre", "options": ["Egypt", "Saudi Arabia", "United States"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-movies-country", "name": "elCinema · Movies by Country", "extra": [{"name": "genre", "options": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Lebanon", "Jordan", "Iraq", "Morocco", "Tunisia", "Bahrain", "Qatar"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-movies-genre", "name": "elCinema · Movies by Genre", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Comedy", "Crime", "Drama", "Family", "Fantasy", "History", "Horror", "Musical", "Romance", "Science Fiction", "Thriller"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-movies-year", "name": "elCinema · Movies by Year", "extra": [{"name": "genre", "options": ["2024", "2023", "2014", "2010", "2006", "2000", "1996", "1993", "1992", "1991", "1990", "1989", "1988", "1987", "1986", "1985", "1984", "1983", "1982", "1981", "1980", "1979", "1978", "1977", "1976", "1975", "1974", "1973", "1972", "1971", "1970", "1969", "1968", "1967", "1966", "1965", "1964", "1963", "1962", "1961", "1960", "1959", "1958", "1957", "1956", "1955", "1954", "1953", "1951", "1950"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-top-egyptian-movies", "name": "elCinema · Top Rated Egyptian Movies"},
+        {"type": "movie", "id": "elcinema-featured-movies", "name": "elCinema · Featured Movies"},
+        {"type": "movie", "id": "elcinema-tv-movies", "name": "elCinema · Movies on TV Today", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-series", "name": "elCinema · Latest Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-series-country", "name": "elCinema · Shows by Country", "extra": [{"name": "genre", "options": ["Egypt", "Saudi Arabia", "United Arab Emirates", "Kuwait", "Lebanon", "Syria", "Jordan", "Iraq", "Morocco", "Tunisia", "Bahrain", "Qatar"]}, {"name": "skip"}]},
+        {"type": "series", "id": "elcinema-series-genre", "name": "elCinema · Shows by Genre", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Comedy", "Crime", "Drama", "Family", "Fantasy", "History", "Horror", "Romance", "Thriller"]}, {"name": "skip"}]},
+        {"type": "series", "id": "elcinema-series-year", "name": "elCinema · Shows by Year", "extra": [{"name": "genre", "options": ["2026", "2025", "2024", "2023", "2021", "2019", "2017", "2016", "2012", "2004", "2001", "2000", "1999", "1997", "1995"]}, {"name": "skip"}]},
+        {"type": "series", "id": "elcinema-ramadan", "name": "elCinema · Ramadan Shows", "extra": [{"name": "genre", "options": ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011"]}]},
+        {"type": "series", "id": "elcinema-top-egyptian-series", "name": "elCinema · Top Rated Egyptian Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-tv-series", "name": "elCinema · Shows on TV Today", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-search-movies", "name": "elCinema · Movie Search", "extra": [{"name": "search", "isRequired": true}]},
+        {"type": "series", "id": "elcinema-search-series", "name": "elCinema · Show Search", "extra": [{"name": "search", "isRequired": true}]},
+        {"type": "series", "id": "elcinema-watch-it-series", "name": "WATCH IT · Shows", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-shahid-movies", "name": "Shahid · Movies", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-series", "name": "Shahid · Shows", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-yango-play-editorial-movies", "name": "Yango Play · Movie Picks"},
+        {"type": "series", "id": "elcinema-yango-play-editorial-series", "name": "Yango Play · Show Picks"},
+        {"type": "movie", "id": "elcinema-watch-it-rotana-movies", "name": "WATCH IT · Rotana Movies", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-watch-it-red-star-movies", "name": "WATCH IT · Red Star Movies"},
+        {"type": "movie", "id": "elcinema-watch-it-next-movies", "name": "WATCH IT · Watch Next Movies", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-watch-it-next-series", "name": "WATCH IT · Watch Next Shows"},
+        {"type": "movie", "id": "elcinema-watch-it-tv-evenings-movies", "name": "WATCH IT · TV Evening Movies"},
+        {"type": "movie", "id": "elcinema-watch-it-top-10-movies", "name": "WATCH IT · Top 10 Movies"},
+        {"type": "series", "id": "elcinema-watch-it-top-10-series", "name": "WATCH IT · Top 10 Shows"},
+        {"type": "series", "id": "elcinema-watch-it-original-series", "name": "WATCH IT · Original Shows", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-shahid-top-10-movies", "name": "Shahid · Top 10 Movies"},
+        {"type": "movie", "id": "elcinema-shahid-egyptian-movies", "name": "Shahid · Egyptian Movies", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-shahid-comedy-movies", "name": "Shahid · Comedy Movies"},
+        {"type": "series", "id": "elcinema-shahid-top-10-series", "name": "Shahid · Top 10 Shows"},
+        {"type": "series", "id": "elcinema-shahid-originals-series", "name": "Shahid · Original Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-comedy-series", "name": "Shahid · Comedy Shows"},
+        {"type": "series", "id": "elcinema-shahid-social-series", "name": "Shahid · Social Drama Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-gulf-series", "name": "Shahid · Gulf Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-pan-arab-series", "name": "Shahid · Pan-Arab Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-egyptian-series", "name": "Shahid · Egyptian Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-syrian-series", "name": "Shahid · Syrian Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-shahid-saudi-series", "name": "Shahid · Saudi Shows"},
+        {"type": "series", "id": "elcinema-shahid-action-series", "name": "Shahid · Action Shows"},
+        {"type": "series", "id": "elcinema-shahid-family-series", "name": "Shahid · Kids & Family Shows"},
+        {"type": "movie", "id": "elcinema-tod-arabic-movies", "name": "TOD · All Arabic Movies", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-tod-exclusive-movies", "name": "TOD · Exclusive Movies", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "elcinema-tod-top-10-movies", "name": "TOD · Top 10 Movies"},
+        {"type": "movie", "id": "elcinema-tod-trending-movies", "name": "TOD · Trending Movies"},
+        {"type": "series", "id": "elcinema-tod-all-shows", "name": "TOD · All Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-tod-arabic-shows", "name": "TOD · Arabic Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-tod-gulf-shows", "name": "TOD · Gulf Shows"},
+        {"type": "series", "id": "elcinema-tod-studios-shows", "name": "TOD · TOD Studios Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-tod-top-10-shows", "name": "TOD · Top 10 Shows"},
+        {"type": "series", "id": "elcinema-tod-trending-shows", "name": "TOD · Trending Shows"},
+        {"type": "series", "id": "elcinema-watch-it-top-10-programs", "name": "WATCH IT · Top 10 Programs"},
+        {"type": "series", "id": "elcinema-watch-it-egyptian-series", "name": "WATCH IT · Egyptian Shows", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "elcinema-watch-it-kids-series", "name": "WATCH IT · Kids Shows"},
+        {"type": "series", "id": "elcinema-watch-it-must-watch-programs", "name": "WATCH IT · Programs You Shouldn't Miss"},
+        {"type": "movie", "id": "elcinema-top-egyptian-films-21st-century", "name": "elCinema · Top Egyptian Films of the 21st Century"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://2f680d7c8e22-doc-vault.baby-beamup.club/manifest.json",
+    "manifest": {
+      "id": "community.docvault.catalogs",
+      "version": "1.0.0",
+      "name": "Doc Vault",
+      "types": ["series", "movie"],
+      "resources": [{"name": "catalog", "types": ["series", "movie"]}],
+      "catalogs": [
+        {"type": "series", "id": "doc-vault-series", "name": "Doc Vault Series", "extra": [{"name": "skip", "isRequired": false}, {"name": "genre", "options": ["Before 2010", "2010s", "2020s", "Nature & Wildlife", "True Crime", "History & War", "Biography"], "isRequired": false}]},
+        {"type": "series", "id": "doc-vault-true-crime-series", "name": "True Crime Series", "extra": [{"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "doc-vault-films", "name": "Doc Vault Films", "extra": [{"name": "skip", "isRequired": false}, {"name": "genre", "options": ["Before 2000", "2000s", "2010s", "2020s", "Nature & Wildlife", "True Crime", "History & War", "Science & Space", "Society & Politics", "Music", "Sports", "Film & TV", "Biography"], "isRequired": false}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://torrentio.strem.fun/manifest.json",
+    "manifest": {
+      "id": "com.stremio.torrentio.addon",
+      "version": "0.0.15",
+      "name": "Torrentio",
+      "types": ["movie", "series", "anime", "other"],
+      "resources": [{"name": "stream", "types": ["movie", "series", "anime"], "idPrefixes": ["tt", "kitsu"]}],
+      "catalogs": []
+    }
+  },
+  {
+    "transportUrl": "https://opensubtitles-v3.strem.io/manifest.json",
+    "manifest": {
+      "id": "org.stremio.opensubtitlesv3",
+      "version": "1.0.0",
+      "name": "OpenSubtitles v3",
+      "types": ["movie", "series"],
+      "resources": ["subtitles"],
+      "idPrefixes": ["tt"],
+      "catalogs": []
+    }
+  },
+  {
+    "transportUrl": "https://subpool-diavelin.vercel.app/languages=en&ui=en&max=10&gd=1&tdb=1/manifest.json",
+    "manifest": {
+      "id": "community.diavelin.subpool",
+      "version": "3.17.0",
+      "name": "SubPool by Diavelin",
+      "types": ["movie", "series", "anime"],
+      "resources": ["subtitles"],
+      "idPrefixes": ["tt", "kitsu", "mal", "anilist", "anidb"],
+      "catalogs": []
+    }
+  },
+  {
+    "transportUrl": "https://strelingo.pronouncetube.com/%7B%22mainLang%22%3A%22English%20%5Beng%5D%22%2C%22transLang%22%3A%22Arabic%20%5Bara%5D%22%2C%22subtitleFormat%22%3A%22srt%22%7D/manifest.json",
+    "manifest": {
+      "id": "com.serhat.strelingo",
+      "version": "0.1.2",
+      "name": "Strelingo - Dual Language Subtitles (ENG+ARA)",
+      "types": ["movie", "series"],
+      "resources": ["subtitles"],
+      "idPrefixes": ["tt", "kitsu"],
+      "catalogs": []
+    }
+  },
+  {
+    "transportUrl": "https://anime-kitsu.strem.fun/manifest.json",
+    "manifest": {
+      "id": "community.anime.kitsu",
+      "version": "0.0.10",
+      "name": "Anime Kitsu",
+      "types": ["anime", "movie", "series"],
+      "resources": ["catalog", "meta", "subtitles"],
+      "idPrefixes": ["kitsu", "mal", "anilist", "anidb"],
+      "catalogs": [
+        {"type": "anime", "id": "kitsu-anime-trending", "name": "Kitsu Trending"},
+        {"type": "anime", "id": "kitsu-anime-airing", "name": "Kitsu Top Airing", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}], "genres": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]},
+        {"type": "anime", "id": "kitsu-anime-popular", "name": "Kitsu Most Popular", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}], "genres": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]},
+        {"type": "anime", "id": "kitsu-anime-rating", "name": "Kitsu Highest Rated", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}], "genres": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]},
+        {"type": "anime", "id": "kitsu-anime-list", "name": "Kitsu", "extra": [{"name": "search", "isRequired": true}, {"name": "lastVideosIds", "isRequired": false, "optionsLimit": 20}, {"name": "skip"}]},
+        {"type": "series", "id": "kitsu-anime-last-videos", "name": "Last videos", "extra": [{"name": "lastVideosIds", "isRequired": true, "optionsLimit": 20}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/%7B%22myanimelist_top-all-time%22%3A%22on%22%2C%22myanimelist_top-airing%22%3A%22on%22%2C%22myanimelist_top-movies%22%3A%22on%22%2C%22anilist_popular-this-season%22%3A%22on%22%7D/manifest.json",
+    "manifest": {
+      "id": "org.stremio.animecatalogs",
+      "version": "1.0.3",
+      "name": "Anime Catalogs",
+      "types": ["anime", "movie", "series"],
+      "resources": ["catalog", "meta"],
+      "idPrefixes": ["kitsu:"],
+      "catalogs": [
+        {"type": "anime", "id": "myanimelist_top-all-time", "name": "Top All Time MyAnimeList", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}]},
+        {"type": "anime", "id": "myanimelist_top-airing", "name": "Top Airing MyAnimeList", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}]},
+        {"type": "anime", "id": "myanimelist_top-movies", "name": "Top Movies MyAnimeList", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}]},
+        {"type": "anime", "id": "anilist_popular-this-season", "name": "Popular This Season AniList", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Comedy", "Drama", "Sci-Fi", "Space", "Mystery", "Magic", "Supernatural", "Police", "Fantasy", "Sports", "Romance", "Cars", "Slice of Life", "Racing", "Horror", "Psychological", "Thriller", "Martial Arts", "Super Power", "School", "Ecchi", "Vampire", "Historical", "Military", "Dementia", "Mecha", "Demons", "Samurai", "Harem", "Music", "Parody", "Shoujo Ai", "Game", "Shounen Ai", "Kids", "Hentai", "Yuri", "Yaoi", "Anime Influenced", "Gender Bender", "Doujinshi", "Mahou Shoujo", "Mahou Shounen", "Gore", "Law", "Cooking", "Mature", "Medical", "Political", "Tokusatsu", "Youth", "Workplace", "Crime", "Zombies", "Documentary", "Family", "Food", "Friendship", "Tragedy"]}, {"name": "skip"}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://victorgveloso.github.io/animes-season-addon/manifest.json",
+    "manifest": {
+      "id": "animes-season-addon",
+      "version": "1.20.1",
+      "name": "Animes' season",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt", "kitsu"],
+      "catalogs": [
+        {"type": "series", "id": "latest_anime_seasons", "name": "Anime Seasons", "extra": [{"name": "genre", "options": ["FALL", "WINTER", "SPRING", "SUMMER"], "isRequired": false}], "extraSupported": ["genre"]},
+        {"type": "movie", "id": "latest_anime_seasons", "name": "Anime Seasons", "extra": [{"name": "genre", "options": ["FALL", "WINTER", "SPRING", "SUMMER"], "isRequired": false}], "extraSupported": ["genre"]},
+        {"type": "series", "id": "archive_anime_seasons", "name": "Anime Years", "extra": [{"name": "genre", "options": ["2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006", "2005", "2004", "2003", "2002", "2001"], "isRequired": true}], "extraSupported": ["genre"]},
+        {"type": "movie", "id": "archive_anime_seasons", "name": "Anime Years", "extra": [{"name": "genre", "options": ["2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006", "2005", "2004", "2003", "2002", "2001"], "isRequired": true}], "extraSupported": ["genre"]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json",
+    "manifest": {
+      "id": "pw.ers.netflix-catalog",
+      "version": "1.1.1",
+      "name": "Streaming Catalogs",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "nfx", "name": "Netflix"},
+        {"type": "series", "id": "nfx", "name": "Netflix"},
+        {"type": "movie", "id": "hbm", "name": "HBO Max"},
+        {"type": "series", "id": "hbm", "name": "HBO Max"},
+        {"type": "movie", "id": "dnp", "name": "Disney+"},
+        {"type": "series", "id": "dnp", "name": "Disney+"},
+        {"type": "movie", "id": "amp", "name": "Prime  Video"},
+        {"type": "series", "id": "amp", "name": "Prime Video"},
+        {"type": "movie", "id": "atp", "name": "Apple TV+"},
+        {"type": "series", "id": "atp", "name": "Apple TV+"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://7a82163c306e-rottentomatoes.baby-beamup.club/manifest.json",
+    "manifest": {
+      "id": "pw.ers.rottentomatoes",
+      "version": "1.0.9",
+      "name": "Rotten Tomatoes",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "rtfresh_movie", "name": "RT: Certified Fresh", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Anime", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Fantasy", "LGBTQ+", "History", "Horror", "Kids & Family", "Mystery & Thriller", "Romance", "Sci-Fi", "War", "Western"], "isRequired": false}]},
+        {"type": "series", "id": "rtfresh_series", "name": "RT: Fresh TV Shows", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Anime", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Fantasy", "LGBTQ+", "History", "Horror", "Kids & Family", "Mystery & Thriller", "Romance", "Sci-Fi", "War", "Western"], "isRequired": false}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://stremio-film-festivals.elfhosted.com/manifest.json?festivals=cannes-palme-dor,venice-golden-lion,berlin-golden-bear,locarno-golden-leopard,sundance-grand-jury-dramatic,sundance-grand-jury-doc,tiff-peoples-choice,idfa-best-film,fipresci-grand-prix",
+    "manifest": {
+      "id": "tv.deflix.stremio-film-festivals",
+      "version": "1.2.1",
+      "name": "Film Festivals 2 | ElfHosted",
+      "types": ["movie"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "cannes-palme-dor", "name": "Cannes — Palme d'Or"},
+        {"type": "movie", "id": "venice-golden-lion", "name": "Venice — Golden Lion"},
+        {"type": "movie", "id": "berlin-golden-bear", "name": "Berlin — Golden Bear"},
+        {"type": "movie", "id": "locarno-golden-leopard", "name": "Locarno — Golden Leopard"},
+        {"type": "movie", "id": "sundance-grand-jury-dramatic", "name": "Sundance — Grand Jury Prize (Dramatic)"},
+        {"type": "movie", "id": "sundance-grand-jury-doc", "name": "Sundance — Grand Jury Prize (Documentary)"},
+        {"type": "movie", "id": "tiff-peoples-choice", "name": "Toronto (TIFF) — People's Choice Award"},
+        {"type": "movie", "id": "idfa-best-film", "name": "IDFA — Best Feature Documentary"},
+        {"type": "movie", "id": "fipresci-grand-prix", "name": "FIPRESCI — Grand Prix (Film of the Year)"}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://watch-atlas.pages.dev/manifest.json",
+    "manifest": {
+      "id": "community.watchatlas",
+      "version": "1.0.0",
+      "name": "Watch Atlas",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "wa-new-releases", "name": "New Movie Releases · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "wa-new-shows", "name": "New Shows · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "wa-fresh-episodes", "name": "Fresh Episodes · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "wa-new-digital", "name": "New Digital Releases · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "wa-tonight", "name": "Tonight · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "wa-tonight", "name": "Tonight · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "wa-hidden-gems", "name": "Hidden Gems · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "wa-hidden-gems", "name": "Hidden Gems · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "series", "id": "wa-short-series", "name": "Short Series · Watch Atlas", "extra": [{"name": "skip"}]},
+        {"type": "movie", "id": "wa-comedy", "name": "Comedy · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Romantic Comedy", "Dark Comedy", "Satire", "Slapstick", "Buddy Comedy", "Mockumentary", "Screwball", "Stand-up & Sketch"]}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-comedy", "name": "Comedy · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Romantic Comedy", "Dark Comedy", "Satire", "Slapstick", "Buddy Comedy", "Mockumentary", "Screwball", "Stand-up & Sketch"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-action", "name": "Action · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Martial Arts", "Espionage", "Heist", "Revenge", "Military", "Superhero", "Car Chases"]}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-action", "name": "Action · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Martial Arts", "Espionage", "Heist", "Revenge", "Military", "Superhero", "Car Chases"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-drama", "name": "Drama · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Courtroom", "Historical", "Family Drama", "Coming Of Age", "Medical", "Sports", "Biographical"]}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-drama", "name": "Drama · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Courtroom", "Historical", "Family Drama", "Coming Of Age", "Medical", "Sports", "Biographical"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-thriller", "name": "Thriller · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Psychological", "Conspiracy", "Political", "Legal", "Survival", "Techno Thriller"]}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-thriller", "name": "Thriller · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Psychological", "Conspiracy", "Political", "Legal", "Survival", "Techno Thriller"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-horror", "name": "Horror · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Slasher", "Supernatural", "Zombie", "Vampire", "Werewolf", "Found Footage", "Folk Horror", "Body Horror", "Gothic", "Creature", "Horror Comedy"]}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-horror", "name": "Horror · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Slasher", "Supernatural", "Zombie", "Vampire", "Werewolf", "Found Footage", "Folk Horror", "Body Horror", "Gothic", "Creature", "Horror Comedy"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-family", "name": "Family · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Family Comedy", "Family Adventure", "Fairy Tale"]}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-family", "name": "Family · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Family Comedy", "Family Adventure", "Fairy Tale"]}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-all", "name": "All Movies · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Comedy", "Action", "Adventure", "Thriller", "Science Fiction", "Fantasy", "Drama", "Mystery", "Romance", "Horror", "Documentaries", "Animation", "Family", "Reality & Competition", "Westerns", "Music & Performance", "War", "Crime", "Biographical", "Historical", "Musical", "Sports", "Romantic Comedy", "Dark Comedy", "Satire", "Slapstick", "Buddy Comedy", "Mockumentary", "Screwball", "Stand-up & Sketch", "Martial Arts", "Espionage", "Heist", "Revenge", "Military", "Superhero", "Car Chases", "Magical Adventure", "Family Adventure", "Animated Adventure", "Survival", "Psychological", "Conspiracy", "Political", "Legal", "Techno Thriller", "Space", "First Contact", "Time Travel", "Cyberpunk", "Dystopian", "Post Apocalyptic", "Epic Fantasy", "Urban Fantasy", "Fairy Tale", "Sword Sorcery", "Courtroom", "Family Drama", "Coming Of Age", "Medical", "Whodunit", "Detective", "Amateur Sleuth", "Cozy Mystery", "Noir", "Period Romance", "Romantic Drama", "LGBTQ+ Romance", "Slasher", "Supernatural", "Zombie", "Vampire", "Werewolf", "Found Footage", "Folk Horror", "Body Horror", "Gothic", "Creature", "Horror Comedy", "Nature", "Science", "History", "True Crime", "Society", "Anime", "Stop Motion", "Adult Animation", "Family Comedy", "Cooking", "Renovation", "Talent", "Dating", "Game Show", "Spaghetti Western", "Revisionist Western", "Concert", "Music Documentary", "Gangster"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-all", "name": "All Shows · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Comedy", "Action", "Adventure", "Thriller", "Science Fiction", "Fantasy", "Drama", "Mystery", "Romance", "Horror", "Documentaries", "Animation", "Family", "Reality & Competition", "Westerns", "Music & Performance", "War", "Crime", "Biographical", "Historical", "Musical", "Sports", "Romantic Comedy", "Dark Comedy", "Satire", "Slapstick", "Buddy Comedy", "Mockumentary", "Screwball", "Stand-up & Sketch", "Martial Arts", "Espionage", "Heist", "Revenge", "Military", "Superhero", "Car Chases", "Magical Adventure", "Family Adventure", "Animated Adventure", "Survival", "Psychological", "Conspiracy", "Political", "Legal", "Techno Thriller", "Space", "First Contact", "Time Travel", "Cyberpunk", "Dystopian", "Post Apocalyptic", "Epic Fantasy", "Urban Fantasy", "Fairy Tale", "Sword Sorcery", "Courtroom", "Family Drama", "Coming Of Age", "Medical", "Whodunit", "Detective", "Amateur Sleuth", "Cozy Mystery", "Noir", "Period Romance", "Romantic Drama", "LGBTQ+ Romance", "Slasher", "Supernatural", "Zombie", "Vampire", "Werewolf", "Found Footage", "Folk Horror", "Body Horror", "Gothic", "Creature", "Horror Comedy", "Nature", "Science", "History", "True Crime", "Society", "Anime", "Stop Motion", "Adult Animation", "Family Comedy", "Cooking", "Renovation", "Talent", "Dating", "Game Show", "Spaghetti Western", "Revisionist Western", "Concert", "Music Documentary", "Gangster"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-adventure", "name": "Adventure · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Magical Adventure", "Family Adventure", "Animated Adventure", "Survival", "Historical"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-adventure", "name": "Adventure · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Magical Adventure", "Family Adventure", "Animated Adventure", "Survival", "Historical"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-sci-fi", "name": "Science Fiction · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Space", "First Contact", "Time Travel", "Cyberpunk", "Dystopian", "Post Apocalyptic"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-sci-fi", "name": "Science Fiction · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Space", "First Contact", "Time Travel", "Cyberpunk", "Dystopian", "Post Apocalyptic"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-fantasy", "name": "Fantasy · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Epic Fantasy", "Urban Fantasy", "Fairy Tale", "Sword Sorcery", "Magical Adventure"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-fantasy", "name": "Fantasy · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Epic Fantasy", "Urban Fantasy", "Fairy Tale", "Sword Sorcery", "Magical Adventure"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-mystery", "name": "Mystery · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Whodunit", "Detective", "Amateur Sleuth", "Cozy Mystery", "Noir"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-mystery", "name": "Mystery · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Whodunit", "Detective", "Amateur Sleuth", "Cozy Mystery", "Noir"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-romance", "name": "Romance · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Romantic Comedy", "Period Romance", "Romantic Drama", "LGBTQ+ Romance"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-romance", "name": "Romance · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Romantic Comedy", "Period Romance", "Romantic Drama", "LGBTQ+ Romance"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-documentary", "name": "Documentaries · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Nature", "Science", "History", "True Crime", "Music", "Sports", "Society"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-documentary", "name": "Documentaries · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Nature", "Science", "History", "True Crime", "Music", "Sports", "Society"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-animation", "name": "Animation · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Anime", "Stop Motion", "Adult Animation", "Animated Adventure"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-animation", "name": "Animation · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Anime", "Stop Motion", "Adult Animation", "Animated Adventure"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-reality", "name": "Reality & Competition · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Cooking", "Renovation", "Survival", "Talent", "Dating", "Game Show"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-reality", "name": "Reality & Competition · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Cooking", "Renovation", "Survival", "Talent", "Dating", "Game Show"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-western", "name": "Westerns · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Spaghetti Western", "Revisionist Western"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-western", "name": "Westerns · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Spaghetti Western", "Revisionist Western"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-music", "name": "Music & Performance · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Concert", "Musical", "Music Documentary"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-music", "name": "Music & Performance · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Concert", "Musical", "Music Documentary"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-war", "name": "War · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Military", "Historical"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-war", "name": "War · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Military", "Historical"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-crime", "name": "Crime · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Heist", "Detective", "Gangster", "True Crime", "Noir"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-crime", "name": "Crime · Watch Atlas", "extra": [{"name": "genre", "options": ["All", "Heist", "Detective", "Gangster", "True Crime", "Noir"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-short-watches", "name": "Short Watches · Watch Atlas", "extra": [{"name": "genre", "options": ["All"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-short-watches", "name": "Short Watches · Watch Atlas", "extra": [{"name": "genre", "options": ["All"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-finished", "name": "Ended Series · Watch Atlas", "extra": [{"name": "genre", "options": ["All"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "wa-rewind", "name": "Rewind · Watch Atlas", "extra": [{"name": "genre", "options": ["All"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "wa-rewind", "name": "Rewind · Watch Atlas", "extra": [{"name": "genre", "options": ["All"], "isRequired": true}, {"name": "skip"}]},
+        {"type": "movie", "id": "search", "name": "Movies · Watch Atlas", "extra": [{"name": "search", "isRequired": true}, {"name": "skip"}]},
+        {"type": "series", "id": "search", "name": "Shows · Watch Atlas", "extra": [{"name": "search", "isRequired": true}, {"name": "skip"}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://9662a158fccb-cinema-time-machine.baby-beamup.club/manifest.json",
+    "manifest": {
+      "id": "community.cinema.timemachine",
+      "version": "0.1.0",
+      "name": "Cinema Time Machine",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "ctm-movies", "name": "Time Machine — Films", "extra": [{"name": "genre", "options": ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006", "2005", "2004", "2003", "2002", "2001", "2000", "1999", "1998", "1997", "1996", "1995", "1994", "1993", "1992", "1991", "1990", "1989", "1988", "1987", "1986", "1985", "1984", "1983", "1982", "1981", "1980", "1979", "1978", "1977", "1976", "1975", "1974", "1973", "1972", "1971", "1970", "1969", "1968", "1967", "1966", "1965", "1964", "1963", "1962", "1961", "1960", "1959", "1958", "1957", "1956", "1955", "1954", "1953", "1952", "1951", "1950", "1949", "1948", "1947", "1946"], "isRequired": false}, {"name": "skip", "isRequired": false}]},
+        {"type": "series", "id": "ctm-series", "name": "Time Machine — TV", "extra": [{"name": "genre", "options": ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006", "2005", "2004", "2003", "2002", "2001", "2000", "1999", "1998", "1997", "1996", "1995", "1994", "1993", "1992", "1991", "1990", "1989", "1988", "1987", "1986", "1985", "1984", "1983", "1982", "1981", "1980", "1979", "1978", "1977", "1976", "1975", "1974", "1973", "1972", "1971", "1970", "1969", "1968", "1967", "1966", "1965", "1964", "1963", "1962", "1961", "1960", "1959", "1958", "1957", "1956", "1955", "1954", "1953", "1952", "1951", "1950", "1949", "1948", "1947", "1946"], "isRequired": false}, {"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "ctm-thisweek", "name": "This Week, Years Ago", "extra": [{"name": "genre", "options": ["10 years ago", "25 years ago", "40 years ago", "50 years ago"], "isRequired": false}, {"name": "skip", "isRequired": false}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://imdb-popular-stremio.vercel.app/manifest.json",
+    "manifest": {
+      "id": "community.imdb-popular",
+      "version": "2.1.0",
+      "name": "IMDb Popular",
+      "types": ["movie", "series"],
+      "resources": ["catalog"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "imdb-popular-movies", "name": "IMDb Popular Movies", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Musical", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller", "War"]}, {"name": "search"}, {"name": "skip"}]},
+        {"type": "series", "id": "imdb-popular-series", "name": "IMDb Popular Series", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Drama", "Family", "Fantasy", "History", "Horror", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western"]}, {"name": "search"}, {"name": "skip"}]},
+        {"type": "movie", "id": "imdb-trending-movies", "name": "IMDb Trending Movies", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Musical", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller", "War"]}, {"name": "search"}, {"name": "skip"}]},
+        {"type": "series", "id": "imdb-trending-series", "name": "IMDb Trending Series", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Drama", "Family", "Fantasy", "History", "Horror", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western"]}, {"name": "search"}, {"name": "skip"}]},
+        {"type": "movie", "id": "imdb-top-rated-movies", "name": "IMDb Top Rated Movies", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Musical", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller", "War"]}, {"name": "search"}, {"name": "skip"}]},
+        {"type": "series", "id": "imdb-top-rated-series", "name": "IMDb Top Rated Series", "extra": [{"name": "genre", "options": ["Action", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Drama", "Family", "Fantasy", "History", "Horror", "Mystery", "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western"]}, {"name": "search"}, {"name": "skip"}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://api.stremboxd.com/manifest.json",
+    "manifest": {
+      "id": "community.stremboxd",
+      "version": "2.1.0",
+      "name": "Stremboxd",
+      "types": ["movie"],
+      "resources": ["catalog", {"name": "meta", "types": ["movie"], "idPrefixes": ["tt"]}],
+      "catalogs": [
+        {"type": "movie", "id": "letterboxd-popular", "name": "Popular This Week", "extra": [{"name": "genre", "options": ["Recently Added", "Oldest Added", "Film Name", "Release Date (Newest)", "Release Date (Oldest)", "Average Rating (High)", "Average Rating (Low)", "Popularity", "Popularity (Week)", "Popularity (Month)", "Shortest", "Longest", "Shuffle", "Released Only", "Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Mystery", "Romance", "Science Fiction", "TV Movie", "Thriller", "War", "Western", "2020s", "2010s", "2000s", "1990s", "1980s", "1970s", "1960s", "1950s", "1940s", "1930s", "1920s"], "isRequired": false, "optionsLimit": 1}, {"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "letterboxd-top250", "name": "Top 250 Narrative Features", "extra": [{"name": "genre", "options": ["Recently Added", "Oldest Added", "Film Name", "Release Date (Newest)", "Release Date (Oldest)", "Average Rating (High)", "Average Rating (Low)", "Popularity", "Popularity (Week)", "Popularity (Month)", "Shortest", "Longest", "Shuffle", "Released Only", "Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Mystery", "Romance", "Science Fiction", "TV Movie", "Thriller", "War", "Western", "2020s", "2010s", "2000s", "1990s", "1980s", "1970s", "1960s", "1950s", "1940s", "1930s", "1920s"], "isRequired": false, "optionsLimit": 1}, {"name": "skip", "isRequired": false}]},
+        {"type": "movie", "id": "letterboxd-search", "name": "Search Letterboxd", "extra": [{"name": "search", "isRequired": true}]}
+      ]
+    }
+  },
+  {
+    "transportUrl": "https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json",
+    "manifest": {
+      "id": "org.stremio.pubdomainmovies",
+      "version": "1.0.0",
+      "name": "Public Domain Movies",
+      "types": ["movie"],
+      "resources": ["catalog", "stream"],
+      "idPrefixes": ["tt"],
+      "catalogs": [
+        {"type": "movie", "id": "publicdomainmovies", "extra": [{"name": "skip"}, {"name": "search"}]}
+      ]
+    }
+  }
+]

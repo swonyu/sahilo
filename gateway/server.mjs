@@ -1,4 +1,5 @@
 import { localHeaders, remoteSourcesEnabled } from './provider-policy.mjs';
+import cinemaDescriptors from '../frontend/src/common/cinema.json' with { type: 'json' };
 import { mountPublicReading } from './public-reading.mjs';
 import { mountReadingSources } from './reading-sources.mjs';
 import { mountReadingWebseed } from './integrations/reading-webseed.mjs';
@@ -189,8 +190,8 @@ export function createGateway(options = {}) {
     suwayomiFilename: options.suwayomiMangaConfigFile ?? process.env.STREAMIO_SUWAYOMI_CONFIG_FILE,
     logger: options.logger ?? console,
   });
-  const origin = new URL(options.publicOrigin ?? process.env.PUBLIC_ORIGIN ?? 'http://127.0.0.1:8080')
-    .origin;
+  const publicOrigin = options.publicOrigin ?? process.env.PUBLIC_ORIGIN ?? 'http://127.0.0.1:8080';
+  const origin = new URL(publicOrigin).origin;
   const privateValue = options.privateOrigin ?? process.env.PRIVATE_ORIGIN;
   const privateOrigin = privateValue ? new URL(privateValue).origin : null;
   const directWeb = options.directWeb ?? process.env.DIRECT_WEB === 'true';
@@ -225,6 +226,12 @@ export function createGateway(options = {}) {
         .filter(validUsername),
   );
   const allowStreaming = options.allowStreaming ?? process.env.ALLOW_STREAMING_SERVER === 'true';
+  const cinema = options.catalogPreset === 'cinema';
+  if (options.catalogPreset !== undefined &&
+      (!cinema || options.localStandalone !== true || directWeb !== true || options.localOnly ||
+       sharedAddonsEnabled || options.privateAddonTransport || privateOrigin || allowStreaming ||
+       publicOrigin !== origin || !origin.startsWith('http://127.0.0.1:') || Number(new URL(origin).port) < 1024))
+    throw Error('The cinema catalog requires a standalone direct-play loopback gateway.');
   const serverUnavailableMessage = directWeb
     ? 'This player uses direct HTTPS streams.'
     : 'Server playback is available through the private network endpoint.';
@@ -714,7 +721,10 @@ export function createGateway(options = {}) {
       // Select only the authenticated account, never a query, path, or forwarded
       // identity header. The username validator excludes path separators.
       if (!validUsername(req.auth.username)) throw new Error('Invalid authenticated account.');
-      if (sharedAddonsEnabled) {
+      if (cinema) {
+        // A preset never reads or merges site, shared or account add-on files.
+        addonDescriptors = cinemaDescriptors;
+      } else if (sharedAddonsEnabled) {
         // A saved shared bundle is authoritative for every account. Unused
         // legacy account/default files must not prevent a new user loading it.
         addonDescriptors = privateAddons ? await privateAddons.descriptors(req.siteOrigin) : await sharedAddons.read();
@@ -749,7 +759,8 @@ export function createGateway(options = {}) {
       sharedAddons: sharedAddonsEnabled,
       ...(options.localStandalone === true && directWeb && !req.isPrivateSite && !sharedAddonsEnabled &&
           req.siteOrigin === origin && new URL(origin).protocol === 'http:' && new URL(origin).hostname === '127.0.0.1'
-        ? { localStandalone: true, remoteSourcesEnabled: remoteSourcesEnabled() } : {}),
+        ? { localStandalone: true, remoteSourcesEnabled: cinema || remoteSourcesEnabled() } : {}),
+      ...(cinema ? { catalogPreset: 'cinema' } : {}),
       ...(privateAddons ? { privateAddonTransport: true } : {}),
     });
   });
@@ -834,6 +845,7 @@ export function createGateway(options = {}) {
   });
   mountAtlas(app, {
     requireAuth,
+    cinema,
     readRecoveryStatus: () => recovery.status(),
     recovery, revokeUser,
     requests: signupRequests,

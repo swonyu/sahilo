@@ -2,7 +2,7 @@
 
 Sahilo is a self-hosted web app for **movies and TV series**. Browse film collections, pick an episode and adjust Arabic subtitles. A React client handles discovery and playback. A Node.js gateway manages sign-in, libraries and the titles that qualify for the community shelf.
 
-[Movie collections](frontend/src/routes/StreamingServices/movieCollections.js) · [Episode selection](frontend/src/routes/Details/useEpisodeNavigation.ts) · [Subtitle renderer](frontend/scripts/libass/README.md)
+[Movie and TV settings](#cinema-settings) · [Movie collections](frontend/src/routes/StreamingServices/movieCollections.js) · [Episode selection](frontend/src/routes/Details/useEpisodeNavigation.ts) · [Subtitle renderer](frontend/scripts/libass/README.md)
 
 ![Sahilo Home shows a featured movie above six TV series with illustrative artwork](docs/movie-discovery.jpg)
 
@@ -18,6 +18,7 @@ From the repository root, run this with Node.js 22.15 or newer. No installation,
 
 ```sh
 node tools/movie-series.test.mjs
+node tools/cinema.test.mjs
 ```
 
 The [test](tools/movie-series.test.mjs) uses fictional viewing histories and in-memory metadata responses. It runs the [gateway ranking](gateway/community-popularity.mjs#L39-L65) and the [Home client](frontend/src/routes/Board/communityClient.js#L20-L33) together.
@@ -27,6 +28,35 @@ The [test](tools/movie-series.test.mjs) uses fictional viewing histories and in-
 - If the third viewer opts out, neither title qualifies. The client requests no title details.
 
 For the 30-day boundary, removal rules and malformed records, run `node gateway/community-popularity.test.mjs`. The [gateway route](gateway/account-library.mjs#L86-L101) returns only the qualifying title IDs and types with the window and threshold. The [React shelf](frontend/src/routes/Board/CommunityShelf.js) renders their metadata.
+
+The [Cinema check](tools/cinema.test.mjs) exercises the preset without contacting providers. It checks the source list, rejects a changed endpoint, and follows movie and TV cover data into the detail links.
+
+## Cinema settings
+
+[Open the settings file](frontend/src/common/cinema.json). The Cinema preset contains 27 add-ons with 344 catalog definitions. They include movies, TV series and anime. Some add-ons provide subtitles or playback choices and have no catalog of their own. On Home, choose **More catalogues** to load another batch. An empty shelf still uses a slot, so missing titles cannot trigger a scan of the entire preset.
+
+| What you see | Where it comes from |
+| :--- | :--- |
+| Film posters, TV covers and wide Home images | [Cinemeta](frontend/src/common/cinema.json#L2-L17) supplies metadata. [Home](frontend/src/routes/Board/discoveryClient.js) keeps separate poster and backdrop fields. Missing artwork has a [local fallback](frontend/src/common/artworkFallback.js). |
+| Arabic films and shows | [ArabCinemeta](frontend/src/common/cinema.json#L306-L321) provides catalog lists. |
+| Movie and episode source options | The [public Torrentio manifest](frontend/src/common/cinema.json#L392-L402) supplies stream information. The compact source list calls it **Playback**. |
+| Subtitle choices | [OpenSubtitles, SubPool and Strelingo](frontend/src/common/cinema.json#L404-L438) include an English and Arabic dual subtitle configuration. |
+
+The public preset omits a saved 101Catalogs installation for Chinese series, family movies and Korean series. That installation needs its own configuration link. The preset contains no personal provider credentials, debrid keys, account profiles or viewing history.
+
+### Start Cinema
+
+After [building the app](#build-both-parts) and running `npm run init`, stop the standard server. From `gateway` run the following command.
+
+```sh
+npm run cinema
+```
+
+Open [Cinema on this computer](http://127.0.0.1:8082) with the same viewer account. Choose **Movies** or **Series** on Home. Open a movie to see its playback options. For a series, select an episode first. To return to the default local setup, stop Cinema and run `npm start`.
+
+Cinema allows the browser to request third-party catalogs, artwork, metadata, subtitle information and playback sources. Providers and their image hosts can see your IP address and requested titles or IDs. Availability depends on those services. If a browser already holds incompatible account or source settings, try a fresh browser profile. Setup leaves that stored data in place.
+
+This build supports direct playback. It includes no torrent engine, debrid account or media files. A torrent-only result may leave the list empty. [Episode autoplay](frontend/src/common/episodeAutoplay.js) skips unmarked Torrentio results, even when they point to a different host. A cache label cannot guarantee playback. Use only authorized sources.
 
 ## Build both parts
 

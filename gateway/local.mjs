@@ -5,15 +5,25 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { once } from 'node:events';
 import express from 'express';
+import cinemaDescriptors from '../frontend/src/common/cinema.json' with { type: 'json' };
 import { UserStore, passwordHash } from './store.mjs';
 import { localHeaders, remoteSourcesEnabled } from './provider-policy.mjs';
 
-const remoteEnabled = remoteSourcesEnabled();
 const host = '127.0.0.1';
 const data = fileURLToPath(new URL('./.local', import.meta.url));
 const build = fileURLToPath(new URL('../frontend/build', import.meta.url));
 const users = join(data, 'users.json');
 const addons = join(data, 'site-addons.json');
+
+// The bundled core issues its own requests from a worker. Restrict that worker
+// to the preset and Cinemeta's catalog host. The page can still load HTTPS
+// playback URLs, including HLS segments from provider-selected media hosts.
+const workerOrigins = new Set(cinemaDescriptors.map(({ transportUrl }) => new URL(transportUrl).origin));
+workerOrigins.add('https://cinemeta-catalogs.strem.io');
+export function cinemaPolicy(path) {
+  const script = path.endsWith('.js') && !path.includes('/workers/hls.');
+  return "connect-src 'self' blob: data: " + (script ? [...workerOrigins].join(' ') : 'https:');
+}
 
 export function localPort(value, fallback) {
   if (value === undefined) return fallback;
@@ -66,7 +76,10 @@ async function checkBuild() {
   }
 }
 
-async function start(port, webPort) {
+async function start(port, webPort, cinema) {
+  // Cinema enables the browser catalog only. Gateway provider transports
+  // still require their own explicit SAHILO_ALLOW_REMOTE opt-in.
+  const remoteEnabled = cinema || remoteSourcesEnabled();
   if (port === webPort) throw Error('Choose different ports for the gateway and frontend.');
   await directory(data);
   const store = new UserStore(users);
@@ -82,6 +95,10 @@ async function start(port, webPort) {
   web.use((req, res, next) => {
     if (req.headers.host !== host + ':' + webPort) return res.status(421).end();
     res.set('X-Content-Type-Options', 'nosniff');
+    if (cinema) {
+      res.set('Content-Security-Policy', cinemaPolicy(req.path));
+      res.set('Referrer-Policy', 'no-referrer');
+    }
     next();
   });
   web.use(express.static(build, { dotfiles: 'deny', redirect: false, index: 'index.html' }));
@@ -104,6 +121,7 @@ async function start(port, webPort) {
       atlasUsers: process.env.SAHILO_LOCAL_OWNER === '1' ? ['viewer'] : [],
       recoveryMailer: { enabled: false, setupMessage: 'Mail is off in the local edition.' },
       celebrationAccountIds: [], localOnly: !remoteEnabled, localStandalone: true,
+      catalogPreset: cinema ? 'cinema' : undefined,
     });
     gateway.server.listen(port, host);
     await once(gateway.server, 'listening');
@@ -112,7 +130,8 @@ async function start(port, webPort) {
     gateway?.server.close();
     throw error;
   }
-  console.log('Open ' + origin + (remoteEnabled ? ' (remote sources enabled).' : ' (local sources only).'));
+  const mode = cinema ? 'cinema catalog enabled' : remoteEnabled ? 'remote sources enabled' : 'local sources only';
+  console.log('Open ' + origin + ' (' + mode + ').');
   let closing = false;
   function stop() {
     if (closing) return;
@@ -131,11 +150,13 @@ async function start(port, webPort) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const port = localPort(process.env.SAHILO_PORT, 8080);
-    const webPort = localPort(process.env.SAHILO_WEB_PORT, 8081);
-    if (!process.argv[2]) await start(port, webPort);
+    // Separate origins keep browser profile storage separate by default.
+    const cinema = process.argv[2] === 'cinema';
+    const port = localPort(process.env.SAHILO_PORT, cinema ? 8082 : 8080);
+    const webPort = localPort(process.env.SAHILO_WEB_PORT, cinema ? 8083 : 8081);
+    if (!process.argv[2] || cinema) await start(port, webPort, cinema);
     else if (process.argv[2] === 'init') await createViewer(port);
-    else throw Error('Run npm run init to create the viewer or npm start to serve the app.');
+    else throw Error('Use npm run init, npm start or npm run cinema.');
   } catch (error) {
     console.error(error.code === 'EADDRINUSE' ? 'A local port is in use. Set SAHILO_PORT and SAHILO_WEB_PORT.' : error.message);
     process.exitCode = 1;

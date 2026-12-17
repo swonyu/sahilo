@@ -141,7 +141,7 @@ test('sharing changes and visible focus refresh; cleanup cancels and removes eve
 
 test('Board counts the optional community row accurately without moving Surprise me or the hero', () => {
     const boardSource = compile('Board.js');
-    for (const [managed, continuation, navigation] of [[false, false, false], [true, false, false], [true, true, false], [false, false, true], [true, true, true]]) {
+    for (const [managed, continuation, navigation, cinema = false] of [[false, false, false], [true, false, false], [true, true, false], [false, false, true], [true, true, true], [true, true, true, true], [true, false, false, true]]) {
         let leadingRows;
         const mocks = {
             react: { createElement, useMemo: fn => fn(), useCallback: fn => fn, useState: value => [value, () => {}], useRef: value => ({ current: value }), useLayoutEffect() {} }, classnames: (...args) => args.filter(Boolean).join(' '),
@@ -153,6 +153,7 @@ test('Board counts the optional community row accurately without moving Surprise
             'stremio/components': { MainNavBars: 'MainNavBars', EventModal: 'EventModal', MetaRow: 'MetaRow' },
             'stremio/components/WatchCategoryNav/WatchCategoryNav': 'WatchCategoryNav',
             'stremio/common/watchCategories': require('../src/common/watchCategories'),
+            '../../common/remoteSources': { cinemaActive: () => cinema },
             './useBoard': () => [{ catalogs: [] }, () => {}],
             './useContinueWatchingPreview': () => ({ items: continuation ? [title()] : [] }),
             './useLiveTvContinueWatching': { default: () => ({ items: continuation ? [title()] : [] }) },
@@ -169,10 +170,11 @@ test('Board counts the optional community row accurately without moving Surprise
         const scroll = nodes(module.exports()).find(node => node.attrs['data-page-scroll-root']);
         const children = scroll.children.flat(Infinity).filter(child => child && typeof child === 'object');
         assert.equal(leadingRows, children.length);
-        assert.equal(leadingRows, 4 + 2 * Number(managed) + (continuation ? 2 : 0));
+        assert.equal(leadingRows, 3 + Number(navigation || !cinema) + Number(managed) + Number(managed && !cinema) + (continuation ? 2 : 0));
         assert.deepEqual(children.slice(0, 2).map(child => child.type), ['SurpriseMe', 'BoardHero']);
         assert.equal(children.some(child => child.type === 'CommunityShelf'), managed);
-        assert.equal(children.some(child => child.type === 'ReadingShelves'), managed);
-        assert.ok(children.some(child => child.type === 'WatchCategoryNav'));
+        assert.equal(children.some(child => child.type === 'ReadingShelves'), managed && !cinema);
+        const links = children.find(child => child.type === 'WatchCategoryNav')?.attrs.links || [];
+        assert.deepEqual(links.map(link => link.id), [...(navigation ? ['movie'] : []), ...(cinema ? [] : ['books', 'manga'])]);
     }
 });

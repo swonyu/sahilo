@@ -19,7 +19,7 @@ const safeDoabCover = (value) => {
 };
 const { remoteSourcesAllowed } = require('../../common/remoteSources');
 const bookCover = (book) => {
-    if (!remoteSourcesAllowed() && book?.providerId !== 'obp') return null;
+    if (!remoteSourcesAllowed('reading') && book?.providerId !== 'obp') return null;
     if (book?.id === 'orbit-the-last-wish-stok' && book.providerId === 'orbit') {
         return { credit: 'Open Library cover catalog', src: 'https://covers.openlibrary.org/b/isbn/9780316055086-M.jpg?default=false' };
     }

@@ -97,14 +97,16 @@ const homeCatalogs = (catalogs, reserved = []) => {
     });
 };
 const featuredOf = (items, category = 'all', options = {}) => {
-    const unique = distinct(items).filter((item) => (item.background || item.poster) && detailsHref(item));
-    if (category === 'all' && options.preserveOrder) return unique.slice(0, 5);
-    const groups = [
-        unique.filter((item) => item.type === 'movie' && !isAnime(item)),
-        unique.filter((item) => item.type === 'series' && !isAnime(item)),
-        unique.filter(isAnime),
-    ];
-    if (category !== 'all') return (groups[{ movie: 0, series: 1, anime: 2 }[category]] || []).slice(0, 5);
+    // A movie with art must never hide an unillustrated series in the Series tab.
+    const categoryOf = (item) => isAnime(item) ? 'anime' : item.type;
+    const candidates = distinct(items).filter((item) => detailsHref(item)
+        && (category === 'all' || categoryOf(item) === category));
+    const withArtwork = candidates.filter(({ background, poster }) =>
+        [background, poster].some((src) => typeof src === 'string' && src.trim()));
+    const unique = withArtwork.length ? withArtwork : candidates;
+    if (category !== 'all' || options.preserveOrder) return unique.slice(0, 5);
+    const groups = ['movie', 'series', 'anime'].map((kind) =>
+        unique.filter((item) => categoryOf(item) === kind));
     const result = [];
     while (result.length < 5 && groups.some((group) => group.length)) {
         for (const group of groups) if (group.length && result.length < 5) result.push(group.shift());

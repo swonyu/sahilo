@@ -174,18 +174,60 @@ function mountHeader({ fullscreen = false, supported = true } = {}) {
     return { calls, render };
 }
 
-test('skip control focuses the route heading or the main landmark without scrolling', () => {
-    const render = mount('components/MainNavBars/MainNavBars.tsx', {
+function mountNavigation({ cinema = false, workspace = null } = {}) {
+    return mount('components/MainNavBars/MainNavBars.tsx', {
         'react-router-dom': { Link: 'Link' },
         'stremio/translations/sourceLanguage': { sourceLanguage: () => 'en' },
         'stremio/components/NavBar': { VerticalNavBar: 'VerticalNavBar', HorizontalNavBar: 'HorizontalNavBar' },
         'stremio/services/GamepadNavigation': { useContentGamepadNavigation() {}, useVerticalNavGamepadNavigation() {} },
         './FeedbackDialog': 'FeedbackDialog',
         'stremio/routes/StreamingServices/servicesCopy': require('../src/routes/StreamingServices/servicesCopy'),
-        'stremio/common/useWorkspaceAccess': () => null,
+        'stremio/common/useWorkspaceAccess': () => workspace,
+        'stremio/common/remoteSources': { cinemaActive: () => cinema },
         'stremio/common/addonsAccess': require('../src/common/addonsAccess'),
         'stremio/core/accountStorage': { isWebsiteAccount: () => true },
     });
+}
+
+test('Cinema removes reading shortcuts from the shared navigation and account menu only', () => {
+    const workspace = { username: 'viewer', atlas: false };
+    for (const cinema of [false, true]) {
+        const shell = mountNavigation({ cinema, workspace })({ route: 'board' });
+        const tabs = findNode(shell, node => node.type === 'VerticalNavBar').attrs.tabs;
+        const menu = mount(navDirectory + '/NavMenu/NavMenuContent.js', {
+            'stremio/common/workspaceUiCopy': require('../src/common/workspaceUiCopy'),
+            'react-router': { useNavigate: () => () => {} },
+            '@stremio/stremio-icons/react': { default: 'Icon' },
+            'stremio/core': { useCore: () => ({}) },
+            'stremio/components': { Button: 'Button' },
+            'stremio/common/Fullscreen': { useFullscreen: () => [] },
+            'stremio/common/useProfile': () => ({ auth: null, settings: {} }),
+            'stremio/common/usePWA': () => [],
+            'stremio/common/useInstallPrompt': { default: () => null },
+            'stremio/common/usePlayUrl': { default: () => ({}) },
+            'stremio/common/Toast/useToast': () => ({}),
+            'stremio/common/CoreSuspender': { withCoreSuspender: component => component },
+            'stremio/common/useStreamingServer': () => ({}),
+            'stremio/routes/StreamingServices/servicesCopy': require('../src/routes/StreamingServices/servicesCopy'),
+            'stremio/common/useWorkspaceAccess': { default: () => workspace },
+            'stremio/common/remoteSources': { cinemaActive: () => cinema },
+            'stremio/common/websiteAvatar': require('../src/common/websiteAvatar'),
+            'stremio/core/accountStorage': { isWebsiteAccount: () => true },
+            'stremio/common/addonsAccess': require('../src/common/addonsAccess'),
+            './styles': styles,
+        })({});
+        const menuLinks = nodes(menu).map(({ attrs }) => attrs.href);
+        for (const path of ['/books', '/manga', '/services', '/calendar', '/settings']) {
+            const visible = !cinema || !['/books', '/manga'].includes(path);
+            assert.equal(tabs.some(tab => tab.href === path), visible, path);
+            assert.equal(menuLinks.includes('#' + path), visible, path);
+        }
+        assert.ok(menuLinks.includes('/logout'));
+    }
+});
+
+test('skip control focuses the route heading or the main landmark without scrolling', () => {
+    const render = mountNavigation();
     const calls = [];
     const focus = (name) => ({ focus(options) { calls.push([name, options.preventScroll]); } });
     const skip = (tree) => findNode(tree, ({ type, children }) => type === 'button' && children.includes('skipToContent')).attrs.onClick();

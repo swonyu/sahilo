@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { createSiteDefaults, preparePrivateAddonProfile, SETUP_ERROR } = require('../src/core/siteDefaults');
+const { createSiteDefaults, preparePrivateAddonProfile, SETUP_ERROR, CinemaSetupError } = require('../src/core/siteDefaults');
 const { queueSettingsUpdate, invalidateSettingsUpdates } = require('../src/core/settingsUpdates');
 
 const addon = (id = 'open', version = '1.0.0') => ({
@@ -741,6 +741,144 @@ test('malformed catalogue capability bundles fail setup before settings or add-o
 const standalone = {
     localStandalone: true, sharedAddons: false, addonDescriptors: [], directPlayback: true, streamingServerUrl: null,
 };
+const cinemaOrigin = 'http://127.0.0.1:8082';
+const cinema = {
+    ...standalone, catalogPreset: 'cinema', remoteSourcesEnabled: true,
+    addonDescriptors: require('../src/common/cinema.json'),
+};
+test('cinema installs only the reviewed catalog, enables discovery and skips unrelated SDKs', async () => {
+    const { configureRemoteSources, remoteSourcesAllowed } = require('../src/common/remoteSources');
+    const { loadDiscovery } = require('../src/routes/Board/discoveryClient');
+    const originalWindow = global.window, originalDocument = global.document;
+    const scripts = [];
+    global.window = { location: { origin: cinemaOrigin } };
+    global.document = {
+        head: { appendChild(node) { scripts.push(node); } },
+        createElement: type => ({ type }), getElementById: () => null,
+    };
+    try {
+        const f = fixture({ origin: cinemaOrigin, config: structuredClone(cinema) });
+        f.profile.settings.streamingServerUrl = 'http://127.0.0.1:11470/';
+        f.storage.set('streamio-direct-playback', '1');
+        await f.sync(true);
+        await f.sync();
+        assert.equal(remoteSourcesAllowed(), true);
+        assert.equal(remoteSourcesAllowed('reading'), false);
+        assert.equal(f.profile.settings.streamingServerUrl, cinemaOrigin + '/server/');
+        assert.deepEqual(scripts, []);
+        assert.deepEqual(f.profile.addons.map(item => item.transportUrl), cinema.addonDescriptors.map(item => item.transportUrl));
+        assert.equal(f.actions.filter(action => action.args.action === 'InstallAddon').length, cinema.addonDescriptors.length);
+        assert.equal(f.storage.get('streamio-direct-playback'), '1');
+        assert.equal(f.storage.get('library'), 'private library');
+        const result = await loadDiscovery({ seeds: [['movie', 'tt1']], fetchImpl: async (url, options) => {
+            assert.equal(url, 'https://v3-cinemeta.strem.io/meta/movie/tt1.json');
+            assert.equal(options.credentials, 'omit');
+            return { ok: true, json: async () => ({ meta: { type: 'movie', id: 'tt1', name: 'Test movie',
+                poster: 'https://poster.example.invalid/movie.jpg' } }) };
+        } });
+        assert.equal(result.items[0].poster, 'https://poster.example.invalid/movie.jpg');
+        const wrongSite = fixture({ origin: 'http://127.0.0.1:8084', config: cinema });
+        await assert.rejects(wrongSite.sync(true), CinemaSetupError);
+        assert.deepEqual(wrongSite.actions, []);
+        assert.equal(remoteSourcesAllowed(), false);
+    } finally {
+        configureRemoteSources(standalone, cinemaOrigin);
+        if (originalWindow === undefined) delete global.window;
+        else global.window = originalWindow;
+        if (originalDocument === undefined) delete global.document;
+        else global.document = originalDocument;
+    }
+});
+
+test('cinema rejects altered manifests, extra providers and ambiguous or mixed profiles before dispatch', async () => {
+    const { isStandaloneConfig, remoteSourcesAllowed } = require('../src/common/remoteSources');
+    const [first, ...others] = cinema.addonDescriptors;
+    const changed = patch => [{ ...first, ...patch }, ...others];
+    for (const patch of [
+        { catalogPreset: undefined }, { catalogPreset: 'custom' }, { catalogPreset: null },
+        { remoteSourcesEnabled: false }, { remoteSourcesEnabled: 'true' }, { remoteSourcesEnabled: undefined },
+        { localStandalone: false }, { directPlayback: false }, { streamingServerUrl: cinemaOrigin + '/server/' },
+        { sharedAddons: true }, { privateAddonTransport: true }, { sharedAddons: true, privateAddonTransport: true },
+        { addonDescriptors: null }, { addonDescriptors: [] }, { addonDescriptors: others },
+        { addonDescriptors: [...cinema.addonDescriptors].reverse() },
+        { addonDescriptors: [...cinema.addonDescriptors, addon('extra')] },
+        { addonDescriptors: changed({ transportUrl: first.transportUrl + '?key=unexpected' }) },
+        { addonDescriptors: changed({ transportUrl: 'https://provider.invalid/manifest.json' }) },
+        { addonDescriptors: changed({ manifest: { ...first.manifest, id: 'other' } }) },
+        { addonDescriptors: changed({ flags: { protected: true } }) }, { provider: 'https://provider.invalid' },
+    ]) {
+        const config = { ...cinema, ...patch };
+        assert.equal(isStandaloneConfig(config, cinemaOrigin), false);
+        const f = fixture({ origin: cinemaOrigin, config });
+        await assert.rejects(f.sync(true), { message: SETUP_ERROR });
+        assert.deepEqual(f.actions, []);
+        assert.equal(remoteSourcesAllowed(), false);
+    }
+    for (const origin of ['https://viewer.invalid', 'http://localhost:8082', 'http://127.1:8082',
+        'http://127.0.0.1:1023', 'http://127.0.0.1:65536', cinemaOrigin + '/', 'http://user@127.0.0.1:8082']) {
+        assert.equal(isStandaloneConfig(cinema, origin), false);
+    }
+});
+
+test('an active cinema profile revokes discovery when authentication fails or the gateway changes mode', async () => {
+    const { configureRemoteSources, remoteSourcesAllowed } = require('../src/common/remoteSources');
+    for (const response of [{ ok: false }, { ok: true, json: async () => standalone }]) {
+        const f = fixture({ origin: cinemaOrigin, fetchImpl: async () => response });
+        configureRemoteSources(cinema, cinemaOrigin);
+        assert.equal(remoteSourcesAllowed(), true);
+        await assert.rejects(f.sync(), CinemaSetupError);
+        assert.equal(remoteSourcesAllowed(), false);
+        assert.deepEqual(f.actions, []);
+    }
+});
+
+test('cinema cannot migrate a signed-in profile or opt into private transport', async () => {
+    for (const auth of [{ token: 'synthetic' }, null]) {
+        const original = JSON.stringify({ auth, addons: [addon('legacy')] });
+        const storage = new Map([['profile', original]]);
+        const config = auth ? cinema : { ...cinema, sharedAddons: true, privateAddonTransport: true,
+            addonDescriptors: [{ ...addon('proxy'), transportUrl: cinemaOrigin + '/site-addon-resource/' + 'a'.repeat(64)
+                + '/manifest.json', legacyTransportHash: 'b'.repeat(64) }] };
+        await assert.rejects(preparePrivateAddonProfile({
+            origin: cinemaOrigin, isManaged: () => true, digest: async () => 'b'.repeat(64),
+            storage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+            fetchImpl: async () => ({ ok: true, json: async () => config }),
+        }), { message: SETUP_ERROR });
+        assert.equal(storage.get('profile'), original);
+    }
+});
+
+test('cinema rejects stale guest providers before startup or refresh and preserves the stored profile', async () => {
+    const { configureRemoteSources, remoteSourcesAllowed } = require('../src/common/remoteSources');
+    const prepare = addons => preparePrivateAddonProfile({
+        origin: cinemaOrigin, isManaged: () => true,
+        storage: { getItem: () => JSON.stringify({ auth: null, addons, settings: { streamingServerUrl: cinemaOrigin + '/server/' } }),
+            setItem: () => assert.fail('unexpected migration') },
+        fetchImpl: async () => ({ ok: true, json: async () => cinema }),
+    });
+    const defaults = [
+        ...cinema.addonDescriptors, { transportUrl: 'https://v3-channels.strem.io/manifest.json',
+            manifest: { id: 'com.linvo.stremiochannels', name: 'YouTube', version: '1.30.7', types: ['channel'] } },
+        { transportUrl: 'https://watchhub.strem.io/manifest.json', manifest: { id: 'org.stremio.watchhub', name: 'WatchHub',
+            version: '1.15.0', types: ['movie'], logo: 'https://www.strem.io/images/watchhub-logo.png' } },
+        { transportUrl: 'http://127.0.0.1:11470/local-addon/manifest.json', manifest: { id: 'org.stremio.local',
+            name: 'Local Files (without catalog support)', version: '1.10.0', types: ['movie'] } },
+    ];
+    assert.deepEqual(await prepare(defaults), { migrated: false });
+    const incompatible = error => /new browser profile/.test(error.message) && !error.message.includes('://');
+    for (const transportUrl of ['https://unreviewed.invalid/manifest.json', cinema.addonDescriptors[0].transportUrl + '?custom']) {
+        const addons = [...defaults, { ...addon(), transportUrl, flags: { protected: true } }];
+        await assert.rejects(prepare(addons), incompatible);
+        const f = fixture({ origin: cinemaOrigin, config: cinema, addons: structuredClone(addons) });
+        f.profile.settings.streamingServerUrl = cinemaOrigin + '/server/';
+        configureRemoteSources(cinema, cinemaOrigin);
+        await assert.rejects(f.sync(), incompatible);
+        assert.equal(remoteSourcesAllowed(), false);
+        assert.deepEqual(f.actions, []);
+        assert.deepEqual(f.profile.addons, addons);
+    }
+});
+
 test('explicit loopback standalone mode opens an empty catalog and preserves a local viewer profile', async () => {
     const existing = addon('existing');
     const f = fixture({ config: standalone, addons: [existing], origin: 'http://127.0.0.1:31860' });

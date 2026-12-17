@@ -1,7 +1,10 @@
 // The core remains local/guest; the website session owns only library records.
 const LIBRARY_KEYS = new Set(['library', 'library_recent']);
 const { primeWorkspaceAccess } = require('../common/workspaceAccessRequest');
+const { CinemaSetupError, CinemaProfileError, readCinemaProfile } = require('./cinemaProfile');
+const { isStandaloneConfig } = require('../common/remoteSources');
 let enabled = false;
+let cinema = false;
 let accountId;
 let pending = new Map();
 let saving = null;
@@ -54,14 +57,34 @@ async function prepareAccountStorage() {
     if (!response.ok) throw Error('Please sign in to your website account.');
     const access = await response.json();
     if (typeof access.username !== 'string') return;
+    // Cinema must check the untouched browser profile before account setup can
+    // clear native sign-in data, merge libraries or notify other components.
+    cinema = access.catalogPreset === 'cinema';
+    try {
+        await prepareLibrary(access);
+        return cinema;
+    } catch (error) {
+        if (cinema && !(error instanceof CinemaSetupError)) throw new CinemaSetupError();
+        throw error;
+    }
+}
+async function prepareLibrary(access) {
+    const savedProfile = cinema ? readCinemaProfile(localStorage, location.origin) : null;
+    if (cinema) {
+        const setup = await request('/site-config.json', { headers: { Accept: 'application/json' } });
+        const config = setup.ok ? await setup.json() : null;
+        if (config?.catalogPreset !== 'cinema' || !isStandaloneConfig(config, location.origin)) throw new CinemaSetupError();
+        if (readCinemaProfile(localStorage, location.origin) !== savedProfile) throw new CinemaProfileError();
+    }
     primeWorkspaceAccess(access);
     accountId = access.accountId;
     if (typeof accountId !== 'string') throw Error('Account storage is updating. Reload shortly.');
-    window.dispatchEvent(new Event('streamio:account-updated'));
+    if (!cinema) window.dispatchEvent(new Event('streamio:account-updated'));
     const remote = await request('/account/library', { headers: { Accept: 'application/json' } });
     if (!remote.ok) throw Error('Could not load your private library. Reload to retry.');
     const remoteLibrary = await remote.json();
     if (remoteLibrary.accountId !== accountId) throw Error('Your account changed. Reload to continue.');
+    if (cinema && readCinemaProfile(localStorage, location.origin) !== savedProfile) throw new CinemaProfileError();
     const saved = remoteLibrary.items || {};
     const previousAccount = localStorage.getItem('streamio-account');
     const local = previousAccount && previousAccount !== accountId ? {}
@@ -73,8 +96,10 @@ async function prepareAccountStorage() {
     const sorted = Object.values(merged).sort((a, b) => Date.parse(b._mtime) - Date.parse(a._mtime));
     localStorage.setItem('library_recent', JSON.stringify({ uid: null, items: Object.fromEntries(sorted.slice(0, 200).map((item) => [item._id, item])) }));
     localStorage.setItem('library', JSON.stringify({ uid: null, items: Object.fromEntries(sorted.slice(200).map((item) => [item._id, item])) }));
-    const profile = JSON.parse(localStorage.getItem('profile') || 'null');
-    if (profile?.auth) { profile.auth = null; localStorage.setItem('profile', JSON.stringify(profile)); }
+    if (!cinema) {
+        const profile = JSON.parse(localStorage.getItem('profile') || 'null');
+        if (profile?.auth) { profile.auth = null; localStorage.setItem('profile', JSON.stringify(profile)); }
+    }
     enabled = true;
     localStorage.setItem('streamio-account', accountId);
     window.dispatchEvent(new Event('streamio:account-updated'));
@@ -95,7 +120,7 @@ async function prepareAccountStorage() {
     }, true);
 }
 const accountStorage = {
-    getItem: (key) => localStorage.getItem(key),
+    getItem: (key) => cinema && key === 'profile' ? readCinemaProfile(localStorage, location.origin) : localStorage.getItem(key),
     setItem: (key, value) => {
         if (enabled && localStorage.getItem('streamio-account') !== accountId) {
             window.location.reload();

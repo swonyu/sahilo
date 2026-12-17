@@ -14,7 +14,7 @@ const row = index => ({ id: 'catalogue-' + index, name: 'Catalogue ' + index, ty
     content: { type: 'Loading' }, deepLinks: { discover: '#/discover/provider/movie/catalogue-' + index } });
 const empty = index => ({ ...row(index), content: { type: 'Err', content: index % 2 ? 'EmptyContent' : { type: 'EmptyContent' } } });
 
-function harness(initial) {
+function harness(initial, { cinema = false, language = 'en' } = {}) {
     let catalogs = initial, cursor = 0, effects = [], tree, options, root;
     let previousRows = new Map();
     let routeActive = true;
@@ -49,10 +49,11 @@ function harness(initial) {
     const mocks = {
         react, classnames: (...args) => args.filter(Boolean).join(' '),
         'stremio/common/useTranslate': () => ({ string: x => x, catalogTitle: x => x.name }),
-        'react-i18next': { useTranslation: () => ({ i18n: { language: 'en' } }) },
+        'react-i18next': { useTranslation: () => ({ i18n: { language } }) },
         'stremio/common': { useStreamingServer: () => ({ settings: null }), useNotifications: () => [], useProfile: () => ({ settings: {}, addons: [] }), withCoreSuspender: x => x },
         'stremio/components': components, 'stremio/components/WatchCategoryNav/WatchCategoryNav': 'Categories',
         'stremio/common/watchCategories': { getWatchCategoryLinks: () => [] },
+        '../../common/remoteSources': { cinemaActive: () => cinema },
         'stremio/common/useRouteFocused': { useRouteActive: () => routeActive },
         './useBoard': () => [{ catalogs }, range => requests.push(range)],
         './useContinueWatchingPreview': () => ({ items: [] }), './useLiveTvContinueWatching': { default: () => ({ items: [] }) },
@@ -188,6 +189,78 @@ test('empty results refill the bounded preview without rendering a wall of later
     assert.deepEqual(h.rows.map(node => node.attrs.catalog.id), [3, 4, 5, 6, 7, 8].map(index => 'catalogue-' + index));
     assert.equal(h.requests.at(-1).end, 8);
     assert.match(h.status, /Showing 6 of 11 catalogues/);
+});
+
+test('Cinema Home waits for More after each six provider slots even when every response is empty', () => {
+    const catalogs = Array.from({ length: 13 }, (_, index) => row(index));
+    const h = harness(catalogs, { cinema: true });
+    for (let i = 0; i < catalogs.length; i++) {
+        const end = Math.min(6 * (Math.floor(i / 6) + 1), catalogs.length) - 1;
+        assert.equal(h.requests.at(-1).end, end);
+        catalogs[i] = empty(i);
+        h.update(catalogs.slice());
+        assert.ok(h.requests.every(range => range.end <= end));
+        if (i !== end) continue;
+        assert.equal(h.rows.length, 0);
+        if (i === catalogs.length - 1) break;
+        assert.equal(h.status, i === 5 ? '7 catalogues left to try' : '1 catalogue left to try');
+        h.expand();
+        assert.equal(h.focused, row(i + 1).deepLinks.discover);
+    }
+    assert.equal(h.more, undefined);
+});
+
+test('an empty Cinema batch announces the remaining catalogue count in English and Arabic', () => {
+    for (const [remaining, english, arabic] of [
+        [1, '1 catalogue left to try', 'بقي فهرس واحد للتجربة'],
+        [2, '2 catalogues left to try', 'بقي فهرسان للتجربة'],
+        [7, '7 catalogues left to try', 'بقي 7 فهارس للتجربة'],
+        [11, '11 catalogues left to try', 'بقي 11 فهرسًا للتجربة'],
+        [301, '301 catalogues left to try', 'بقي 301 فهرس للتجربة'],
+    ]) {
+        const catalogs = Array.from({ length: 6 + remaining }, (_, i) => i < 6 ? empty(i) : row(i));
+        assert.equal(harness(catalogs, { cinema: true }).status, english);
+        assert.equal(harness(catalogs, { cinema: true, language: 'ar-SA' }).status, arabic);
+    }
+});
+
+test('Cinema Home keeps loaded rows and original provider indices across partial batches', () => {
+    const catalogs = Array.from({ length: 14 }, (_, index) => row(index));
+    catalogs[0].content = { type: 'Ready', content: [{ id: 'kept', type: 'movie', name: 'Kept' }] };
+    catalogs[1].content = { type: 'Ready', content: [] };
+    catalogs[3] = empty(3);
+    const h = harness(catalogs, { cinema: true });
+    assert.deepEqual(h.rows.map(node => node.attrs.key), [0, 2, 4, 5]);
+    assert.match(h.status, /Showing 4 of 12 catalogues/);
+    assert.equal(h.requests.at(-1).end, 5);
+    h.expand();
+    assert.equal(h.focused, row(6).deepLinks.discover);
+    catalogs[6] = empty(6);
+    h.update(catalogs.slice());
+    assert.equal(h.focused, row(7).deepLinks.discover);
+    assert.equal(h.requests.at(-1).end, 11);
+    assert.equal(h.rows[0].attrs.catalog.content.content[0].id, 'kept');
+    assert.match(h.status, /Showing 9 of 11 catalogues/);
+    h.expand();
+    assert.equal(h.requests.at(-1).end, 13);
+    assert.equal(h.more, undefined);
+});
+
+test('Cinema Home skips the built-in YouTube channel without shifting the provider range or hiding other errors', () => {
+    const catalogs = Array.from({ length: 8 }, (_, index) => row(index));
+    catalogs[4] = { ...row(4), type: 'channel', addon: { manifest: { id: 'com.linvo.stremiochannels' } } };
+    catalogs[5].content = { type: 'Err', content: 'HTTP 503' };
+    const h = harness(catalogs, { cinema: true });
+    assert.deepEqual(h.rows.map(node => node.attrs.key), [0, 1, 2, 3, 5]);
+    assert.match(h.status, /Showing 5 of 7 catalogues/);
+    assert.deepEqual(h.requests.map(({ start, end }) => [start, end]), [[0, 3], [5, 5]]);
+    h.expand();
+    assert.equal(h.focused, row(6).deepLinks.discover);
+    assert.equal(h.requests.at(-1).end, 7);
+    assert.ok(h.requests.every(({ start, end }) => end < 4 || start > 4));
+    const regular = harness(catalogs);
+    assert.deepEqual(regular.rows.map(node => node.attrs.key), [0, 1, 2, 3, 4, 5]);
+    assert.deepEqual(regular.requests.map(({ start, end }) => [start, end]), [[0, 5]]);
 });
 
 test('small and empty catalogues need no pagination control or extra empty rows', () => {

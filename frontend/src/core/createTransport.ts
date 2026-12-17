@@ -2,7 +2,7 @@ import Bridge from '@stremio/stremio-core-web/bridge';
 import { accountStorage, prepareAccountStorage, isWebsiteAccount } from './accountStorage';
 import { createAddonDispatch } from './addonDispatch';
 import { invalidateSettingsUpdates } from './settingsUpdates';
-import { preparePrivateAddonProfile, SETUP_ERROR } from './siteDefaults';
+import { preparePrivateAddonProfile, SETUP_ERROR, CinemaSetupError } from './siteDefaults';
 
 const worker = new Worker(new URL('@stremio/stremio-core-web/worker.js', import.meta.url));
 let stoppedForPrivateMigration = false;
@@ -33,10 +33,15 @@ export const dispatchLocal = (action: DispatchAction, model?: string): Promise<v
 const createTransport = (): CoreTransport => {
     const init = async (args: object): Promise<void> => {
         ensureRunning();
-        await prepareAccountStorage();
-        await preparePrivateAddonProfile({ storage: accountStorage, origin: location.origin, isManaged: isWebsiteAccount });
+        const cinema = await prepareAccountStorage();
+        if (!cinema) await preparePrivateAddonProfile({ storage: accountStorage, origin: location.origin, isManaged: isWebsiteAccount });
         ensureRunning();
-        return bridge.call(['init'], [args]);
+        try {
+            return await bridge.call(['init'], [args]);
+        } catch (error) {
+            if (cinema) throw new CinemaSetupError();
+            throw error;
+        }
     };
 
     const getState = (model: string): Promise<object> => {

@@ -110,6 +110,7 @@ function fixture({ personalTools = false } = {}) {
     };
     const renderBoard = catalogs => {
         const Board = load('routes/Board/Board.js', {
+            '../../common/remoteSources': require('../src/common/remoteSources'),
             react, classnames: require('classnames'), 'stremio/common/useTranslate': () => t,
             'react-i18next': { useTranslation: () => ({ i18n: { language: 'en' } }) },
             './discoveryCopy': { discoveryCopy: () => ({ classicsIntro: () => '', direction: 'ltr' }) },

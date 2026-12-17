@@ -3,7 +3,7 @@ import CoreContext from './CoreContext';
 import createTransport, { dispatchLocal, stopCoreForPrivateMigration } from './createTransport';
 import Error from './Error';
 import { accountStorage, isWebsiteAccount } from './accountStorage';
-import { createSiteDefaults, SETUP_ERROR } from './siteDefaults';
+import { createSiteDefaults, SETUP_ERROR, CinemaSetupError } from './siteDefaults';
 
 const transport = createTransport();
 
@@ -55,8 +55,12 @@ const Core = (props: Props) => {
                 hasBeenReady.current = true;
                 setReady(true);
                 setSetupError(false);
-            } catch {
-                if (active && !hasBeenReady.current) setSetupError(true);
+            } catch (failure) {
+                if (active && failure instanceof CinemaSetupError) {
+                    setReady(false);
+                    setError(failure);
+                    stopCoreForPrivateMigration();
+                } else if (active && !hasBeenReady.current) setSetupError(true);
                 if (propagate) throw new globalThis.Error(SETUP_ERROR);
             } finally {
                 if (active) setSetupPending(false);
@@ -181,7 +185,8 @@ const Core = (props: Props) => {
             /> }
             { error && !ready && !privateMigrationReloadRequired && <Error
                 message={error.message}
-                onRetry={isWebsiteAccount() && error.message === SETUP_ERROR ? () => window.location.reload() : undefined}
+                onRetry={error instanceof CinemaSetupError || (isWebsiteAccount() && error.message === SETUP_ERROR)
+                    ? () => window.location.reload() : undefined}
             /> }
             { coreReady && !ready && !error && !privateMigrationReloadRequired && <Error
                 message={setupError ? SETUP_ERROR : 'Loading your configured add-ons…'}
