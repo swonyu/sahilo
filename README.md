@@ -16,6 +16,12 @@ node gateway/books-lookup.test.mjs
 
 The [test](gateway/books-lookup.test.mjs) searches for **Before Computers** using the [gateway's catalog search](gateway/integrations/books-catalogue.mjs#L72-L107). It finds two records for the same title, one from Open Book Publishers and one from the Directory of Open Access Books.
 
+The [discovery tests](gateway/integrations/books-discovery.test.mjs) cover a separate title, **What Works in Conservation**. If the local PDF is missing, search still returns the title. Read and download links appear once the file passes verification.
+
+```sh
+node gateway/integrations/books-discovery.test.mjs
+```
+
 ## Build both parts
 
 Use Node.js 22.15 or later, npm, pnpm 11.8.0, Python 3.10 or later, Git and Docker with Linux amd64 support. Reserve at least 4 GB of memory for Docker. The first build downloads public dependencies and compiles the patched subtitle renderer. On an ARM computer this step can take a while.
@@ -42,7 +48,7 @@ The [renderer guide](frontend/scripts/libass/README.md) explains the source chec
 ## Try it
 
 1. Open [Sahilo on this computer](http://127.0.0.1:8080). Use the **viewer** account and the random password in `gateway/.local/credentials/viewer.json`. Change it under **Account** and remove the initial password file when you no longer need it.
-2. Open **Books** and browse **Arabic books** or search for **Before Computers**. Check **Details & source** for edition information. Some records need a separately installed file.
+2. Open **Books** and search for **Before Computers**. Expand **Details & download** on each result to compare the two sources. For Arabic scans, browse **Arabic books** and open **Details & source**. Some editions need a separately installed file.
 3. Open a PDF you have permission to use. Return to the shelf with **Back to books**.
 4. Sign out and stop the server with Control+C.
 
