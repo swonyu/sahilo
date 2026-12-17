@@ -1,0 +1,392 @@
+// Copyright (C) 2017-2023 Smart code 203358507
+
+@import (reference) '~@stremio/stremio-colors/less/stremio-colors.less';
+@import (reference) '~stremio/common/screen-sizes.less';
+
+:import('~stremio/components/Slider/styles.less') {
+    active-slider-within: active-slider-within;
+}
+
+:import('~stremio/components/NavBar/HorizontalNavBar/styles.less') {
+    nav-bar-button-container: button-container;
+    nav-bar-title: title;
+    nav-bar-icon: icon;
+    nav-bar-buttons-container: buttons-container;
+}
+
+// Local panel sizing overrides keep track labels inside the player's available width.
+:import('~stremio/routes/Player/AudioMenu/AudioMenu.less') {
+    player-audio-menu: audio-menu;
+    player-audio-container: container;
+    player-audio-info: info;
+}
+:import('~stremio/routes/Player/SubtitlesMenu/styles.less') {
+    player-subtitles-menu: subtitles-menu-container;
+}
+
+@background-color: rgba(0, 0, 0, 1);
+
+.stream-path-button {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #8c7ca7;
+    border-radius: 0.6rem;
+    background: #211b30cc;
+    color: #efdfff;
+    font: inherit;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover { background: #403450; }
+    &:focus-visible { outline: 3px solid #c0a4ff; outline-offset: 2px; }
+}
+
+// Keep the transient action beside the video, away from bottom subtitle cues and controls.
+.intro-actions {
+    position: absolute;
+    z-index: 1;
+    top: max(24%, calc(4.5rem + var(--safe-area-inset-top)));
+    right: calc(0.75rem + var(--safe-area-inset-right));
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: calc(100% - 1.5rem);
+    gap: 0.4rem;
+    color: #fff;
+
+    button, .intro-status:not(:empty) {
+        background: #18151eea;
+        border: 1px solid #a5a0b2;
+        border-radius: 0.55rem;
+        color: inherit;
+        padding: 0.5rem 0.85rem;
+        font: inherit;
+    }
+
+    button {
+        cursor: pointer;
+        min-height: 44px;
+        &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    }
+}
+
+html:not(.active-slider-within) {
+    .player-container.overlayHidden {
+        cursor: none;
+
+        .nav-bar-layer, .control-bar-layer, .menu-layer, .side-drawer-button-layer {
+            opacity: 0;
+            transition: opacity 200ms;
+        }
+    }
+}
+
+.player-container {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    background-color: @background-color;
+
+    .layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+
+        &.buffering-layer, &.error-layer {
+            background: transparent;
+        }
+
+        &.background-layer {
+            .image {
+                width: var(--dynamic-viewport-width);
+                height: var(--dynamic-viewport-height);
+                object-fit: cover;
+                opacity: 0.6;
+            }
+        }
+
+        &.nav-bar-layer {
+            left: var(--safe-area-inset-left);
+            right: var(--safe-area-inset-right);
+            bottom: initial;
+            overflow: visible;
+
+            &::before {
+                position: absolute;
+                right: 0;
+                top: 0;
+                left: 0;
+                height: 8rem;
+                z-index: -1;
+                content: "";
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, transparent 100%);
+                pointer-events: none;
+            }
+
+            .nav-bar-button-container {
+                &:hover {
+                    background: transparent;
+                }
+            }
+
+            .nav-bar-title {
+                color: var(--primary-foreground-color);
+            }
+        }
+
+        &.side-drawer-button-layer {
+            position: fixed;
+            top: 50%;
+            right: calc(var(--safe-area-inset-right) - 4rem);
+            left: initial;
+            transform: translateY(-50%);
+
+            &.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        &.control-bar-layer {
+            left: var(--safe-area-inset-left);
+            right: var(--safe-area-inset-right);
+            top: initial;
+            overflow: visible;
+            padding-bottom: calc(0.5rem + var(--safe-area-inset-bottom));
+
+            &::before {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                height: 10rem;
+                z-index: -1;
+                content: "";
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 100%);
+                pointer-events: none;
+            }
+        }
+
+        &.indicator-layer {
+            // Keep transient adjustment feedback clear of the default bottom subtitle cues.
+            top: 50%;
+            left: 0;
+            right: 0;
+            bottom: auto;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        &.menu-layer {
+            top: initial;
+            left: initial;
+            right: calc(4rem + var(--safe-area-inset-right));
+            bottom: calc(7.5rem + var(--safe-area-inset-bottom));
+            max-height: calc(100% - 13rem - var(--safe-area-inset-bottom));
+            max-width: calc(100% - 4rem - var(--safe-area-inset-left) - var(--safe-area-inset-right));
+            border-radius: var(--border-radius);
+            background-color: var(--modal-background-color);
+            box-shadow: 0 1.35rem 2.7rem @color-background-dark5-40,
+                0 1.1rem 0.85rem @color-background-dark5-20;
+            backdrop-filter: blur(15px);
+            overflow: auto;
+        }
+
+        &.side-drawer-layer {
+            bottom: 0;
+            right: 0;
+            left: initial;
+            bottom: initial;
+        }
+    }
+}
+
+@media screen and (max-width: @xsmall) {
+    .player-container {
+        .layer {
+            &.side-drawer-button-layer {
+                right: calc(var(--safe-area-inset-right) - 2rem);
+            }
+        }
+    }
+}
+
+@media (orientation: portrait) and (max-width: @minimum) {
+    .player-container {
+        .layer {
+            &.menu-layer {
+                right: 2.5rem;
+                bottom: calc(11rem + var(--safe-area-inset-bottom));
+            }
+        }
+    }
+}
+
+// Keep the same single Skip/Undo action inside Up Next when both are visible.
+.intro-actions.inline-skip-actions {
+    position: static;
+    justify-content: flex-end;
+    max-width: 100%;
+    padding: 0.5rem 0.75rem 0;
+}
+
+// The explicitly opened compact controls stay above playback suggestions.
+@media only screen and (max-width: 1100px) {
+    .player-container .layer.control-bar-layer[data-controls-menu-open="true"] {
+        z-index: 1;
+    }
+}
+
+
+// A stable, high-contrast playback surface; retain the account's seek accent.
+.player-container {
+    .layer.nav-bar-layer {
+        min-height: 44px;
+        padding-inline: 0.5rem;
+        &::before { height: 9rem; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent); }
+        .nav-bar-title { min-width: 0; margin: 0; color: #f5f7fa; line-height: 1.35; }
+        .nav-bar-button-container { display: flex; min-width: 44px; min-height: 44px; margin-inline: 0; opacity: 1; }
+        .nav-bar-icon { color: #f5f7fa; opacity: 1; }
+    }
+    .layer.control-bar-layer {
+        --player-dock-inset-left: max(0.75rem, var(--safe-area-inset-left));
+        --player-dock-inset-right: max(0.75rem, var(--safe-area-inset-right));
+        left: var(--player-dock-inset-left);
+        right: var(--player-dock-inset-right);
+        bottom: calc(0.6rem + var(--safe-area-inset-bottom));
+        padding-bottom: 0.6rem;
+        // Preserve dock dimensions while removing the visible panel edge.
+        border: 1px solid transparent;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        &::before {
+            // Extend the soft gradient to the player edges.
+            left: calc(-1 * var(--player-dock-inset-left) - 1px);
+            right: calc(-1 * var(--player-dock-inset-right) - 1px);
+            bottom: calc(-0.6rem - var(--safe-area-inset-bottom) - 1px);
+            height: calc(100% + 4.6rem + var(--safe-area-inset-bottom));
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.55) calc(100% - 4rem), transparent);
+        }
+    }
+    .layer.side-drawer-button-layer { right: max(0.75rem, var(--safe-area-inset-right)); bottom: auto; }
+    .layer.menu-layer {
+        right: max(1rem, var(--safe-area-inset-right));
+        bottom: calc(var(--player-dock-clearance, calc(9rem + var(--safe-area-inset-bottom))) + 0.5rem);
+        max-width: calc(100% - 2rem - var(--safe-area-inset-left) - var(--safe-area-inset-right));
+        max-height: max(44px, calc(var(--player-space-above-dock, var(--dynamic-viewport-height)) - var(--player-header-clearance, 0px) - 4rem - 0.55rem));
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+}
+.stream-path-button {
+    min-height: 44px;
+    border-color: rgba(255, 255, 255, 0.3);
+    border-radius: 0.75rem;
+    background: rgba(12, 16, 23, 0.78);
+    color: #f5f7fa;
+    &:hover { background: #262d39; }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+}
+
+@media (max-width: 600px) {
+    .player-container .layer.nav-bar-layer {
+        display: grid;
+        grid-template-columns: minmax(44px, max-content) minmax(0, 1fr);
+        align-items: center;
+        height: auto;
+        gap: 0.15rem 0.5rem;
+        .nav-bar-button-container { grid-column: 1; grid-row: 1; }
+        .nav-bar-buttons-container { grid-column: 1 / -1; grid-row: 2; justify-content: flex-end; align-items: center; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+        .nav-bar-title { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; padding: 0.25rem 0.5rem; font-size: 1rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    }
+}
+
+@media (max-width: 480px) {
+    .player-container .layer.control-bar-layer { --player-dock-inset-left: max(0.3rem, var(--safe-area-inset-left)); --player-dock-inset-right: max(0.3rem, var(--safe-area-inset-right)); padding-bottom: 0.35rem; }
+    .player-container .layer.menu-layer { right: max(0.5rem, var(--safe-area-inset-right)); max-width: calc(100% - 1rem - var(--safe-area-inset-left) - var(--safe-area-inset-right));         bottom: calc(var(--player-dock-clearance, calc(13rem + var(--safe-area-inset-bottom))) + 0.5rem); }
+}
+
+// Enlarged controls can raise captions into the player centre. Keep transient
+// feedback directly below the measured header, with compact noninteractive chrome.
+@media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
+    .player-container .layer.indicator-layer {
+        top: calc(var(--player-header-clearance, 0px) + 0.25rem);
+        height: 1.75rem;
+        transform: none;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .player-container .layer.nav-bar-layer { display: flex; .nav-bar-title { display: block; white-space: nowrap; font-size: 0.95rem; padding: 0 0.5rem; } }
+    .player-container .layer.menu-layer { top: initial; bottom: calc(var(--player-dock-clearance, calc(5rem + var(--safe-area-inset-bottom))) + 0.5rem); min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.active-slider-within) .player-container.overlayHidden .nav-bar-layer,
+    html:not(.active-slider-within) .player-container.overlayHidden .control-bar-layer,
+    html:not(.active-slider-within) .player-container.overlayHidden .menu-layer,
+    html:not(.active-slider-within) .player-container.overlayHidden .side-drawer-button-layer { transition: none; }
+}
+
+
+.player-container .layer.menu-layer.player-audio-menu {
+    width: 22rem;
+    .player-audio-container { width: 100%; min-width: 0; }
+    .player-audio-info { min-width: 0; }
+}
+@media (max-width: 360px) {
+    .player-container .layer.control-bar-layer { --player-dock-inset-left: max(2px, var(--safe-area-inset-left)); --player-dock-inset-right: max(2px, var(--safe-area-inset-right)); }
+    .player-container .layer.nav-bar-layer .nav-bar-buttons-container { flex-wrap: wrap; }
+    .stream-path-button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    .player-container .layer.menu-layer.player-subtitles-menu { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Keep the complete header above the compact dock at constrained sizes.
+@media only screen and (max-width: 360px), only screen and (orientation: landscape) and (max-height: 500px) {
+    .player-container .layer.nav-bar-layer {
+        height: auto;
+        .nav-bar-button-container {
+            width: calc(46px / var(--interface-scale, 1));
+            height: calc(46px / var(--interface-scale, 1));
+            min-width: calc(46px / var(--interface-scale, 1));
+            min-height: calc(46px / var(--interface-scale, 1));
+        }
+        .nav-bar-icon {
+            width: calc(28px / var(--interface-scale, 1));
+            height: calc(28px / var(--interface-scale, 1));
+        }
+        .stream-path-button {
+            min-height: calc(46px / var(--interface-scale, 1));
+            padding-block: 0.15rem;
+        }
+    }
+}
+
+// Share narrow header space without reducing text size or removing any action.
+@media only screen and (max-width: 360px) {
+    .player-container .layer.nav-bar-layer {
+        grid-template-columns: calc(46px / var(--interface-scale, 1)) minmax(0, 1fr);
+        .nav-bar-title { grid-column: 2; grid-row: 1; padding-inline: 0; }
+        .nav-bar-buttons-container {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            height: auto;
+            flex-wrap: nowrap;
+            gap: 0.15rem;
+        }
+        .stream-path-button { flex: 1; min-width: 0; padding-inline: 0.15rem; }
+    }
+}
+
+// Keep compact dock chrome outside the 44px controls and the caption band.
+@media only screen and (max-width: 360px), only screen and (orientation: landscape) and (max-height: 500px) {
+    .player-container .layer.control-bar-layer {
+        padding-block: 1px;
+        bottom: calc(2px + var(--safe-area-inset-bottom));
+    }
+}

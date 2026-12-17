@@ -1,0 +1,109 @@
+// Streamio additions, 2026. GPL-2.0; see frontend/LICENSE.md.
+.entry { flex: 0 0 auto; min-width: 0; max-width: 100%; padding: .35rem .75rem; }
+.catalogDownload { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.editionSource { color: #d3c1b8; font: 500 .8rem/1.4 system-ui, sans-serif; }
+.catalogDownload [role=alert] { flex-basis: 100%; }
+.connectEditions { margin: .6rem 0; }
+.connectEditions summary { cursor: pointer; }
+.connectEditions p { padding: .5rem 0; }
+.trigger, .dialog button, .dialog a.primary {
+    font: 600 .89rem/1.25 system-ui, sans-serif; color: #eeeaf1; cursor: pointer;
+    border: 1px solid #4d4653; border-radius: .65rem; background: #26222d;
+    padding: .65rem .9rem; min-height: 44px; text-decoration: none;
+}
+.trigger { max-width: 100%; white-space: normal; overflow-wrap: anywhere; border-color: #765c53; background: #302724; color: #f7d7c5; }
+.trigger:hover, .dialog button:hover { background: #39313b; }
+.dialog {
+    box-sizing: border-box; color-scheme: dark; width: min(42rem, calc(var(--dynamic-viewport-width) - 2rem)); max-height: min(calc(var(--dynamic-viewport-height) * .86), 56rem);
+    position: fixed; inset: 0; margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain;
+    background: #19171f; color: #f6f2ee; border: 1px solid #60505c; border-radius: 1.4rem;
+    box-shadow: 0 1.4rem 6rem #0009; font: normal 1rem/1.5 system-ui, sans-serif;
+    &::backdrop { background: #100d16ba; backdrop-filter: blur(5px); }
+    &, * { box-sizing: border-box; }
+    // The app reset hides overflow; keep the dialog as the reader scroll container.
+    .body, .reader, .readerToolbar, .readerToolbar .row, .readerToolbar .controls { overflow: visible; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #ffca9e; outline-offset: 3px; }
+    h2, h3, p { margin: 0; }
+    h3 { font-size: 1.12rem; letter-spacing: -.025em; }
+    .primary { background: #ffcca5; border-color: #ffcca5; color: #2d1c14; }
+    .primary:hover { background: #ffdabd; }
+}
+.hero {
+    position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 2.4rem 1.65rem 1.6rem; border-bottom: 1px solid #654755; background: linear-gradient(90deg,#241b27f2,#241b2780), url('../../../assets/books/illustrations/library.webp') center 45% / cover;
+    &::after { content: none; position: absolute; z-index: -1; right: 1.9rem; bottom: -2.5rem; width: 6.5rem; height: 9rem;
+        transform: rotate(22deg); opacity: .6; border-radius: .2rem .35rem .35rem .2rem; background: linear-gradient(90deg,#bf8870 0 4%,#906354 4% 7%,#bc8569 8% 94%,#e3bc98 94%);
+        box-shadow: -.55rem .34rem #764d55,-.68rem .38rem #c49280,-1.1rem .75rem #725765,-1.22rem .8rem #c19c86; }
+    h2 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.95rem,5vw,2.8rem); letter-spacing: -.045em; line-height: 1.1; }
+    p { color: #e5cfcb; font-size: .93rem; margin-top: .4rem; }
+    .close { border-radius: 50%; padding: 0; height: 44px; width: 44px; flex-shrink: 0; background: #2b202ac9; font-size: 1.6rem; }
+}
+.readingDialog { display: flex; flex-direction: column; width: min(70rem, calc(var(--dynamic-viewport-width) - 2rem)); height: min(calc(var(--dynamic-viewport-height) * .94), 64rem); max-height: calc(var(--dynamic-viewport-height) * .94); overflow: hidden; }
+.readingDialog .hero { flex: 0 0 auto; padding: .65rem 1rem; align-items: center; }
+.readingDialog .hero h2 { font: 600 1.1rem/1.3 system-ui, sans-serif; letter-spacing: 0; }
+.readingDialog .hero p { display: none; }
+.readingDialog .body { flex: 1 1 auto; min-height: 0; display: block; overflow-y: auto; overscroll-behavior: contain; padding: 0 1rem 1rem; scrollbar-gutter: stable; }
+.readingDialog .body > section { padding-top: 1rem; }
+.filesHeading { scroll-margin-top: 5rem; }
+.body { padding: 1.4rem 1.65rem 1.7rem; display: grid; gap: 1.5rem; }
+.body > section + section { border-top: 1px solid #403842; padding-top: 1.3rem; }
+.form { display: grid; gap: .5rem; margin-top: .75rem; }
+.form label, .choose span, .hint, .empty, .files small { color: #c4bbc6; font-size: .87rem; }
+.inputRow, .row, .actions, .controls, .choose, .status { display: flex; align-items: center; gap: .6rem; }
+.inputRow input { min-width: 0; flex: 1; background: #100f15; color: #fff; border: 1px solid #675768; padding: .7rem; border-radius: .65rem; font: inherit; }
+.choose { margin-top: .15rem; }
+.choose button { background: transparent; }
+.row { justify-content: space-between; flex-wrap: wrap; }
+.empty { margin-top: .85rem !important; padding: 1rem; border: 1px dashed #554957; border-radius: .8rem; }
+.files { display: grid; list-style: none; padding: 0; margin: .7rem 0 0; gap: .45rem; }
+.files li { padding: .8rem; border: 1px solid #443c48; border-radius: .8rem; background: #221f29; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem; }
+.files strong, .files small { display: block; overflow-wrap: anywhere; }
+.files strong { font-size: .95rem; }
+.files small { margin-top: .15rem; }
+.shelfCover { position: relative; display: block; flex: 0 0 66px; width: 66px; height: 92px; overflow: hidden; border-radius: 3px 8px 8px 3px; background-size: cover; background-position: center; box-shadow: 2px 3px 10px #0006; }
+.shelfCover img { display: block; width: 100%; height: 100%; object-fit: contain; background: #17151d; }
+.files .shelfCover small { position: absolute; inset-inline: 0; bottom: 0; padding: 3px 2px; margin: 0; font-size: 8px; line-height: 1.3; text-align: center; color: #f5e6d5; background: #17131dc9; }
+.shelfTitle { flex: 1 1 190px; min-width: 0; }
+.shelfFiles .actions { flex: 1 0 100%; justify-content: flex-end; }
+.actions, .status { flex-wrap: wrap; }
+.status { position: sticky; top: 0; z-index: 3; padding: .75rem; border-radius: .7rem; background: #342b33; }
+.status progress { width: 7rem; accent-color: #ffcca5; }
+.error { color: #ffc1bb; }
+.reader { min-width: 0; }
+.readerToolbar { position: sticky; top: 0; z-index: 2; padding: .5rem 0; background: #19171f; border-bottom: 1px solid #403842; }
+.readerToolbar .row { flex-wrap: nowrap; }
+.readerToolbar .row > button { flex: 0 0 auto; }
+.readerNavigation { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem .75rem; margin-top: .5rem; }
+.readerToolbar .controls { flex: 1 1 14rem; margin: 0; }
+.readerToolbar .controls > span { flex: 1; min-width: 0; text-align: center; }
+.jumpControls { flex: 0 1 auto; max-width: 100%; overflow: visible; }
+.jumpControls > summary { min-height: 44px; padding: .65rem .75rem; border: 1px solid #4d4653; border-radius: .65rem; background: #26222d; cursor: pointer; font: 600 .89rem/1.25 system-ui, sans-serif; }
+.jumpControls[open] { flex-basis: 100%; }
+.pageJump {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .6rem; overflow: visible;
+    label { display: flex; align-items: center; gap: .6rem; max-width: 100%; overflow: visible; }
+    input { width: 5rem; min-width: 0; min-height: 44px; padding: .55rem .6rem; border: 1px solid #675768; border-radius: .65rem; background: #100f15; color: #fff; font: inherit; }
+    [role=alert] { flex-basis: 100%; color: #ffc1bb; font-size: .87rem; overflow-wrap: anywhere; }
+}
+.reader .row strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; }
+.controls { justify-content: space-between; margin: 1rem 0; }
+.reader article { max-width: 52rem; margin-inline: auto; overflow-wrap: anywhere; border-radius: .6rem; background: #f5eee5; color: #272020; font: 1.15rem/1.75 Georgia,serif; padding: clamp(1rem, 3vw, 2.5rem); }
+.reader article p { color: inherit; }
+.reader article p + p { margin-top: .9rem; }
+.reader article img { display: block; max-width: 100%; height: auto; margin: auto; }
+.reader article.imagePage { max-width: none; padding: 0; background: #100f15; border-radius: 0; }
+@media (max-height: 480px) {
+    .readingDialog .hero { padding-block: .25rem; }
+    .readingDialog .body { padding-bottom: .5rem; }
+    .readingDialog .body > section { padding-top: .5rem; }
+    .readerToolbar { padding-top: 0; }
+}
+@media (max-width: 480px) {
+    .dialog { width: calc(var(--dynamic-viewport-width) - 1rem); max-height: calc(var(--dynamic-viewport-height) * .94); border-radius: 1rem; }
+    .hero { padding: 1.6rem 1rem 1rem; }
+    .hero::after { right: .3rem; opacity: .23; }
+    .body { padding: 1rem; }
+    .inputRow { align-items: stretch; flex-direction: column; }
+    .files li > div { min-width: 0; }
+}

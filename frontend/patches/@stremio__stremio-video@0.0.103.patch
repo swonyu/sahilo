@@ -1,0 +1,1104 @@
+diff --git a/LICENSE.streamio-upstream b/LICENSE.streamio-upstream
+new file mode 100644
+index 0000000..6b2c83e
+--- /dev/null
++++ b/LICENSE.streamio-upstream
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2020 SmartCode OOD
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/STREAMIO-PATCH-NOTICE.md b/STREAMIO-PATCH-NOTICE.md
+new file mode 100644
+index 0000000..2aa601b
+--- /dev/null
++++ b/STREAMIO-PATCH-NOTICE.md
+@@ -0,0 +1,33 @@
++# Streamio browser video and subtitle patch
++
++The npm package @stremio/stremio-video 0.0.103 declares MIT and points to
++https://github.com/Stremio/stremio-video at gitHead
++1b04d4bb4cc49d8b62955c152fd3449ea6a6db63. That tree and archive omit LICENSE.
++LICENSE.streamio-upstream preserves the exact historical upstream MIT notice
++from https://github.com/Stremio/stremio-video/blob/a1a885597024fe4d564b64b6bdb1269f7b4980be/LICENSE
++before upstream removed it in 373f9098007f6faa7bcad40aff30da9d8b49ae48.
++This records provenance, not independent legal clearance. Existing attribution
++and bundled third-party notices remain unchanged. The bounded transport helper
++and transaction changes are original Streamio changes, November 2026.
++
++The November 2026 synchronization changes bind browser captions to the HTMLVideo
++media clock, preserve monotonic fallback timing, reset timing across seeks and
++loads, and retime native fullscreen cues when the user adjusts subtitle delay.
++
++Local subtitle files use the same staged commit on native-capable and browser
++backends. Invalid files preserve the previous captions and delay; native URL
++delegation is unchanged.
++
++The native audio bridge reports HTMLMediaElement.audioTracks when hls.js is not
++in use. Track identities survive list changes without being reused by another
++source. Selection enables only the requested current track; unload and destroy
++release listeners and choices. The existing subtitle/fullscreen bridge is
++unchanged. Node lifecycle fixtures are not Safari or physical-device playback
++acceptance. These native audio changes are original Streamio work, November 2026.
++
++The private HTTPS subtitle policy is opt-in for each load through
++streamingServerSettings.proxyInsecureSubtitles === true. HTTP subtitle originals
++retry through the selected HTTPS server's existing /proxy/ route; ASS tracks whose
++primary URL already uses that route do not retry the same URL. HTTPS, local HTTP,
++inline/local subtitles, and loads without this policy retain their existing behavior.
++This runtime change is original Streamio work, 17 November 2026.
+diff --git a/src/HTMLVideo/HTMLVideo.js b/src/HTMLVideo/HTMLVideo.js
+index 1016176..b042941 100644
+--- a/src/HTMLVideo/HTMLVideo.js
++++ b/src/HTMLVideo/HTMLVideo.js
+@@ -6,6 +6,7 @@ var Color = require('color');
+ var ERROR = require('../error');
+ var getContentType = require('./getContentType');
+ var HLS_CONFIG = require('./hlsConfig');
++var createNativeAudioTracks = require('./nativeAudioTracks');
+ 
+ function HTMLVideo(options) {
+     options = options || {};
+@@ -116,6 +117,8 @@ function HTMLVideo(options) {
+     var events = new EventEmitter();
+     var destroyed = false;
+     var stream = null;
++    var loadGeneration = 0;
++    var nativeAudio = createNativeAudioTracks(videoElement, onPropChanged);
+     var subtitlesOffset = 0;
+     var subtitlesOpacity = 1;
+     var observedProps = {
+@@ -308,7 +311,8 @@ function HTMLVideo(options) {
+                 return Math.round(subtitlesOpacity * 100);
+             }
+             case 'audioTracks': {
+-                if (hls === null || !Array.isArray(hls.allAudioTracks)) {
++                if (hls === null) return nativeAudio.getTracks();
++                if (!Array.isArray(hls.allAudioTracks)) {
+                     return [];
+                 }
+ 
+@@ -336,7 +340,8 @@ function HTMLVideo(options) {
+                     });
+             }
+             case 'selectedAudioTrackId': {
+-                if (hls === null || hls.audioTrack === -1) {
++                if (hls === null) return nativeAudio.getSelectedId();
++                if (hls.audioTrack === -1) {
+                     return null;
+                 }
+ 
+@@ -580,6 +585,12 @@ function HTMLVideo(options) {
+                         onPropChanged('selectedAudioTrackId');
+                         events.emit('audioTrackLoaded', selectedAudioTrack);
+                     }
++                } else if (stream !== null) {
++                    var nativeSelection = nativeAudio.select(propValue);
++                    if (nativeSelection) {
++                        onPropChanged('selectedAudioTrackId');
++                        if (nativeAudio.getSelectedId() === nativeSelection.id) events.emit('audioTrackLoaded', nativeSelection);
++                    }
+                 }
+ 
+                 break;
+@@ -641,6 +652,13 @@ function HTMLVideo(options) {
+                 command('unload');
+                 if (commandArgs && commandArgs.stream && typeof commandArgs.stream.url === 'string') {
+                     stream = commandArgs.stream;
++                    var generation = loadGeneration;
++                    var loadNativeStream = function() {
++                        nativeAudio.attach(function() {
++                            return !destroyed && hls === null && stream === commandArgs.stream && loadGeneration === generation;
++                        });
++                        videoElement.src = stream.url;
++                    };
+                     onPropChanged('stream');
+                     onPropChanged('loaded');
+                     videoElement.autoplay = typeof commandArgs.autoplay === 'boolean' ? commandArgs.autoplay : true;
+@@ -657,7 +675,7 @@ function HTMLVideo(options) {
+                     onPropChanged('fullscreen');
+                     getContentType(stream)
+                         .then(function(contentType) {
+-                            if (stream !== commandArgs.stream) {
++                            if (destroyed || stream !== commandArgs.stream || loadGeneration !== generation) {
+                                 return;
+                             }
+ 
+@@ -686,10 +704,12 @@ function HTMLVideo(options) {
+                                     }));
+                                 });
+                                 hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function() {
++                                    if (hls !== activeHls) return;
+                                     onPropChanged('audioTracks');
+                                     onPropChanged('selectedAudioTrackId');
+                                 });
+                                 hls.on(Hls.Events.AUDIO_TRACK_SWITCHED, function() {
++                                    if (hls !== activeHls) return;
+                                     onPropChanged('audioTracks');
+                                     onPropChanged('selectedAudioTrackId');
+                                 });
+@@ -710,15 +730,15 @@ function HTMLVideo(options) {
+                                 hls.loadSource(stream.url);
+                                 hls.attachMedia(videoElement);
+                             } else {
+-                                videoElement.src = stream.url;
++                                loadNativeStream();
+                             }
+                         })
+                         .catch(function() {
+-                            if (stream !== commandArgs.stream) {
++                            if (destroyed || stream !== commandArgs.stream || loadGeneration !== generation) {
+                                 return;
+                             }
+ 
+-                            videoElement.src = stream.url;
++                            loadNativeStream();
+                         });
+                 } else {
+                     onError(Object.assign({}, ERROR.UNSUPPORTED_STREAM, {
+@@ -729,6 +749,8 @@ function HTMLVideo(options) {
+                 break;
+             }
+             case 'unload': {
++                loadGeneration += 1;
++                nativeAudio.detach();
+                 stream = null;
+                 liveDetails = null;
+                 Array.from(videoElement.textTracks).forEach(function(track) {
+diff --git a/src/HTMLVideo/nativeAudioTracks.js b/src/HTMLVideo/nativeAudioTracks.js
+new file mode 100644
+index 0000000..f7ea846
+--- /dev/null
++++ b/src/HTMLVideo/nativeAudioTracks.js
+@@ -0,0 +1,108 @@
++// Native media audio tracks are separate from the hls.js track catalogue.
++// Keep IDs stable while a track survives, and unique across source changes.
++function nativeAudioTracks(videoElement, onPropChanged) {
++    var active = null;
++    var nextId = 0;
++
++    function isCurrent(session) {
++        return active === session && session.isCurrent();
++    }
++    function list(session) {
++        if (!session || !isCurrent(session) || !session.ready || session.list !== videoElement.audioTracks) return [];
++        return Array.from(session.list || []);
++    }
++    function describe(session, track, index) {
++        if (!session.ids.has(track)) session.ids.set(track, 'EMBEDDED_NATIVE_' + String(nextId++));
++        var language = typeof track.language === 'string' ? track.language : '';
++        var label = typeof track.label === 'string' ? track.label : '';
++        return Object.freeze({
++            id: session.ids.get(track),
++            lang: language,
++            label: label || language || String(index),
++            origin: 'EMBEDDED',
++            embedded: true
++        });
++    }
++    function notify(session) {
++        if (!isCurrent(session)) return;
++        onPropChanged('audioTracks');
++        if (isCurrent(session)) onPropChanged('selectedAudioTrackId');
++    }
++    function detach() {
++        if (!active) return;
++        var session = active;
++        active = null;
++        session.unbindList();
++        videoElement.removeEventListener('loadedmetadata', session.onMetadata);
++        videoElement.removeEventListener('emptied', session.onEmptied);
++    }
++    function attach(ownerIsCurrent) {
++        detach();
++        var session = {
++            isCurrent: ownerIsCurrent,
++            ready: false,
++            ids: new WeakMap(),
++            list: null,
++            unbindList: function() {}
++        };
++        active = session;
++        function bindList() {
++            var trackList = videoElement.audioTracks || null;
++            if (trackList === session.list) return;
++            session.unbindList();
++            session.list = trackList;
++            session.unbindList = function() {};
++            if (!trackList || typeof trackList.addEventListener !== 'function') return;
++            var onTracksChanged = function() {
++                if (!isCurrent(session) || session.list !== trackList || videoElement.audioTracks !== trackList) return;
++                // Metadata belongs to this source before its tracks are exposed.
++                if (session.ready) notify(session);
++            };
++            var names = ['addtrack', 'removetrack', 'change'];
++            names.forEach(function(name) { trackList.addEventListener(name, onTracksChanged); });
++            session.unbindList = function() {
++                names.forEach(function(name) { trackList.removeEventListener(name, onTracksChanged); });
++            };
++        }
++        session.onMetadata = function() {
++            if (!isCurrent(session)) return;
++            bindList();
++            session.ready = true;
++            notify(session);
++        };
++        session.onEmptied = function() {
++            if (!isCurrent(session)) return;
++            session.ready = false;
++            notify(session);
++        };
++        bindList();
++        videoElement.addEventListener('loadedmetadata', session.onMetadata);
++        videoElement.addEventListener('emptied', session.onEmptied);
++    }
++    function getTracks() {
++        var session = active;
++        return list(session).map(function(track, index) { return describe(session, track, index); });
++    }
++    function getSelectedId() {
++        var session = active;
++        var tracks = list(session);
++        for (var i = 0; i < tracks.length; i++) {
++            if (tracks[i].enabled) return describe(session, tracks[i], i).id;
++        }
++        return null;
++    }
++    function select(id) {
++        var session = active;
++        var tracks = list(session);
++        var index = tracks.findIndex(function(track, i) { return describe(session, track, i).id === id; });
++        if (index < 0) return null;
++        var selected = tracks[index];
++        // Enable first to avoid an unnecessary silent interval while switching.
++        selected.enabled = true;
++        tracks.forEach(function(track) { if (track !== selected) track.enabled = false; });
++        if (!isCurrent(session) || !selected.enabled) return null;
++        return describe(session, selected, index);
++    }
++    return { attach: attach, detach: detach, getTracks: getTracks, getSelectedId: getSelectedId, select: select };
++}
++module.exports = nativeAudioTracks;
+diff --git a/src/withHTMLSubtitles/assRenderer.js b/src/withHTMLSubtitles/assRenderer.js
+index 5a401f9..8badd7d 100644
+--- a/src/withHTMLSubtitles/assRenderer.js
++++ b/src/withHTMLSubtitles/assRenderer.js
+@@ -197,7 +197,8 @@ function createASSRenderer(options) {
+                     subContent: subtitleText,
+                     fallbackFont: libass.fallbackFont,
+                     // Register the fallback family with fontconfig as well as libass.
+-                    fonts: [libass.fallbackFont].concat(Array.isArray(track.fonts) ? track.fonts : options.fonts || []),
++                    fonts: [libass.fallbackFont].concat(options.fonts || [], Array.isArray(track.fonts) ? track.fonts : [])
++                        .filter(function(font, index, fonts) { return fonts.indexOf(font) === index; }),
+                     availableFonts: track.availableFonts || options.availableFonts || {},
+                     renderMode: 'wasm-blend',
+                     targetFps: TARGET_FPS,
+diff --git a/src/withHTMLSubtitles/boundedSubtitleTransport.js b/src/withHTMLSubtitles/boundedSubtitleTransport.js
+new file mode 100644
+index 0000000..ec2e2af
+--- /dev/null
++++ b/src/withHTMLSubtitles/boundedSubtitleTransport.js
+@@ -0,0 +1,121 @@
++// Streamio browser subtitle transport. Original implementation, November 2026.
++// Transport bounds do not bound synchronous decoder/parser/renderer CPU work.
++var LIMITS = Object.freeze({ responseBytes: 2 * 1024 * 1024, totalBytes: 4 * 1024 * 1024, attempts: 2, timeoutMs: 15000 });
++
++function transportError(code) {
++    var error = new Error('Subtitle transport: ' + code);
++    error.subtitleReason = code;
++    error.terminal = ['cancelled', 'timeout', 'too-large', 'unsupported', 'attempt-limit'].includes(code);
++    return error;
++}
++function quietCancel(target) {
++    try {
++        if (target && typeof target.cancel === 'function') Promise.resolve(target.cancel()).catch(function() {});
++    } catch (_error) { /* Cleanup must not prevent cancellation. */ }
++}
++function createTransport(environment) {
++    environment = environment || {};
++    var request = environment.fetch || (typeof fetch === 'function' ? fetch : null);
++    var Controller = environment.AbortController || (typeof AbortController === 'function' ? AbortController : null);
++    var now = environment.now || Date.now;
++    var schedule = environment.setTimeout || setTimeout;
++    var unschedule = environment.clearTimeout || clearTimeout;
++    var controller = Controller ? new Controller() : null;
++    var deadline = now() + LIMITS.timeoutMs;
++    var received = 0;
++    var attempts = 0;
++    var activeReader = null;
++    var reading = false;
++    var stopped = null;
++    var closed = false;
++    var rejectStop;
++    var stopPromise = new Promise(function(_resolve, reject) { rejectStop = reject; });
++    stopPromise.catch(function() {});
++    var timer = schedule(function() { abort('timeout'); }, LIMITS.timeoutMs);
++
++    function abort(reason) {
++        if (stopped || closed) return;
++        stopped = transportError(reason || 'cancelled');
++        unschedule(timer);
++        if (controller) controller.abort();
++        quietCancel(activeReader);
++        rejectStop(stopped);
++    }
++    function check() {
++        if (!closed && !stopped && now() >= deadline) abort('timeout');
++        if (stopped) throw stopped;
++        if (closed) throw transportError('cancelled');
++    }
++    function wait(promise) {
++        check();
++        return Promise.race([promise, stopPromise]).then(function(value) { check(); return value; });
++    }
++    async function read(url) {
++        check();
++        if (!request || !controller) { abort('unsupported'); check(); }
++        if (++attempts > LIMITS.attempts) { abort('attempt-limit'); check(); }
++        if (reading) throw transportError('concurrent-read');
++        reading = true;
++        var response;
++        var reader;
++        var complete = false;
++        try {
++            // Cancel a late response even if a fetch implementation ignores abort.
++            var pending = Promise.resolve().then(function() {
++                check();
++                return request(url, { signal: controller.signal });
++            }).then(function(result) {
++                if (stopped || closed) { quietCancel(result && result.body); check(); }
++                return result;
++            });
++            response = await wait(pending);
++            if (!response || !response.ok) throw transportError('http');
++            if (!response.body || typeof response.body.getReader !== 'function') {
++                abort('unsupported'); check();
++            }
++            var length = response.headers && response.headers.get('content-length');
++            if (typeof length === 'string' && /^\d+$/.test(length) &&
++                (Number(length) > LIMITS.responseBytes || Number(length) + received > LIMITS.totalBytes)) {
++                abort('too-large'); check();
++            }
++            reader = response.body.getReader();
++            activeReader = reader;
++            var buffer = new Uint8Array(LIMITS.responseBytes);
++            var size = 0;
++            while (true) {
++                check();
++                var chunk = await wait(reader.read());
++                if (chunk.done) break;
++                if (!(chunk.value instanceof Uint8Array)) { abort('unsupported'); check(); }
++                var length = chunk.value.byteLength;
++                // Count decoded bytes delivered by the browser, never just Content-Length.
++                received += length;
++                if (size + length > LIMITS.responseBytes || received > LIMITS.totalBytes) {
++                    abort('too-large'); check();
++                }
++                buffer.set(chunk.value, size);
++                size += length;
++            }
++            complete = true;
++            return buffer.buffer.slice(0, size);
++        } catch (error) {
++            if (stopped) throw stopped;
++            throw error && error.subtitleReason ? error : transportError('network');
++        } finally {
++            if (!complete) quietCancel(reader || (response && response.body));
++            if (reader) {
++                try { reader.releaseLock(); } catch (_error) { /* Pending read may retain its lock until abort settles. */ }
++            }
++            if (activeReader === reader) activeReader = null;
++            reading = false;
++        }
++    }
++    function finish() {
++        if (closed) return;
++        closed = true;
++        unschedule(timer);
++        quietCancel(activeReader);
++    }
++    return { read: read, abort: abort, finish: finish, check: check, wait: wait };
++}
++module.exports = { createTransport: createTransport, LIMITS: LIMITS };
+diff --git a/src/withHTMLSubtitles/withHTMLSubtitles.js b/src/withHTMLSubtitles/withHTMLSubtitles.js
+index e975cd6..bafa2b2 100644
+--- a/src/withHTMLSubtitles/withHTMLSubtitles.js
++++ b/src/withHTMLSubtitles/withHTMLSubtitles.js
+@@ -11,10 +11,15 @@ var subtitleTypes = require('./subtitleTypes');
+ var createASSRenderer = require('./assRenderer');
+ var createCanvasASSRenderer = require('./canvasASSRenderer');
+ var usesCanvasASS = require('./usesCanvasASS');
++var createSubtitleTransport = require('./boundedSubtitleTransport').createTransport;
+ 
+ const PREVIEW_INTERVAL = 300000;
+ const NATIVE_ASS_TIMEOUT = 10000;
+ const MAX_TIME_JITTER = 500;
++// performance.now is monotonic; system clock corrections must not retime dialogue.
++function subtitleClockNow() {
++    return typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now();
++}
+ const LEGACY_SUBTITLES_ENCODINGS = [
+     ['windows-1250', ['pol', 'cze', 'ces', 'slo', 'slk', 'hun', 'hrv', 'slv', 'rum', 'ron', 'bos', 'alb', 'sqi', 'pl', 'cs', 'sk', 'hu', 'hr', 'sl', 'ro', 'bs', 'sq']],
+     ['windows-1251', ['rus', 'ukr', 'bul', 'srp', 'mac', 'mkd', 'bel', 'ru', 'uk', 'bg', 'sr', 'mk', 'be']],
+@@ -75,7 +80,10 @@ function withHTMLSubtitles(Video) {
+ 
+         var assRenderer = (usesCanvasASS() ? createCanvasASSRenderer : createASSRenderer)({
+             containerElement: containerElement,
++            fonts: options.fonts,
+             onError: function(error, track) {
++                if (!usingASSRenderer) return;
++                try { checkNativeBrowserCommit(selectionRequestId); } catch (_error) { return; }
+                 if (track && track.id === selectedEmbeddedASSTrackId) {
+                     fallbackFromEmbeddedASS(error, track);
+                     return;
+@@ -99,7 +107,12 @@ function withHTMLSubtitles(Video) {
+         containerElement.appendChild(subtitlesElement);
+ 
+         var videoElement = containerElement.querySelector('video');
++        // Only HTMLVideo is known to expose the authoritative same-timeline clock.
++        // Native/remote implementations retain their event-based clock.
++        var useMediaClock = Video.manifest.name === 'HTMLVideo';
++        var explicitSeekPending = false;
+         var nativeTextTrack = null;
++        var nativeTextTrackCues = [];
+         var syntheticNativeTextTracks = [];
+ 
+         function createNativeTrack() {
+@@ -107,9 +120,21 @@ function withHTMLSubtitles(Video) {
+             if (cuesByTime === null || selectedTrackId === null) return false;
+             var selectedTrack = tracks.find(function(track) { return track.id === selectedTrackId; });
+             if (!selectedTrack) return false;
+-            var delayMs = delay || 0;
+             nativeTextTrack = videoElement.addTextTrack('subtitles', selectedTrack.label || selectedTrack.lang, selectedTrack.lang || '');
+             syntheticNativeTextTracks.push(nativeTextTrack);
++            nativeTextTrack.mode = 'hidden';
++            updateNativeTrackTiming();
++            nativeTextTrack.mode = 'showing';
++            return true;
++        }
++        function updateNativeTrackTiming() {
++            if (nativeTextTrack === null || cuesByTime === null) return;
++            // Reuse the active TextTrack: disabled tracks cannot be removed from the
++            // media element, so allocating on every delay keypress would leak cues.
++            // Retain our cue references: TextTrack.cues is null when captions are Off.
++            // addCue/removeCue work without changing the user's native track mode.
++            while (nativeTextTrackCues.length) nativeTextTrack.removeCue(nativeTextTrackCues.pop());
++            var delayMs = delay || 0;
+             cuesByTime.times.forEach(function(time) {
+                 cuesByTime[time].forEach(function(cue) {
+                     if (cue.startTime !== time) return;
+@@ -117,16 +142,17 @@ function withHTMLSubtitles(Video) {
+                     var end = (cue.endTime + delayMs) / 1000;
+                     if (start < 0) start = 0;
+                     if (end <= start) return;
+-                    nativeTextTrack.addCue(new VTTCue(start, end, cue.text));
++                    var nativeCue = new VTTCue(start, end, cue.text);
++                    nativeTextTrack.addCue(nativeCue);
++                    nativeTextTrackCues.push(nativeCue);
+                 });
+             });
+-            nativeTextTrack.mode = 'showing';
+-            return true;
+         }
+         function removeNativeTrack() {
+             if (nativeTextTrack !== null) {
+                 nativeTextTrack.mode = 'disabled';
+                 nativeTextTrack = null;
++                nativeTextTrackCues = [];
+             }
+         }
+         function isNativeTextTrack(track) {
+@@ -187,6 +213,9 @@ function withHTMLSubtitles(Video) {
+         var usingASSRenderer = false;
+         var selectedSubtitleText = null;
+         var selectionRequestId = 0;
++        var pendingBrowserSubtitle = null;
++        var nativeBrowserSubtitle = null;
++        var extraSubtitlesLoadState = null;
+         var embeddedASSSources = [];
+         var videoSubtitleTracks = [];
+         var videoSelectedSubtitlesTrackId = null;
+@@ -206,6 +235,7 @@ function withHTMLSubtitles(Video) {
+             subtitlesOffsetMinimum: false,
+             extraSubtitlesTracks: false,
+             selectedExtraSubtitlesTrackId: false,
++            extraSubtitlesLoadState: false,
+             extraSubtitlesDelay: false,
+             extraSubtitlesSize: false,
+             extraSubtitlesOffset: false,
+@@ -236,10 +266,13 @@ function withHTMLSubtitles(Video) {
+             if (videoState.time === null || !isFinite(videoState.time)) {
+                 return null;
+             }
++            if (useMediaClock && videoElement && typeof videoElement.currentTime === 'number' && isFinite(videoElement.currentTime)) {
++                return Math.max(0, videoElement.currentTime * 1000);
++            }
+             if (videoState.paused || videoState.buffering || videoState.lastSyncAt === null) {
+                 return videoState.time;
+             }
+-            return Math.max(videoState.time + (Date.now() - videoState.lastSyncAt) * videoState.playbackSpeed, videoState.minTime);
++            return Math.max(videoState.time + (subtitleClockNow() - videoState.lastSyncAt) * videoState.playbackSpeed, videoState.minTime);
+         }
+         function startRenderLoop() {
+             if (rafId !== null) {
+@@ -308,11 +341,12 @@ function withHTMLSubtitles(Video) {
+             });
+         }
+         function setPreview() {
+-            if (cuesByTime === null || videoState.time === null || !isFinite(videoState.time)) {
++            const playbackTime = getCurrentTime();
++            if (cuesByTime === null || playbackTime === null) {
+                 return;
+             }
+ 
+-            const currentTime = videoState.time - delay;
++            const currentTime = playbackTime - delay;
+             const startInterval = currentTime - PREVIEW_INTERVAL;
+             const endInterval = currentTime + PREVIEW_INTERVAL;
+ 
+@@ -335,10 +369,11 @@ function withHTMLSubtitles(Video) {
+                 case 'time': {
+                     var extrapolatedTime = getCurrentTime();
+                     var timeBehind = extrapolatedTime - propValue;
+-                    var isTimeJitter = !videoState.paused && !videoState.buffering && propValue !== null && extrapolatedTime !== null && timeBehind > 0 && timeBehind < MAX_TIME_JITTER;
++                    var isTimeJitter = !explicitSeekPending && !videoState.paused && !videoState.buffering && propValue !== null && extrapolatedTime !== null && timeBehind > 0 && timeBehind < MAX_TIME_JITTER;
+                     videoState.minTime = isTimeJitter ? extrapolatedTime : -Infinity;
++                    explicitSeekPending = false;
+                     videoState.time = propValue;
+-                    videoState.lastSyncAt = Date.now();
++                    videoState.lastSyncAt = subtitleClockNow();
+                     if (usingASSRenderer) {
+                         assRenderer.setTime(getCurrentTime(), true);
+                     }
+@@ -364,9 +399,9 @@ function withHTMLSubtitles(Video) {
+                 case 'paused': {
+                     if (propValue && !videoState.paused && !videoState.buffering && videoState.lastSyncAt !== null && videoState.time !== null) {
+                         videoState.time = getCurrentTime();
+-                        videoState.lastSyncAt = Date.now();
++                        videoState.lastSyncAt = subtitleClockNow();
+                     } else if (!propValue && videoState.paused) {
+-                        videoState.lastSyncAt = Date.now();
++                        videoState.lastSyncAt = subtitleClockNow();
+                     }
+                     videoState.paused = propValue;
+                     break;
+@@ -374,9 +409,9 @@ function withHTMLSubtitles(Video) {
+                 case 'buffering': {
+                     if (propValue && !videoState.buffering && !videoState.paused && videoState.lastSyncAt !== null && videoState.time !== null) {
+                         videoState.time = getCurrentTime();
+-                        videoState.lastSyncAt = Date.now();
++                        videoState.lastSyncAt = subtitleClockNow();
+                     } else if (!propValue && videoState.buffering) {
+-                        videoState.lastSyncAt = Date.now();
++                        videoState.lastSyncAt = subtitleClockNow();
+                     }
+                     videoState.buffering = propValue;
+                     break;
+@@ -385,7 +420,7 @@ function withHTMLSubtitles(Video) {
+                     if (propValue !== null && isFinite(propValue)) {
+                         if (!videoState.paused && !videoState.buffering && videoState.lastSyncAt !== null && videoState.time !== null) {
+                             videoState.time = getCurrentTime();
+-                            videoState.lastSyncAt = Date.now();
++                            videoState.lastSyncAt = subtitleClockNow();
+                         }
+                         videoState.playbackSpeed = propValue;
+                     }
+@@ -566,13 +601,17 @@ function withHTMLSubtitles(Video) {
+                 critical: false
+             }));
+         }
+-        function getSubtitlesData(track, isFallback) {
++        function getSubtitlesData(track, isFallback, transport) {
+             var url = isFallback ? track.fallbackUrl : track.url;
+ 
+             if (!isFallback && typeof track.content === 'string') {
+                 return Promise.resolve(track.content);
+             }
+             if (typeof url === 'string') {
++                if (transport) return transport.read(url).then(function(buffer) {
++                    transport.check();
++                    return decodeSubtitles(buffer, track.lang);
++                });
+                 return fetch(url)
+                     .then(function(resp) {
+                         if (resp.ok) {
+@@ -595,6 +634,163 @@ function withHTMLSubtitles(Video) {
+ 
+             return Promise.reject(new Error('No `url`, `content` or `buffer` field available for this track'));
+         }
++        function setBrowserLoadState(value) {
++            extraSubtitlesLoadState = value;
++            onPropChanged('extraSubtitlesLoadState');
++        }
++        function cancelBrowserSubtitle() {
++            var job = pendingBrowserSubtitle;
++            pendingBrowserSubtitle = null;
++            if (job) {
++                job.transport.abort();
++                job.transport.finish();
++                if (job.renderer) job.renderer.destroy();
++            }
++            setBrowserLoadState(null);
++        }
++        function browserJobCurrent(job) {
++            return !destroyed && pendingBrowserSubtitle === job && job.requestId === selectionRequestId;
++        }
++        function checkBrowserJob(job) {
++            if (!browserJobCurrent(job)) throw new Error('Abandoned subtitle selection');
++            job.transport.check();
++        }
++        function commitBrowserSubtitle(job, text, isASS, parsed) {
++            checkBrowserJob(job);
++            clearNativeASS();
++            clearEmbeddedASS();
++            video.dispatch({ type: 'setProp', propName: 'selectedSubtitlesTrackId', propValue: null });
++            removeNativeTrack();
++            assRenderer.destroy();
++            if (job.renderer) {
++                assRenderer = job.renderer;
++                job.renderer = null;
++                assRenderer.setDelay(0);
++                assRenderer.setTime(getCurrentTime() || 0, true);
++                assRenderer.setOpacity(opacity);
++            }
++            selectedTrackId = job.track.id;
++            selectedSubtitleText = text;
++            delay = 0;
++            cuesByTime = parsed;
++            usingASSRenderer = isASS && assSubtitlesStylingEnabled;
++            setASSSubtitlesStylingActive(usingASSRenderer);
++            subtitlesElement.style.display = usingASSRenderer ? 'none' : '';
++            while (subtitlesElement.hasChildNodes()) subtitlesElement.removeChild(subtitlesElement.lastChild);
++            lastTimeIndex = null;
++            forceRender = true;
++            preview = [];
++            onPropChanged('extraSubtitlesPreview');
++            updateTrackASS(job.track, isASS);
++            pendingBrowserSubtitle = null;
++            job.transport.finish();
++            setBrowserLoadState(null);
++            onPropChanged('selectedExtraSubtitlesTrackId');
++            onPropChanged('extraSubtitlesDelay');
++            startRenderLoop();
++            renderSubtitles();
++            setPreview();
++            if (isWebkitDisplayingFullscreen()) createNativeTrack();
++            events.emit('extraSubtitlesTrackLoaded', job.track);
++        }
++        function loadBrowserSubtitle(job, isFallback) {
++            return getSubtitlesData(job.track, isFallback, job.transport).then(function(text) {
++                checkBrowserJob(job);
++                var isASS = subtitleTypes.isASSSubtitleSource(job.track, text, isFallback);
++                if (isASS && assSubtitlesStylingEnabled) {
++                    var rendererError = null;
++                    var rejectRendererError;
++                    var rendererFailure = new Promise(function(_resolve, reject) { rejectRendererError = reject; });
++                    rendererFailure.catch(function() {});
++                    var renderer = (usesCanvasASS() ? createCanvasASSRenderer : createASSRenderer)({
++                        containerElement: containerElement,
++                        fonts: options.fonts,
++                        onError: function(error, track) {
++                            if (renderer !== assRenderer) {
++                                if (browserJobCurrent(job) && job.renderer === renderer) {
++                                    rendererError = error || new Error('Subtitle renderer failed');
++                                    rejectRendererError(rendererError);
++                                }
++                                return;
++                            }
++                            if (!usingASSRenderer) return;
++                            try { checkNativeBrowserCommit(selectionRequestId); } catch (_error) { return; }
++                            // This renderer may now serve an embedded track after an external commit.
++                            if (track && track.id === selectedEmbeddedASSTrackId) {
++                                fallbackFromEmbeddedASS(error, track);
++                                return;
++                            }
++                            fallbackFromASS(error, track, selectedSubtitleText).catch(function(failure) {
++                                reportSubtitleError(failure, track);
++                            });
++                        }
++                    });
++                    job.renderer = renderer;
++                    renderer.setOpacity(0);
++                    renderer.setDelay(0);
++                    return job.transport.wait(Promise.race([renderer.load(job.track, text), rendererFailure])).then(function(loaded) {
++                        checkBrowserJob(job);
++                        // Readiness may resolve just before a same-turn error callback.
++                        if (rendererError) throw rendererError;
++                        if (!loaded) throw new Error('Subtitle renderer did not become ready');
++                        commitBrowserSubtitle(job, text, isASS, null);
++                    });
++                }
++                checkBrowserJob(job);
++                var converted = subtitlesConverter.convert(text, isASS ? 'ass' : null);
++                checkBrowserJob(job);
++                return job.transport.wait(Promise.resolve(subtitlesParser.parse(converted))).then(function(parsed) {
++                    checkBrowserJob(job);
++                    if (!parsed || !Array.isArray(parsed.times) || !parsed.times.length) throw new Error('No subtitle cues');
++                    commitBrowserSubtitle(job, text, isASS, parsed);
++                });
++            }).catch(function(error) {
++                if (!browserJobCurrent(job)) return null;
++                if (job.renderer) { job.renderer.destroy(); job.renderer = null; }
++                if (!(error && error.terminal) && !isFallback && typeof job.track.fallbackUrl === 'string') {
++                    return loadBrowserSubtitle(job, true);
++                }
++                pendingBrowserSubtitle = null;
++                job.transport.finish();
++                setBrowserLoadState({ id: job.track.id, requestId: job.requestId, status: 'failed', reason: (error && error.subtitleReason) || 'invalid',
++                    previousActive: selectedTrackId !== null || videoSelectedSubtitlesTrackId !== null || selectedEmbeddedASSTrackId !== null });
++                // Dedicated safe UI state, not raw provider errors or signed URLs.
++                return null;
++            });
++        }
++        function selectBrowserSubtitle(id) {
++            if (pendingBrowserSubtitle && pendingBrowserSubtitle.track.id === id) return;
++            var track = tracks.find(function(candidate) { return candidate.id === id; });
++            if (id !== null && !track) return;
++            cancelBrowserSubtitle();
++            if (id === selectedTrackId && id !== null) return;
++            var currentRequestId = ++selectionRequestId;
++            if (id === null) {
++                if (selectedTrackId === null && selectedEmbeddedASSTrackId !== null) return;
++                clearNativeASS();
++                removeNativeTrack();
++                selectedTrackId = null;
++                selectedSubtitleText = null;
++                cuesByTime = null;
++                delay = null;
++                usingASSRenderer = false;
++                setASSSubtitlesStylingActive(false);
++                assRenderer.destroy();
++                subtitlesElement.style.display = '';
++                preview = [];
++                onPropChanged('extraSubtitlesPreview');
++                stopRenderLoop();
++                renderSubtitles();
++                onPropChanged('selectedExtraSubtitlesTrackId');
++                onPropChanged('extraSubtitlesDelay');
++                return;
++            }
++            var job = { track: track, requestId: currentRequestId, transport: createSubtitleTransport(), renderer: null };
++            pendingBrowserSubtitle = job;
++            setBrowserLoadState({ id: id, requestId: job.requestId, status: 'loading', reason: null,
++                previousActive: selectedTrackId !== null || videoSelectedSubtitlesTrackId !== null || selectedEmbeddedASSTrackId !== null });
++            loadBrowserSubtitle(job, subtitleTypes.shouldUseASSFallback(track, assSubtitlesStylingEnabled));
++        }
+         function loadPlainSubtitles(track, text, isASS, currentRequestId) {
+             usingASSRenderer = false;
+             setASSSubtitlesStylingActive(false);
+@@ -612,6 +808,7 @@ function withHTMLSubtitles(Video) {
+                         return null;
+                     }
+ 
++                    checkNativeBrowserCommit(currentRequestId);
+                     cuesByTime = result;
+                     startRenderLoop();
+                     setPreview();
+@@ -805,6 +1002,7 @@ function withHTMLSubtitles(Video) {
+                     if (currentRequestId !== selectionRequestId || selectedTrackId !== track.id) {
+                         return null;
+                     }
++                    checkNativeBrowserCommit(currentRequestId);
+                     if (loadedTrack !== null) {
+                         setASSSubtitlesStylingActive(true);
+                         events.emit('extraSubtitlesTrackLoaded', track);
+@@ -812,6 +1010,7 @@ function withHTMLSubtitles(Video) {
+                     return loadedTrack;
+                 })
+                 .catch(function(error) {
++                    if (error && error.terminal) throw error;
+                     return fallbackFromASS(error, track, text, currentRequestId);
+                 });
+         }
+@@ -851,13 +1050,37 @@ function withHTMLSubtitles(Video) {
+                 track.lang,
+             ]);
+         }
++        function checkNativeBrowserCommit(currentRequestId) {
++            if (nativeBrowserSubtitle && nativeBrowserSubtitle.requestId === currentRequestId) {
++                nativeBrowserSubtitle.transport.check();
++            }
++        }
++        function cancelNativeBrowserSubtitle() {
++            var job = nativeBrowserSubtitle;
++            nativeBrowserSubtitle = null;
++            if (job) {
++                // The native backend may acknowledge an embedded selection later.
++                // Invalidate pending parser/renderer callbacks immediately as well.
++                if (job.requestId === selectionRequestId) selectionRequestId = selectionRequestId + 1;
++                job.transport.abort();
++                job.transport.finish();
++            }
++        }
+         function loadSelectedTrack(track, isFallback, currentRequestId, forceWeb) {
+-            return getSubtitlesData(track, isFallback)
++            if (destroyed || currentRequestId !== selectionRequestId || selectedTrackId !== track.id) return Promise.resolve(null);
++            // Native URL delegation is separate. Any external bytes fetched in this
++            // wrapper still use one bounded, cancellable primary/fallback session.
++            if (!nativeBrowserSubtitle || nativeBrowserSubtitle.requestId !== currentRequestId) {
++                cancelNativeBrowserSubtitle();
++                nativeBrowserSubtitle = { requestId: currentRequestId, transport: createSubtitleTransport() };
++            }
++            var job = nativeBrowserSubtitle;
++            return getSubtitlesData(track, isFallback, job.transport)
+                 .then(function(text) {
+-                    if (currentRequestId !== selectionRequestId || selectedTrackId !== track.id) {
++                    if (nativeBrowserSubtitle !== job || currentRequestId !== selectionRequestId || selectedTrackId !== track.id) {
+                         return null;
+                     }
+-
++                    job.transport.check();
+                     selectedSubtitleText = text;
+                     var sourceURL = isFallback ? track.fallbackUrl : track.url;
+                     var isASS = subtitleTypes.isASSSubtitleSource(track, text, isFallback);
+@@ -866,18 +1089,29 @@ function withHTMLSubtitles(Video) {
+                         delegateNativeASS(track, sourceURL, text, currentRequestId);
+                         return null;
+                     }
+-                    return loadWebSubtitles(track, text, isASS, currentRequestId);
++                    return job.transport.wait(loadWebSubtitles(track, text, isASS, currentRequestId));
+                 })
+                 .catch(function(error) {
+-                    if (currentRequestId !== selectionRequestId || selectedTrackId !== track.id) {
++                    if (nativeBrowserSubtitle !== job || currentRequestId !== selectionRequestId || selectedTrackId !== track.id) {
+                         return null;
+                     }
+-                    if (!isFallback && typeof track.fallbackUrl === 'string') {
++                    if (!(error && error.terminal) && !isFallback && typeof track.fallbackUrl === 'string') {
+                         return loadSelectedTrack(track, true, currentRequestId, forceWeb);
+                     }
+-
++                    // A timed-out asynchronous parser/renderer must not later commit.
++                    selectionRequestId = selectionRequestId + 1;
++                    assRenderer.destroy();
++                    usingASSRenderer = false;
++                    setASSSubtitlesStylingActive(false);
++                    subtitlesElement.style.display = '';
+                     reportSubtitleError(error, track);
+                     return null;
++                })
++                .finally(function() {
++                    if (nativeBrowserSubtitle === job) {
++                        nativeBrowserSubtitle = null;
++                        job.transport.finish();
++                    }
+                 });
+         }
+         function getProp(propName, videoPropValue) {
+@@ -903,6 +1137,9 @@ function withHTMLSubtitles(Video) {
+ 
+                     return tracks.slice();
+                 }
++                case 'extraSubtitlesLoadState': {
++                    return extraSubtitlesLoadState;
++                }
+                 case 'selectedExtraSubtitlesTrackId': {
+                     if (destroyed) {
+                         return null;
+@@ -1029,6 +1266,7 @@ function withHTMLSubtitles(Video) {
+                 case 'subtitlesOffset':
+                 case 'subtitlesOffsetMinimum':
+                 case 'extraSubtitlesTracks':
++                case 'extraSubtitlesLoadState':
+                 case 'selectedExtraSubtitlesTrackId':
+                 case 'extraSubtitlesDelay':
+                 case 'extraSubtitlesSize':
+@@ -1058,6 +1296,13 @@ function withHTMLSubtitles(Video) {
+         }
+         function setProp(propName, propValue) {
+             switch (propName) {
++                case 'time': {
++                    if (typeof propValue === 'number' && isFinite(propValue)) {
++                        explicitSeekPending = true;
++                        videoState.minTime = -Infinity;
++                    }
++                    return false;
++                }
+                 case 'subtitlesOffset': {
+                     if (propValue !== null && isFinite(propValue)) {
+                         subtitlesOffset = Math.max(0, Math.min(100, parseInt(propValue, 10)));
+@@ -1080,6 +1325,10 @@ function withHTMLSubtitles(Video) {
+                     return true;
+                 }
+                 case 'selectedSubtitlesTrackId': {
++                    if (propValue !== null) {
++                        cancelBrowserSubtitle();
++                        cancelNativeBrowserSubtitle();
++                    }
+                     var selectedVideoTrack = videoSubtitleTracks.find(function(track) {
+                         return track.id === propValue;
+                     }) || getProp('subtitlesTracks', videoSubtitleTracks).find(function(track) {
+@@ -1115,17 +1364,28 @@ function withHTMLSubtitles(Video) {
+                     return false;
+                 }
+                 case 'selectedExtraSubtitlesTrackId': {
+-                    if (propValue === null && selectedTrackId === null && selectedEmbeddedASSTrackId !== null) {
+-                        return true;
+-                    }
+-                    if (propValue !== null && selectedTrackId === propValue) {
++                    var selectedTrack = tracks.find(function(track) { return track.id === propValue; });
++                    // Local files already have bytes and never need native URL delegation.
++                    // Stage their cues before replacing working captions on either backend.
++                    if (!nativeAssSubtitlesSupported || propValue === null || (selectedTrack && selectedTrack.local)) {
++                        cancelNativeBrowserSubtitle();
++                        if (propValue !== null && pendingNativeAss !== null) {
++                            // A pending native delegate has not committed any captions yet.
++                            selectBrowserSubtitle(null);
++                        }
++                        selectBrowserSubtitle(propValue);
+                         return true;
+                     }
++                    if (!selectedTrack) return true;
++                    if (extraSubtitlesLoadState !== null) cancelBrowserSubtitle();
++                    if (selectedTrackId === propValue) return true;
++                    cancelNativeBrowserSubtitle();
+                     if (propValue !== null && selectedEmbeddedASSTrackId !== null) {
+                         selectionRequestId = selectionRequestId + 1;
+                         clearEmbeddedASS();
+                     }
+                     clearNativeASS();
++                    removeNativeTrack();
+                     if (propValue !== null) {
+                         video.dispatch({
+                             type: 'setProp',
+@@ -1144,12 +1404,6 @@ function withHTMLSubtitles(Video) {
+                     subtitlesElement.style.display = '';
+                     preview = [];
+                     onPropChanged('extraSubtitlesPreview');
+-                    var selectedTrack = tracks.find(function(track) {
+-                        return track.id === propValue;
+-                    });
+-                    if (!selectedTrack) {
+-                        stopRenderLoop();
+-                    }
+                     if (selectedTrack) {
+                         selectedTrackId = selectedTrack.id;
+                         delay = 0;
+@@ -1183,6 +1437,8 @@ function withHTMLSubtitles(Video) {
+                         }
+                         forceRender = true;
+                         renderSubtitles();
++                        if (nativeTextTrack !== null) updateNativeTrackTiming();
++                        setPreview();
+                         onPropChanged('extraSubtitlesDelay');
+                     }
+ 
+@@ -1290,6 +1546,12 @@ function withHTMLSubtitles(Video) {
+         }
+         function command(commandName, commandArgs) {
+             switch (commandName) {
++                case 'retryExtraSubtitlesTrack': {
++                    if (extraSubtitlesLoadState && extraSubtitlesLoadState.status === 'failed' &&
++                        commandArgs && commandArgs.id === extraSubtitlesLoadState.id &&
++                        commandArgs.requestId === extraSubtitlesLoadState.requestId) selectBrowserSubtitle(commandArgs.id);
++                    return true;
++                }
+                 case 'addEmbeddedASSSources': {
+                     if (commandArgs && Array.isArray(commandArgs.sources)) {
+                         embeddedASSSources = embeddedASSSources.concat(commandArgs.sources);
+@@ -1393,12 +1655,20 @@ function withHTMLSubtitles(Video) {
+                     return false;
+                 }
+                 case 'unload': {
++                    cancelBrowserSubtitle();
++                    cancelNativeBrowserSubtitle();
++                    if (embeddedASSWindow && embeddedASSWindow.controller) embeddedASSWindow.controller.abort();
++                    embeddedASSWindow = null;
+                     selectionRequestId = selectionRequestId + 1;
+                     clearNativeASS();
+                     abandonedNativeAssTitles = [];
+                     removingNativeAssTrackIds = [];
+                     removeNativeTrack();
+                     stopRenderLoop();
++                    videoState.time = null;
++                    videoState.lastSyncAt = null;
++                    videoState.minTime = -Infinity;
++                    explicitSeekPending = false;
+                     lastTimeIndex = null;
+                     cuesByTime = null;
+                     tracks = [];
+@@ -1500,9 +1770,9 @@ function withHTMLSubtitles(Video) {
+     VideoWithHTMLSubtitles.manifest = {
+         name: Video.manifest.name + 'WithHTMLSubtitles',
+         external: Video.manifest.external,
+-        props: Video.manifest.props.concat(['subtitlesOffsetMinimum', 'extraSubtitlesTracks', 'selectedExtraSubtitlesTrackId', 'extraSubtitlesDelay', 'extraSubtitlesSize', 'extraSubtitlesOffset', 'extraSubtitlesTextColor', 'extraSubtitlesBackgroundColor', 'extraSubtitlesOutlineColor', 'extraSubtitlesOpacity', 'extraSubtitlesPreview', 'assSubtitlesStylingActive'])
++        props: Video.manifest.props.concat(['extraSubtitlesLoadState', 'subtitlesOffsetMinimum', 'extraSubtitlesTracks', 'selectedExtraSubtitlesTrackId', 'extraSubtitlesDelay', 'extraSubtitlesSize', 'extraSubtitlesOffset', 'extraSubtitlesTextColor', 'extraSubtitlesBackgroundColor', 'extraSubtitlesOutlineColor', 'extraSubtitlesOpacity', 'extraSubtitlesPreview', 'assSubtitlesStylingActive'])
+             .filter(function(value, index, array) { return array.indexOf(value) === index; }),
+-        commands: Video.manifest.commands.concat(['load', 'unload', 'destroy', 'addExtraSubtitlesTracks', 'addLocalSubtitles', 'addEmbeddedASSSources', 'addEmbeddedASSFonts'])
++        commands: Video.manifest.commands.concat(['retryExtraSubtitlesTrack', 'load', 'unload', 'destroy', 'addExtraSubtitlesTracks', 'addLocalSubtitles', 'addEmbeddedASSSources', 'addEmbeddedASSFonts'])
+             .filter(function(value, index, array) { return array.indexOf(value) === index; }),
+         events: Video.manifest.events.concat(['propValue', 'propChanged', 'error', 'extraSubtitlesTrackLoaded', 'extraSubtitlesTrackAdded'])
+             .filter(function(value, index, array) { return array.indexOf(value) === index; })
+diff --git a/src/withStreamingServer/withStreamingServer.js b/src/withStreamingServer/withStreamingServer.js
+index 4b023ea..291ab4f 100644
+--- a/src/withStreamingServer/withStreamingServer.js
++++ b/src/withStreamingServer/withStreamingServer.js
+@@ -30,14 +30,26 @@ var FONT_MIME_TYPES = [
+ ];
+ 
+ function withStreamingServer(Video) {
+-    function prepareSubtitleTrack(track, streamingServerURL) {
++    function prepareSubtitleTrack(track, streamingServerURL, streamingServerSettings) {
++        var primaryURL = typeof track.url === 'string' ?
++            (subtitleTypes.isASSSubtitleTrack(track) ?
++                buildProxyUrl(streamingServerURL, track.url, {}, {}) :
++                url.resolve(streamingServerURL, '/subtitles.vtt?' + new URLSearchParams([['from', track.url]]).toString())) :
++            track.url;
++        var fallbackURL = track.url;
++        var proxyInsecure = false;
++        if (streamingServerSettings && streamingServerSettings.proxyInsecureSubtitles === true && typeof track.url === 'string') {
++            try {
++                proxyInsecure = new URL(track.url).protocol === 'http:' && new URL(streamingServerURL).protocol === 'https:';
++            } catch (_error) { /* Preserve existing handling of other URL forms. */ }
++        }
++        if (proxyInsecure) {
++            var proxyURL = buildProxyUrl(streamingServerURL, track.url, {}, {});
++            fallbackURL = primaryURL === proxyURL ? null : proxyURL;
++        }
+         return Object.assign({}, track, {
+-            fallbackUrl: track.url,
+-            url: typeof track.url === 'string' ?
+-                (subtitleTypes.isASSSubtitleTrack(track) ?
+-                    buildProxyUrl(streamingServerURL, track.url, {}, {}) :
+-                    url.resolve(streamingServerURL, '/subtitles.vtt?' + new URLSearchParams([['from', track.url]]).toString())) :
+-                track.url
++            fallbackUrl: fallbackURL,
++            url: primaryURL
+         });
+     }
+     function fetchStreamProbe(stream, options) {
+@@ -267,7 +279,7 @@ function withStreamingServer(Video) {
+                                     .then(function(playability) {
+                                         var subtitles = Array.isArray(commandArgs.stream.subtitles) ?
+                                             commandArgs.stream.subtitles.map(function(track) {
+-                                                return prepareSubtitleTrack(track, commandArgs.streamingServerURL);
++                                                return prepareSubtitleTrack(track, commandArgs.streamingServerURL, commandArgs.streamingServerSettings);
+                                             })
+                                             :
+                                             [];
+@@ -468,7 +480,7 @@ function withStreamingServer(Video) {
+                                 commandName: 'addExtraSubtitlesTracks',
+                                 commandArgs: Object.assign({}, commandArgs, {
+                                     tracks: commandArgs.tracks.map(function(track) {
+-                                        return prepareSubtitleTrack(track, loadArgs.streamingServerURL);
++                                        return prepareSubtitleTrack(track, loadArgs.streamingServerURL, loadArgs.streamingServerSettings);
+                                     })
+                                 })
+                             });

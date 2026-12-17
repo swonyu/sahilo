@@ -1,0 +1,3987 @@
+{
+  "source": "Project Gutenberg RDF catalogue and official rsync mirror",
+  "fetchedAt": "2026-11-14T14:32:00.011642+00:00",
+  "popularityBasis": "Project Gutenberg reported downloads at metadata snapshot; among this curated collection only, not Streamio user activity",
+  "books": [
+    {
+      "id": "pg-1497",
+      "gutenbergId": 1497,
+      "title": "The Republic",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1497",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1497/pg1497.rdf",
+      "mirrorPath": "1/4/9/1497/1497-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1497/1497-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 26842,
+      "snapshotAt": "2026-11-13T01:44:51.858108+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "dfd7e2e512c610d58f9d6125f3774b3c522c8ea91cbec013fbd8fb4504681599",
+      "textSha256": "380f97f4b66ea234834afbb68fa326929b463705dcc45a9f335a4683152085a0",
+      "editionVersion": "7bb1c11d741460dba51957550b23bbc8987b41f7d65a0b23f9d08d9449018a07",
+      "pageCount": 193,
+      "originalBytes": 1199947,
+      "assetBytes": 443184,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "2707",
+        "sourceUrl": "https://librivox.org/platos_republic/",
+        "title": "Republic",
+        "textSourceUrl": "https://www.gutenberg.org/etext/1497",
+        "duration": "13:13:44",
+        "tracks": [
+          {
+            "id": "170942",
+            "title": "Introduction pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_01_plato_64kb.mp3",
+            "seconds": 1151,
+            "readers": "ontheroad"
+          },
+          {
+            "id": "170943",
+            "title": "Introduction pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_02_plato_64kb.mp3",
+            "seconds": 1339,
+            "readers": "ontheroad"
+          },
+          {
+            "id": "170944",
+            "title": "Bk 1 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_03_plato_64kb.mp3",
+            "seconds": 1173,
+            "readers": "mb"
+          },
+          {
+            "id": "170945",
+            "title": "Bk 1 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_04_plato_64kb.mp3",
+            "seconds": 1278,
+            "readers": "mb"
+          },
+          {
+            "id": "170946",
+            "title": "Bk 1 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_05_plato_64kb.mp3",
+            "seconds": 1434,
+            "readers": "mb"
+          },
+          {
+            "id": "170947",
+            "title": "Bk 1 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_06_plato_64kb.mp3",
+            "seconds": 1383,
+            "readers": "mb"
+          },
+          {
+            "id": "170948",
+            "title": "Bk 2 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_07_plato_64kb.mp3",
+            "seconds": 1900,
+            "readers": "mb"
+          },
+          {
+            "id": "170949",
+            "title": "Bk 2 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_08_plato_64kb.mp3",
+            "seconds": 865,
+            "readers": "Varra Unreal"
+          },
+          {
+            "id": "170950",
+            "title": "Bk 2 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_09_plato_64kb.mp3",
+            "seconds": 685,
+            "readers": "Jim Allman"
+          },
+          {
+            "id": "170951",
+            "title": "Bk 2 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_10_plato_64kb.mp3",
+            "seconds": 982,
+            "readers": "Jim Allman"
+          },
+          {
+            "id": "170952",
+            "title": "Bk 3 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_11_plato_64kb.mp3",
+            "seconds": 934,
+            "readers": "Jim Allman"
+          },
+          {
+            "id": "170953",
+            "title": "Bk 3 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_12_plato_64kb.mp3",
+            "seconds": 1200,
+            "readers": "Jim Allman"
+          },
+          {
+            "id": "170954",
+            "title": "Bk 3 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_13_plato_64kb.mp3",
+            "seconds": 1159,
+            "readers": "Jim Allman"
+          },
+          {
+            "id": "170955",
+            "title": "Bk 3 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_14_plato_64kb.mp3",
+            "seconds": 1287,
+            "readers": "Jim Allman"
+          },
+          {
+            "id": "170956",
+            "title": "Bk 4 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_15_plato_64kb.mp3",
+            "seconds": 1068,
+            "readers": "B. G. Oxford"
+          },
+          {
+            "id": "170957",
+            "title": "Bk 4 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_16_plato_64kb.mp3",
+            "seconds": 1209,
+            "readers": "B. G. Oxford"
+          },
+          {
+            "id": "170958",
+            "title": "Bk 4 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_17_plato_64kb.mp3",
+            "seconds": 1161,
+            "readers": "B. G. Oxford"
+          },
+          {
+            "id": "170959",
+            "title": "Bk 4 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_18_plato_64kb.mp3",
+            "seconds": 1279,
+            "readers": "B. G. Oxford"
+          },
+          {
+            "id": "170960",
+            "title": "Bk 5 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_19_plato_64kb.mp3",
+            "seconds": 1084,
+            "readers": "Sibella Denton"
+          },
+          {
+            "id": "170961",
+            "title": "Bk 5 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_20_plato_64kb.mp3",
+            "seconds": 1073,
+            "readers": "Sibella Denton"
+          },
+          {
+            "id": "170962",
+            "title": "Bk 5 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_21_plato_64kb.mp3",
+            "seconds": 1097,
+            "readers": "Sibella Denton"
+          },
+          {
+            "id": "170963",
+            "title": "Bk 5 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_22_plato_64kb.mp3",
+            "seconds": 1282,
+            "readers": "Sibella Denton"
+          },
+          {
+            "id": "170964",
+            "title": "Bk 6 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_23_plato_64kb.mp3",
+            "seconds": 1005,
+            "readers": "James Wadsworth"
+          },
+          {
+            "id": "170965",
+            "title": "Bk 6 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_24_plato_64kb.mp3",
+            "seconds": 1338,
+            "readers": "Philippa"
+          },
+          {
+            "id": "170966",
+            "title": "Bk 6 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_25_plato_64kb.mp3",
+            "seconds": 1322,
+            "readers": "Philippa"
+          },
+          {
+            "id": "170967",
+            "title": "Bk 6 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_26_plato_64kb.mp3",
+            "seconds": 1217,
+            "readers": "Anna Simon"
+          },
+          {
+            "id": "170968",
+            "title": "Bk 7 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_27_plato_64kb.mp3",
+            "seconds": 1095,
+            "readers": "Leni"
+          },
+          {
+            "id": "170969",
+            "title": "Bk 7 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_28_plato_64kb.mp3",
+            "seconds": 906,
+            "readers": "Leni"
+          },
+          {
+            "id": "170970",
+            "title": "Bk 7 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_29_plato_64kb.mp3",
+            "seconds": 1337,
+            "readers": "Leni"
+          },
+          {
+            "id": "170971",
+            "title": "Bk 7 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_30_plato_64kb.mp3",
+            "seconds": 1230,
+            "readers": "Leni"
+          },
+          {
+            "id": "170972",
+            "title": "Bk 8 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_31_plato_64kb.mp3",
+            "seconds": 1094,
+            "readers": "Anna Simon"
+          },
+          {
+            "id": "170973",
+            "title": "Bk 8 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_32_plato_64kb.mp3",
+            "seconds": 1087,
+            "readers": "Anna Simon"
+          },
+          {
+            "id": "170974",
+            "title": "Bk 8 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_33_plato_64kb.mp3",
+            "seconds": 1073,
+            "readers": "Anna Simon"
+          },
+          {
+            "id": "170975",
+            "title": "Bk 8 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_34_plato_64kb.mp3",
+            "seconds": 908,
+            "readers": "Anna Simon"
+          },
+          {
+            "id": "170976",
+            "title": "Bk 9 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_35_plato_64kb.mp3",
+            "seconds": 1166,
+            "readers": "Geoffrey Edwards"
+          },
+          {
+            "id": "170977",
+            "title": "Bk 9 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_36_plato_64kb.mp3",
+            "seconds": 1061,
+            "readers": "Geoffrey Edwards"
+          },
+          {
+            "id": "170978",
+            "title": "Bk 9 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_37_plato_64kb.mp3",
+            "seconds": 1193,
+            "readers": "Geoffrey Edwards"
+          },
+          {
+            "id": "170979",
+            "title": "Bk 10 pt 1",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_38_plato_64kb.mp3",
+            "seconds": 1210,
+            "readers": "Jc Guan"
+          },
+          {
+            "id": "170980",
+            "title": "Bk 10 pt 2",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_39_plato_64kb.mp3",
+            "seconds": 1388,
+            "readers": "Jc Guan"
+          },
+          {
+            "id": "170981",
+            "title": "Bk 10 pt 3",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_40_plato_64kb.mp3",
+            "seconds": 817,
+            "readers": "don"
+          },
+          {
+            "id": "170982",
+            "title": "Bk 10 pt 4",
+            "url": "https://archive.org/download/platos_republic_0902_librivox1/republic_41_plato_64kb.mp3",
+            "seconds": 1154,
+            "readers": "Preston McConkie"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "671956579d339313fd8fb94b1ca23207222c2677e6e26725785610e51564bc48"
+      }
+    },
+    {
+      "id": "pg-1656",
+      "gutenbergId": 1656,
+      "title": "Apology",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1656",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1656/pg1656.rdf",
+      "mirrorPath": "1/6/5/1656/1656-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1656/1656-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 17317,
+      "snapshotAt": "2026-11-13T01:44:51.858878+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "b855b24ed916d43b80d076b3e8d1e30fdf3b68d1cd541bad403c492a05e3430d",
+      "textSha256": "ec6a696e78ee6369d36d3779fdd0159fac03b0f245dea87076517085c9874f92",
+      "editionVersion": "581782e17089cbf35963e7edad4c6bf7c82c8e751d90e3fab80c3736f140878a",
+      "pageCount": 17,
+      "originalBytes": 107813,
+      "assetBytes": 39568,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-1643",
+      "gutenbergId": 1643,
+      "title": "Meno",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1643",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1643/pg1643.rdf",
+      "mirrorPath": "1/6/4/1643/1643.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1643/1643.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 4567,
+      "snapshotAt": "2026-11-13T01:44:51.859303+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "390056df8fe1d7513841d1dfdb45122a90997ed4097d8ed2b4758c13d93236d1",
+      "textSha256": "47165ea752c95aaa2b0781f9002887eb6577d7e6e57396f5e7dcd197598e473b",
+      "editionVersion": "69b8e08bbf924f426a1c08f84c89ea19ac27d5909206759f06942752facb5f02",
+      "pageCount": 22,
+      "originalBytes": 145335,
+      "assetBytes": 50026,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "5566",
+        "sourceUrl": "https://librivox.org/meno-by-plato-2/",
+        "title": "Meno",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/1643",
+        "duration": "2:24:39",
+        "tracks": [
+          {
+            "id": "68380",
+            "title": "1 - Meno",
+            "url": "https://archive.org/download/meno_cc_librivox/meno_1_plato_64kb.mp3",
+            "seconds": 1659,
+            "readers": "Chiquito Crasto"
+          },
+          {
+            "id": "68381",
+            "title": "2 - On the Ideas of Plato",
+            "url": "https://archive.org/download/meno_cc_librivox/meno_2_plato_64kb.mp3",
+            "seconds": 2141,
+            "readers": "Chiquito Crasto"
+          },
+          {
+            "id": "68382",
+            "title": "3 - Part 1 of the Dialogs of Meno",
+            "url": "https://archive.org/download/meno_cc_librivox/meno_3_plato_64kb.mp3",
+            "seconds": 2633,
+            "readers": "Chiquito Crasto"
+          },
+          {
+            "id": "68383",
+            "title": "4 - Part 2 of the Dialogs of Meno",
+            "url": "https://archive.org/download/meno_cc_librivox/meno_4_plato_64kb.mp3",
+            "seconds": 2246,
+            "readers": "Chiquito Crasto"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "218152e4f3f100b2a77c5f0ebf99da8e29d19dd3036c4e2a77537fb27225096a"
+      }
+    },
+    {
+      "id": "pg-1658",
+      "gutenbergId": 1658,
+      "title": "Phaedo",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1658",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1658/pg1658.rdf",
+      "mirrorPath": "1/6/5/1658/1658.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1658/1658.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 11997,
+      "snapshotAt": "2026-11-13T01:44:54.656828+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "8e9b460f48a2afe75b7bb4e9120f7b7f5ee4902c17f5ea3fa5735d7e0b9fde52",
+      "textSha256": "255b4eb8564d0d44fb62db73d75522520969872d6d7083217dd9287af7019b51",
+      "editionVersion": "60a438aa88ce061705554eba0bc08e66b79d6425e85300142a84bc2f0d1212de",
+      "pageCount": 40,
+      "originalBytes": 257019,
+      "assetBytes": 91126,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "4421",
+        "sourceUrl": "https://librivox.org/phaedo-by-plato/",
+        "title": "Phaedo",
+        "textSourceUrl": "https://www.gutenberg.org/files/1658/1658-h/1658-h.htm",
+        "duration": "3:03:55",
+        "tracks": [
+          {
+            "id": "37342",
+            "title": "01 - Part 1",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_01_plato_64kb.mp3",
+            "seconds": 1055,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37343",
+            "title": "02 - Part 2",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_02_plato_64kb.mp3",
+            "seconds": 1184,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37344",
+            "title": "03 - Part 3",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_03_plato_64kb.mp3",
+            "seconds": 1461,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37345",
+            "title": "04 - Part 4",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_04_plato_64kb.mp3",
+            "seconds": 1303,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37346",
+            "title": "05 - Part 5",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_05_plato_64kb.mp3",
+            "seconds": 1989,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37347",
+            "title": "06 - Part 6",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_06_plato_64kb.mp3",
+            "seconds": 1079,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37348",
+            "title": "07 - Part 7",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_07_plato_64kb.mp3",
+            "seconds": 1296,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "37349",
+            "title": "08 - Part 8",
+            "url": "https://archive.org/download/phaedo_1105_librivox/phaedo_08_plato_64kb.mp3",
+            "seconds": 1668,
+            "readers": "Bob Neufeld"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "41d8721a2ade55efb2a4d9234f8b43515b67dceb83232cf9effcd244d49100d8"
+      }
+    },
+    {
+      "id": "pg-1600",
+      "gutenbergId": 1600,
+      "title": "Symposium",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1600",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1600/pg1600.rdf",
+      "mirrorPath": "1/6/0/1600/1600.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1600/1600.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 14912,
+      "snapshotAt": "2026-11-13T01:44:54.659946+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "52095d061b45626a3171ebe98f2bc9274fced09168b3acf9597e3fc1da7aeeaf",
+      "textSha256": "5beae4c6964d6a2c955544c376f14c9f39a8d84774a21c49d630365fa041e922",
+      "editionVersion": "299ea5c4dce58deac9692a36ecf33057f10243ce45fac20c5b99489f58dcdb5d",
+      "pageCount": 35,
+      "originalBytes": 200852,
+      "assetBytes": 73937,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "3485",
+        "sourceUrl": "https://librivox.org/the-symposium-by-plato/",
+        "title": "Symposium",
+        "textSourceUrl": "https://www.gutenberg.org/etext/1600",
+        "duration": "2:15:06",
+        "tracks": [
+          {
+            "id": "187482",
+            "title": "1 - Symposium",
+            "url": "https://archive.org/download/symposium_0909_librivox/symposium_1_plato_64kb.mp3",
+            "seconds": 2077,
+            "readers": "Geoffrey Edwards"
+          },
+          {
+            "id": "187483",
+            "title": "2 - Symposium",
+            "url": "https://archive.org/download/symposium_0909_librivox/symposium_2_plato_64kb.mp3",
+            "seconds": 2461,
+            "readers": "Geoffrey Edwards"
+          },
+          {
+            "id": "187484",
+            "title": "3 - Symposium",
+            "url": "https://archive.org/download/symposium_0909_librivox/symposium_3_plato_64kb.mp3",
+            "seconds": 3568,
+            "readers": "Geoffrey Edwards"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "8b179bafa7b602cae83445db7ecfbe039c32da8c3268592a87353d75c34e8233"
+      }
+    },
+    {
+      "id": "pg-1642",
+      "gutenbergId": 1642,
+      "title": "Euthyphro",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1642",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1642/pg1642.rdf",
+      "mirrorPath": "1/6/4/1642/1642.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1642/1642.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 6482,
+      "snapshotAt": "2026-11-13T01:44:54.661637+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "fa25998169c72fe761dd39d8a78badd047af0ca7d92ba6fe75abb2df70492a5c",
+      "textSha256": "cbe4b37c6e4a6536bf260fbf9b74c068efed6eebbb9bf39014eae8ad4ca3b226",
+      "editionVersion": "54d5e02bfc533d3a4769f52680c797be6e15150c3252b1625afe9f426bcc9537",
+      "pageCount": 11,
+      "originalBytes": 71192,
+      "assetBytes": 24722,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "275",
+        "sourceUrl": "https://librivox.org/euthyphro-by-plato/",
+        "title": "Euthyphro",
+        "textSourceUrl": "https://www.gutenberg.org/etext/1642",
+        "duration": "00:40:19",
+        "tracks": [
+          {
+            "id": "124467",
+            "title": "Full Dialog",
+            "url": "https://archive.org/download/euthyphro_librivox/euthyphro_plato_64kb.mp3",
+            "seconds": 2419,
+            "readers": "Andrew Miller; David Miller"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "22c8f653e2981acb6d9c11c37385124e9a8fab202bc5512c9a8e82ec1f4dfbb7"
+      }
+    },
+    {
+      "id": "pg-1657",
+      "gutenbergId": 1657,
+      "title": "Crito",
+      "authors": "Plato",
+      "translators": "Jowett, Benjamin",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1657",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1657/pg1657.rdf",
+      "mirrorPath": "1/6/5/1657/1657.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1657/1657.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Plato",
+          "death": -348
+        },
+        {
+          "role": "rel:trl",
+          "name": "Jowett, Benjamin",
+          "death": 1893
+        }
+      ],
+      "downloads": 3059,
+      "snapshotAt": "2026-11-13T01:44:54.662711+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "fdcd258df959934feff2882152873c0583b08b9ccde0e2d381f6c0a8141c0326",
+      "textSha256": "d280d8c9236aeadafe0828d3108da410470a342380765c0eb594da7e7ea8b727",
+      "editionVersion": "09c219c9e7205e5092a11788fc1e855c24f87f3eb7ce9988fb9e189f04d3f73a",
+      "pageCount": 10,
+      "originalBytes": 48219,
+      "assetBytes": 24509,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-8438",
+      "gutenbergId": 8438,
+      "title": "The Nicomachean ethics of Aristotle",
+      "authors": "Aristotle",
+      "translators": "",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/8438",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/8438/pg8438.rdf",
+      "mirrorPath": "8/4/3/8438/8438-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/8438/8438-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Aristotle",
+          "death": -322
+        }
+      ],
+      "downloads": 18203,
+      "snapshotAt": "2026-11-13T01:44:54.663525+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "6574622338a3f35c7eaf239f7141c23a02fd5fcd46bb9fbf7577bce43a35a93d",
+      "textSha256": "54a468da51ef84858a7f2cae30c21d6b26b9e65f8d834bb4c1942158092fecf6",
+      "editionVersion": "6ad8df7cb9a36e165dd86b6663cdb0d0ff5094ab7d5ad6d8df59ebba4fdc43fb",
+      "pageCount": 99,
+      "originalBytes": 671627,
+      "assetBytes": 229856,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-1974",
+      "gutenbergId": 1974,
+      "title": "The Poetics of Aristotle",
+      "authors": "Aristotle",
+      "translators": "Butcher, S. H. (Samuel Henry)",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1974",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1974/pg1974.rdf",
+      "mirrorPath": "1/9/7/1974/1974.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1974/1974.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Aristotle",
+          "death": -322
+        },
+        {
+          "role": "rel:trl",
+          "name": "Butcher, S. H. (Samuel Henry)",
+          "death": 1910
+        }
+      ],
+      "downloads": 11764,
+      "snapshotAt": "2026-11-13T01:44:54.664108+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "4ca28a7a5db0beff7049eb8e8fffd8a252ac677557d97bd5fe3735373cec2045",
+      "textSha256": "5c0ef9d0fa0479a2bbc11052f1e0a2d036698473c7b71b7a9633fda7c30f8c97",
+      "editionVersion": "07455e277c52eb8416eabff467644ed78c9471441a57305d693fc16dbf96d176",
+      "pageCount": 17,
+      "originalBytes": 108334,
+      "assetBytes": 39540,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-6762",
+      "gutenbergId": 6762,
+      "title": "Politics: A Treatise on Government",
+      "authors": "Aristotle",
+      "translators": "Ellis, William",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/6762",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/6762/pg6762.rdf",
+      "mirrorPath": "6/7/6/6762/6762.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/6762/6762.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Aristotle",
+          "death": -322
+        },
+        {
+          "role": "rel:trl",
+          "name": "Ellis, William",
+          "death": 1801
+        }
+      ],
+      "downloads": 8248,
+      "snapshotAt": "2026-11-13T01:44:57.479200+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "b4703cf374d78c339d2603380fbb2ba456588330bde1fa2d72f10694353842cb",
+      "textSha256": "75ac9521b9ca7227a4f4c5e18078d27abbf171f3e8c7192458b42976cfa61e10",
+      "editionVersion": "b3f6b0a62d35ab855a8dbb7d72c5e38052c699b863e61e2cb673a92dad2ec660",
+      "pageCount": 99,
+      "originalBytes": 604235,
+      "assetBytes": 201206,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-2680",
+      "gutenbergId": 2680,
+      "title": "Meditations",
+      "authors": "Marcus Aurelius, Emperor of Rome",
+      "translators": "",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/2680",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/2680/pg2680.rdf",
+      "mirrorPath": "2/6/8/2680/2680-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/2680/2680-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Marcus Aurelius, Emperor of Rome",
+          "death": 180
+        }
+      ],
+      "downloads": 53383,
+      "snapshotAt": "2026-11-13T01:44:57.482258+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "63bdb604070261413dc54f643b1204d1c0952077c812821276b667a33ffb1349",
+      "textSha256": "974f0dc75a281bb82b1f6989e29b25619708f48d184f11d5598c4e4359354180",
+      "editionVersion": "c2b7b436f1b39157c989783f0044974e94a1799f9cd4424186ccc5184f531a79",
+      "pageCount": 65,
+      "originalBytes": 398825,
+      "assetBytes": 155450,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-3794",
+      "gutenbergId": 3794,
+      "title": "L. Annaeus Seneca on Benefits",
+      "authors": "Seneca, Lucius Annaeus",
+      "translators": "Stewart, Aubrey",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/3794",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/3794/pg3794.rdf",
+      "mirrorPath": "3/7/9/3794/3794.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/3794/3794.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Seneca, Lucius Annaeus",
+          "death": 65
+        },
+        {
+          "role": "rel:trl",
+          "name": "Stewart, Aubrey",
+          "death": 1918
+        }
+      ],
+      "downloads": 4053,
+      "snapshotAt": "2026-11-13T01:44:57.484133+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "cb6c84364ecab1a69ad52e2460fdf007b5a88dd3b1e24a8177b32d65f61e3b97",
+      "textSha256": "6a37ca2145425896f9be58dc647f167b0459f58e78c7be118a12db715b3eca1e",
+      "editionVersion": "ff4bba7f63c8211ee737c8ba79c8f9c23b9fed45673b56229c4caaa7bc1a682f",
+      "pageCount": 77,
+      "originalBytes": 476791,
+      "assetBytes": 176056,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "15260",
+        "sourceUrl": "https://librivox.org/on-benefits-by-lucius-annaeus-seneca/",
+        "title": "On Benefits (De Beneficiis)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/3794",
+        "duration": "08:24:34",
+        "tracks": [
+          {
+            "id": "499228",
+            "title": "Book 1, Chapters 1 to 5",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_01_seneca_64kb.mp3",
+            "seconds": 1470,
+            "readers": "SKwanlada"
+          },
+          {
+            "id": "499229",
+            "title": "Book 1, Chapters 6 to 15",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_02_seneca_64kb.mp3",
+            "seconds": 1684,
+            "readers": "SKwanlada"
+          },
+          {
+            "id": "499230",
+            "title": "Book 2, Chapters 1 to 8",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_03_seneca_64kb.mp3",
+            "seconds": 787,
+            "readers": "Phil Schempf"
+          },
+          {
+            "id": "499231",
+            "title": "Book 2, Chapters 9 to 17",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_04_seneca_64kb.mp3",
+            "seconds": 1273,
+            "readers": "Shreya Sethi"
+          },
+          {
+            "id": "499232",
+            "title": "Book 2, Chapters 18 to 25",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_05_seneca_64kb.mp3",
+            "seconds": 987,
+            "readers": "Shreya Sethi"
+          },
+          {
+            "id": "499233",
+            "title": "Book 2, Chapters 26 to 35",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_06_seneca_64kb.mp3",
+            "seconds": 1278,
+            "readers": "Shreya Sethi"
+          },
+          {
+            "id": "499234",
+            "title": "Book 3, Chapters 1 to 17",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_07_seneca_64kb.mp3",
+            "seconds": 1805,
+            "readers": "Diana V"
+          },
+          {
+            "id": "499235",
+            "title": "Book 3, Chapters 18 to 28",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_08_seneca_64kb.mp3",
+            "seconds": 1134,
+            "readers": "Diana V"
+          },
+          {
+            "id": "499236",
+            "title": "Book 3, Chapters 29 to 38",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_09_seneca_64kb.mp3",
+            "seconds": 1360,
+            "readers": "Diana V"
+          },
+          {
+            "id": "499237",
+            "title": "Book 4, Chapters 1 to 9",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_10_seneca_64kb.mp3",
+            "seconds": 1057,
+            "readers": "tracy underwood"
+          },
+          {
+            "id": "499238",
+            "title": "Book 4, Chapters 10 to 20",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_11_seneca_64kb.mp3",
+            "seconds": 1169,
+            "readers": "Arden"
+          },
+          {
+            "id": "499239",
+            "title": "Book 4, Chapters 21 to 34",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_12_seneca_64kb.mp3",
+            "seconds": 1581,
+            "readers": "Owlivia"
+          },
+          {
+            "id": "499240",
+            "title": "Book 4, Chapters 35 to 40",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_13_seneca_64kb.mp3",
+            "seconds": 861,
+            "readers": "jenno"
+          },
+          {
+            "id": "499241",
+            "title": "Book 5, Chapters 1 to 6",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_14_seneca_64kb.mp3",
+            "seconds": 1105,
+            "readers": "jenno"
+          },
+          {
+            "id": "499242",
+            "title": "Book 5, Chapters 7 to 16",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_15_seneca_64kb.mp3",
+            "seconds": 1505,
+            "readers": "Arden"
+          },
+          {
+            "id": "499243",
+            "title": "Book 5, Chapters 17 to 22",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_16_seneca_64kb.mp3",
+            "seconds": 1125,
+            "readers": "ToddHW"
+          },
+          {
+            "id": "499244",
+            "title": "Book 5, Chapter 23 to 25",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_17_seneca_64kb.mp3",
+            "seconds": 433,
+            "readers": "Phil Schempf"
+          },
+          {
+            "id": "499245",
+            "title": "Book 6, Chapters 1 to 8",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_18_seneca_64kb.mp3",
+            "seconds": 1044,
+            "readers": "AnaNaumoska"
+          },
+          {
+            "id": "499246",
+            "title": "Book 6, Chapter 9 to 22",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_19_seneca_64kb.mp3",
+            "seconds": 1519,
+            "readers": "AnaNaumoska"
+          },
+          {
+            "id": "499247",
+            "title": "Book 6, Chapter 23 to 32",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_20_seneca_64kb.mp3",
+            "seconds": 1459,
+            "readers": "AnaNaumoska"
+          },
+          {
+            "id": "499248",
+            "title": "Book 6, Chapter 33 to 43",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_21_seneca_64kb.mp3",
+            "seconds": 1193,
+            "readers": "AnaNaumoska"
+          },
+          {
+            "id": "499249",
+            "title": "Book 7, Chapter 1 to 7",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_22_seneca_64kb.mp3",
+            "seconds": 1176,
+            "readers": "John Pederson"
+          },
+          {
+            "id": "499250",
+            "title": "Book 7, Chapter 8 to 16",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_23_seneca_64kb.mp3",
+            "seconds": 1422,
+            "readers": "SKwanlada"
+          },
+          {
+            "id": "499251",
+            "title": "Book 7, Chapter 17 to 32",
+            "url": "https://archive.org/download/on_benefits_2101_librivox/onbenefits_24_seneca_64kb.mp3",
+            "seconds": 1847,
+            "readers": "Kathrine Engan"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "8b9d099a0bee079776f2373fc43d62261d9ff04d4eecb6f28a3bd1d2702f41c1"
+      }
+    },
+    {
+      "id": "pg-1232",
+      "gutenbergId": 1232,
+      "title": "The Prince",
+      "authors": "Machiavelli, Niccolò",
+      "translators": "Marriott, W. K. (William Kenaz)",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1232",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1232/pg1232.rdf",
+      "mirrorPath": "1/2/3/1232/1232-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1232/1232-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Machiavelli, Niccolò",
+          "death": 1527
+        },
+        {
+          "role": "rel:trl",
+          "name": "Marriott, W. K. (William Kenaz)",
+          "death": 1927
+        }
+      ],
+      "downloads": 45102,
+      "snapshotAt": "2026-11-13T01:44:57.484862+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "e8aa764eb687f4e69dfb94ebbe0a3ad432f0682010be0cc1b2b14530b5573ade",
+      "textSha256": "fa1d336fe2a4f76c256088085c3e8fab7caae7110632f0f6e084bfba24c074ec",
+      "editionVersion": "74caa5368a377950b45631a4d9fdf3ea8a0d1002e0df2129eb5649f5d9a9a822",
+      "pageCount": 47,
+      "originalBytes": 283526,
+      "assetBytes": 111710,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "9482",
+        "sourceUrl": "https://librivox.org/the-prince-version-4-by-niccolo-machiavelli/",
+        "title": "Prince (Version 4)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/1232",
+        "duration": "03:16:36",
+        "tracks": [
+          {
+            "id": "327720",
+            "title": "Dedication and Chapters 1 to 3",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_01_machiavelli_64kb.mp3",
+            "seconds": 1468,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327721",
+            "title": "Chapters 4 to 6",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_02_machiavelli_64kb.mp3",
+            "seconds": 977,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327722",
+            "title": "Chapters 7 and 8",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_03_machiavelli_64kb.mp3",
+            "seconds": 1532,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327723",
+            "title": "Chapters 9 to 12",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_04_machiavelli_64kb.mp3",
+            "seconds": 1694,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327724",
+            "title": "Chapters 13 to 16",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_05_machiavelli_64kb.mp3",
+            "seconds": 1355,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327725",
+            "title": "Chapters 17 to 19",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_06_machiavelli_64kb.mp3",
+            "seconds": 2141,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327726",
+            "title": "Chapters 20 to 23",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_07_machiavelli_64kb.mp3",
+            "seconds": 1480,
+            "readers": "Clive Catterall"
+          },
+          {
+            "id": "327727",
+            "title": "Chapters 24 to 26",
+            "url": "https://archive.org/download/theprincever4_1501_librivox/prince_08_machiavelli_64kb.mp3",
+            "seconds": 1149,
+            "readers": "Clive Catterall"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "35aace69c3f6dca052386605b99fb6e8ca89b9f5cd7e4d1493971218b1e49241"
+      }
+    },
+    {
+      "id": "pg-3207",
+      "gutenbergId": 3207,
+      "title": "Leviathan",
+      "authors": "Hobbes, Thomas",
+      "translators": "",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/3207",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/3207/pg3207.rdf",
+      "mirrorPath": "3/2/0/3207/3207-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/3207/3207-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Hobbes, Thomas",
+          "death": 1679
+        }
+      ],
+      "downloads": 42218,
+      "snapshotAt": "2026-11-13T01:44:57.485505+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "a1403c3cfdf70ce3beb9f9e01b721017bef5e6d09c265a67c6ea198221c46427",
+      "textSha256": "15e6906ed94dd4fab6edf1d0638de60eb2835b14f2e1174c072e9753585bfa3c",
+      "editionVersion": "246d78e1400a7730c0cf08e6185b19dc6eded2a31a97a06ff7c20dc8c0c6d89d",
+      "pageCount": 196,
+      "originalBytes": 1235295,
+      "assetBytes": 439201,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-9662",
+      "gutenbergId": 9662,
+      "title": "An Enquiry Concerning Human Understanding",
+      "authors": "Hume, David",
+      "translators": "",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/9662",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/9662/pg9662.rdf",
+      "mirrorPath": "9/6/6/9662/9662-8.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/9662/9662-8.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Hume, David",
+          "death": 1776
+        },
+        {
+          "role": "rel:edt",
+          "name": "Selby-Bigge, L. A. (Lewis Amherst), Sir",
+          "death": 1951
+        }
+      ],
+      "downloads": 12461,
+      "snapshotAt": "2026-11-13T01:44:57.486132+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "b0a83429e6885abac861d14783065f84ffa5c01d3bf7a794ad39daf725bb8dc3",
+      "textSha256": "7851131df4e8ed0a362f9436537a856aa416d6ac630975b16b20e64656089d43",
+      "editionVersion": "f6e8ea3f4e6509686547a5655917f2622e1f914bc21f99c39360a97dbc23269c",
+      "pageCount": 58,
+      "originalBytes": 373396,
+      "assetBytes": 128359,
+      "originalEncoding": "iso-8859-1",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "944",
+        "sourceUrl": "https://librivox.org/an-enquiry-concerning-human-understanding-by-david-hume/",
+        "title": "Enquiry Concerning Human Understanding",
+        "textSourceUrl": "https://www.gutenberg.org/etext/9662",
+        "duration": "5:54:04",
+        "tracks": [
+          {
+            "id": "135647",
+            "title": "Of the Different Species of Philosophy",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_01_hume_64kb.mp3",
+            "seconds": 1471,
+            "readers": "Carl Manchester"
+          },
+          {
+            "id": "135648",
+            "title": "Of the Origin of Ideas",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_02_hume_64kb.mp3",
+            "seconds": 785,
+            "readers": "Julian Jamison"
+          },
+          {
+            "id": "135649",
+            "title": "Of the Association of Ideas",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_03_hume_64kb.mp3",
+            "seconds": 316,
+            "readers": "Gesine"
+          },
+          {
+            "id": "135650",
+            "title": "Sceptical Doubts Concerning the Operations of the Understanding, Pt. 1",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_04_hume_64kb.mp3",
+            "seconds": 926,
+            "readers": "Carl Manchester"
+          },
+          {
+            "id": "135651",
+            "title": "Sceptical Doubts Concerning the Operations of the Understanding, Pt. 2",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_05_hume_64kb.mp3",
+            "seconds": 1115,
+            "readers": "Carl Manchester"
+          },
+          {
+            "id": "135652",
+            "title": "Sceptical Solution of these Doubts, Pt. 1",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_06_hume_64kb.mp3",
+            "seconds": 927,
+            "readers": "D.E. Wittkower"
+          },
+          {
+            "id": "135653",
+            "title": "Sceptical Solution of these Doubts, Pt. 2",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_07_hume_64kb.mp3",
+            "seconds": 1217,
+            "readers": "D.E. Wittkower"
+          },
+          {
+            "id": "135654",
+            "title": "Of Probability",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_08_hume_64kb.mp3",
+            "seconds": 441,
+            "readers": "Chris Masterson"
+          },
+          {
+            "id": "135655",
+            "title": "Of the Idea of Necessary Connexion, Pt. 1",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_09_hume_64kb.mp3",
+            "seconds": 1593,
+            "readers": "ML Cohen"
+          },
+          {
+            "id": "135656",
+            "title": "Of the Idea of Necessary Connexion, Pt. 2",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_10_hume_64kb.mp3",
+            "seconds": 687,
+            "readers": "ML Cohen"
+          },
+          {
+            "id": "135657",
+            "title": "Of Liberty and Necessity, Pt. 1",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_11_hume_64kb.mp3",
+            "seconds": 2055,
+            "readers": "Dan Polanco"
+          },
+          {
+            "id": "135658",
+            "title": "Of Liberty and Necessity, Pt. 2",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_12_hume_64kb.mp3",
+            "seconds": 948,
+            "readers": "Nathalie J."
+          },
+          {
+            "id": "135659",
+            "title": "Of the Reason of Animals",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_13_hume_64kb.mp3",
+            "seconds": 732,
+            "readers": "Chris Masterson"
+          },
+          {
+            "id": "135660",
+            "title": "Of Miracles, Pt. 1",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_14_hume_64kb.mp3",
+            "seconds": 1052,
+            "readers": "Leon Mire"
+          },
+          {
+            "id": "135661",
+            "title": "Of Miracles, Pt. 2",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_15_hume_64kb.mp3",
+            "seconds": 2323,
+            "readers": "Leon Mire"
+          },
+          {
+            "id": "135662",
+            "title": "Of A Particular Providence and of a Future State",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_16_hume_64kb.mp3",
+            "seconds": 2142,
+            "readers": "Hugh McGuire"
+          },
+          {
+            "id": "135663",
+            "title": "Of the Academical or Sceptical Philosopy, Pt. 1",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_17_hume_64kb.mp3",
+            "seconds": 1006,
+            "readers": "Justin Brett"
+          },
+          {
+            "id": "135664",
+            "title": "Of the Academical or Sceptical Philosophy, Pt. 2",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_18_hume_64kb.mp3",
+            "seconds": 793,
+            "readers": "Justin Brett"
+          },
+          {
+            "id": "135665",
+            "title": "Of the Academical or Sceptical Philosophy, Pt. 3",
+            "url": "https://archive.org/download/human_understanding_0711_lv_2/humanunderstanding_19_hume_64kb.mp3",
+            "seconds": 715,
+            "readers": "Justin Brett"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "04220af2c8f3ce47287717d7327480973558ded85d6f465a53ce09fa8378a212"
+      }
+    },
+    {
+      "id": "pg-4363",
+      "gutenbergId": 4363,
+      "title": "Beyond Good and Evil",
+      "authors": "Nietzsche, Friedrich Wilhelm",
+      "translators": "Zimmern, Helen",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/4363",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/4363/pg4363.rdf",
+      "mirrorPath": "4/3/6/4363/4363-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/4363/4363-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Nietzsche, Friedrich Wilhelm",
+          "death": 1900
+        },
+        {
+          "role": "rel:trl",
+          "name": "Zimmern, Helen",
+          "death": 1934
+        }
+      ],
+      "downloads": 30201,
+      "snapshotAt": "2026-11-13T01:44:57.486693+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "b4853c7d104d6aeb452e6116624a4c257fa130281e5980897ef7c2071420101a",
+      "textSha256": "88ea7937b102ce98c707a76d65da3b2c04475d26fdc8e61320cb298e16d0e90e",
+      "editionVersion": "dbfc5e6a0d65c371fb73eff77683a769a3ca5138cdfec9159d3dd4d9d5679d59",
+      "pageCount": 70,
+      "originalBytes": 382873,
+      "assetBytes": 161412,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of philosophy.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "152",
+        "sourceUrl": "https://librivox.org/beyond-good-and-evil-by-friedrich-nietzsche/",
+        "title": "Beyond Good and Evil",
+        "textSourceUrl": "https://www.gutenberg.org/etext/4363",
+        "duration": "8:02:10",
+        "tracks": [
+          {
+            "id": "122940",
+            "title": "Preface",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_00_nietzsche_64kb.mp3",
+            "seconds": 362,
+            "readers": "Hugh McGuire"
+          },
+          {
+            "id": "122941",
+            "title": "Prejudices of Philosophers",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_01_nietzsche_64kb.mp3",
+            "seconds": 3568,
+            "readers": "Hugh McGuire"
+          },
+          {
+            "id": "122942",
+            "title": "The Free Spirit",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_02_nietzsche_64kb.mp3",
+            "seconds": 2399,
+            "readers": "wedschild"
+          },
+          {
+            "id": "122943",
+            "title": "The Religious Mood",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_03_nietzsche_64kb.mp3",
+            "seconds": 2644,
+            "readers": "Chris Vee"
+          },
+          {
+            "id": "122944",
+            "title": "Apophtegms and Interludes",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_04_nietzsche_64kb.mp3",
+            "seconds": 1410,
+            "readers": "Maddie"
+          },
+          {
+            "id": "122945",
+            "title": "The Natural History of Morals",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_05_nietzsche_64kb.mp3",
+            "seconds": 3445,
+            "readers": "Rainer"
+          },
+          {
+            "id": "122946",
+            "title": "We Scholars",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_06_nietzsche_64kb.mp3",
+            "seconds": 3215,
+            "readers": "Kara Shallenberg (1969-2023)"
+          },
+          {
+            "id": "122947",
+            "title": "Our Virtues",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_07_nietzsche_64kb.mp3",
+            "seconds": 4192,
+            "readers": "Andrew Miller"
+          },
+          {
+            "id": "122948",
+            "title": "Peoples and Countries",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_08_nietzsche_64kb.mp3",
+            "seconds": 3706,
+            "readers": "Gesine"
+          },
+          {
+            "id": "122949",
+            "title": "What is Noble?",
+            "url": "https://archive.org/download/beyond_good_and_evil_librivox/goodandevil_09_nietzsche_64kb.mp3",
+            "seconds": 3989,
+            "readers": "President Lethe"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "0d8e37db0a8535cb32e59af61c885a087248cea5a647437c88da4958d753cb61"
+      }
+    },
+    {
+      "id": "pg-35",
+      "gutenbergId": 35,
+      "title": "The Time Machine",
+      "authors": "Wells, H. G. (Herbert George)",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/35",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/35/pg35.rdf",
+      "mirrorPath": "3/35/35-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/35/35-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Wells, H. G. (Herbert George)",
+          "death": 1946
+        }
+      ],
+      "downloads": 27738,
+      "snapshotAt": "2026-11-13T01:44:57.487167+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "d8ba000a4c0ec67dbf833ccfdb7a34ad94410e9567de1be387f45d00d40d8f1a",
+      "textSha256": "507f5cca3fa0b2bac1d7e6daac24852564639d62a8b9247a7f714511a0b8e032",
+      "editionVersion": "faf1035e4c4eadd87fec45671782c6bdbc3ea4319fc51daffa08472824a47a54",
+      "pageCount": 31,
+      "originalBytes": 181575,
+      "assetBytes": 76991,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "5618",
+        "sourceUrl": "https://librivox.org/the-time-machine-v3-by-h-g-wells/",
+        "title": "Time Machine (Version 3)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/35",
+        "duration": "3:39:41",
+        "tracks": [
+          {
+            "id": "69818",
+            "title": "Chapter 1",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_01_wells_64kb.mp3",
+            "seconds": 1280,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69819",
+            "title": "Chapter 2",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_02_wells_64kb.mp3",
+            "seconds": 828,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69820",
+            "title": "Chapter 3",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_03_wells_64kb.mp3",
+            "seconds": 893,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69821",
+            "title": "Chapter 4",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_04_wells_64kb.mp3",
+            "seconds": 1549,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69822",
+            "title": "Chapter 5",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_05_wells_64kb.mp3",
+            "seconds": 2556,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69823",
+            "title": "Chapter 6",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_06_wells_64kb.mp3",
+            "seconds": 860,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69824",
+            "title": "Chapter 7",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_07_wells_64kb.mp3",
+            "seconds": 1009,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69825",
+            "title": "Chapter 8",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_08_wells_64kb.mp3",
+            "seconds": 1014,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69826",
+            "title": "Chapter 9",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_09_wells_64kb.mp3",
+            "seconds": 1015,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69827",
+            "title": "Chapter 10",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_10_wells_64kb.mp3",
+            "seconds": 465,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69828",
+            "title": "Chapter 11",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_11_wells_64kb.mp3",
+            "seconds": 813,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "69829",
+            "title": "Chapter 12",
+            "url": "https://archive.org/download/timemachine_sjm_librivox/timemachine_12_wells_64kb.mp3",
+            "seconds": 899,
+            "readers": "Mark Nelson"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "b5a30509e047503721e5c30976d89dcf53e2820451514ed1c7a29d96367282d7"
+      }
+    },
+    {
+      "id": "pg-36",
+      "gutenbergId": 36,
+      "title": "The war of the worlds",
+      "authors": "Wells, H. G. (Herbert George)",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/36",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/36/pg36.rdf",
+      "mirrorPath": "3/36/36-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/36/36-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Wells, H. G. (Herbert George)",
+          "death": 1946
+        }
+      ],
+      "downloads": 17678,
+      "snapshotAt": "2026-11-13T01:44:57.487623+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "e0be1f91a64b0853dd18538337266caf395e792153cda4d4c6ec6100bdfb06ae",
+      "textSha256": "ef8bfe79774ca46dc18ee747957c397a3ebfa759ab32c6da2abb263f7414580f",
+      "editionVersion": "f33f14b6129d78f4b97c75b9d561e71388aaed9f52dd225540d1d6e92b9f8c0c",
+      "pageCount": 54,
+      "originalBytes": 340601,
+      "assetBytes": 138857,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "552",
+        "sourceUrl": "https://librivox.org/war-of-the-worlds-solo-by-h-g-wells/",
+        "title": "War of the Worlds (version 2)",
+        "textSourceUrl": "https://www.gutenberg.org/etext/36",
+        "duration": "6:35:38",
+        "tracks": [
+          {
+            "id": "128836",
+            "title": "Book 1 Chapter 01",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch01_wells_64kb.mp3",
+            "seconds": 939,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128837",
+            "title": "Book 1 Chapter 02",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch02_wells_64kb.mp3",
+            "seconds": 567,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128838",
+            "title": "Book 1 Chapter 03",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch03_wells_64kb.mp3",
+            "seconds": 416,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128839",
+            "title": "Book 1 Chapter 04",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch04_wells_64kb.mp3",
+            "seconds": 479,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128840",
+            "title": "Book 1 Chapter 05",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch05_wells_64kb.mp3",
+            "seconds": 615,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128841",
+            "title": "Book 1 Chapter 06",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch06_wells_64kb.mp3",
+            "seconds": 356,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128842",
+            "title": "Book 1 Chapter 07",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch07_wells_64kb.mp3",
+            "seconds": 533,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128843",
+            "title": "Book 1 Chapter 08",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch08_wells_64kb.mp3",
+            "seconds": 413,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128844",
+            "title": "Book 1 Chapter 09",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch09_wells_64kb.mp3",
+            "seconds": 785,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128845",
+            "title": "Book 1 Chapter 10",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch10_wells_64kb.mp3",
+            "seconds": 850,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128846",
+            "title": "Book 1 Chapter 11",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch11_wells_64kb.mp3",
+            "seconds": 768,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128847",
+            "title": "Book 1 Chapter 12",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch12_wells_64kb.mp3",
+            "seconds": 1415,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128848",
+            "title": "Book 1 Chapter 13",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch13_wells_64kb.mp3",
+            "seconds": 752,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128849",
+            "title": "Book 1 Chapter 14",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch14_wells_64kb.mp3",
+            "seconds": 1445,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128850",
+            "title": "Book 1 Chapter 15",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch15_wells_64kb.mp3",
+            "seconds": 1155,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128851",
+            "title": "Book 1 Chapter 16",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch16_wells_64kb.mp3",
+            "seconds": 1694,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128852",
+            "title": "Book 1 Chapter 17",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b1_ch17_wells_64kb.mp3",
+            "seconds": 1333,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128853",
+            "title": "Book 2 Chapter 01",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch01_wells_64kb.mp3",
+            "seconds": 1013,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128854",
+            "title": "Book 2 Chapter 02",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch02_wells_64kb.mp3",
+            "seconds": 1329,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128855",
+            "title": "Book 2 Chapter 03",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch03_wells_64kb.mp3",
+            "seconds": 765,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128856",
+            "title": "Book 2 Chapter 04",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch04_wells_64kb.mp3",
+            "seconds": 658,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128857",
+            "title": "Book 2 Chapter 05",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch05_wells_64kb.mp3",
+            "seconds": 409,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128858",
+            "title": "Book 2 Chapter 06",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch06_wells_64kb.mp3",
+            "seconds": 516,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128859",
+            "title": "Book 2 Chapter 07",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch07_wells_64kb.mp3",
+            "seconds": 2052,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128860",
+            "title": "Book 2 Chapter 08",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch08_wells_64kb.mp3",
+            "seconds": 1227,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128861",
+            "title": "Book 2 Chapter 09",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch09_wells_64kb.mp3",
+            "seconds": 712,
+            "readers": "Rebecca Dittman"
+          },
+          {
+            "id": "128862",
+            "title": "Book 2 Chapter 10",
+            "url": "https://archive.org/download/war_worlds_solo_librivox/warofworlds_b2_ch10_wells_64kb.mp3",
+            "seconds": 539,
+            "readers": "Rebecca Dittman"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "44fe1e2d12cdaa09b6f4155b94c1090fbd1a194b4a780b6f0cc1df0007a160ea"
+      }
+    },
+    {
+      "id": "pg-159",
+      "gutenbergId": 159,
+      "title": "The island of Doctor Moreau",
+      "authors": "Wells, H. G. (Herbert George)",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/159",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/159/pg159.rdf",
+      "mirrorPath": "1/5/159/159-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/159/159-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Wells, H. G. (Herbert George)",
+          "death": 1946
+        }
+      ],
+      "downloads": 7134,
+      "snapshotAt": "2026-11-13T01:44:57.487963+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "27356b5fbff56c370906f0b4b4d06793b3130057d3556fe105912504c5cc14c6",
+      "textSha256": "94db455c264ade7702580c81326700fd62048dd75e107e19781d09875339f48b",
+      "editionVersion": "fc065e232bd22705cf2e6de9adf55c72a309d33f26e487d926d33116d39ed2c2",
+      "pageCount": 39,
+      "originalBytes": 249831,
+      "assetBytes": 101477,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "8762",
+        "sourceUrl": "https://librivox.org/the-island-of-doctor-moreau-by-h-g-wells/",
+        "title": "Island of Doctor Moreau (Version 2)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/159",
+        "duration": "04:54:00",
+        "tracks": [
+          {
+            "id": "308084",
+            "title": "Part 1",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_01_wells_64kb.mp3",
+            "seconds": 1715,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "308085",
+            "title": "Part 2",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_02_wells_64kb.mp3",
+            "seconds": 1671,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "308086",
+            "title": "Part 3",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_03_wells_64kb.mp3",
+            "seconds": 2315,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "308087",
+            "title": "Part 4",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_04_wells_64kb.mp3",
+            "seconds": 2321,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "308088",
+            "title": "Part 5",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_05_wells_64kb.mp3",
+            "seconds": 2270,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "308089",
+            "title": "Part 6",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_06_wells_64kb.mp3",
+            "seconds": 2340,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "308090",
+            "title": "Part 7",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_07_wells_64kb.mp3",
+            "seconds": 2900,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "311562",
+            "title": "Part 8",
+            "url": "https://archive.org/download/drmoreau_1406_librivox/doctormoreau_08_wells_64kb.mp3",
+            "seconds": 2108,
+            "readers": "Bob Neufeld"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "8f76d2e5b8d9d37a7eb8295250947a2ab5e7d0713d7b3caeb52e2ae622e55a77"
+      }
+    },
+    {
+      "id": "pg-5230",
+      "gutenbergId": 5230,
+      "title": "The Invisible Man: A Grotesque Romance",
+      "authors": "Wells, H. G. (Herbert George)",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/5230",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/5230/pg5230.rdf",
+      "mirrorPath": "5/2/3/5230/5230-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/5230/5230-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Wells, H. G. (Herbert George)",
+          "death": 1946
+        }
+      ],
+      "downloads": 10964,
+      "snapshotAt": "2026-11-13T01:44:57.488344+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "ef4fc301944603a2e3516fb58f05b8d4591b74362aeb9b311fa9098a76e7dee1",
+      "textSha256": "83a222d7e8f52ca2a5d8e8575fc6532782ae87f1d65d03df7749a96afe1b1ea4",
+      "editionVersion": "46e97b536812406b2d31cdc4686eaf44f155a1d386609d389d369a23863d988d",
+      "pageCount": 44,
+      "originalBytes": 306114,
+      "assetBytes": 114974,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "6987",
+        "sourceUrl": "https://librivox.org/the-invisible-man-solo-by-h-g-wells/",
+        "title": "Invisible Man (Version 2)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/5230",
+        "duration": "4:38:26",
+        "tracks": [
+          {
+            "id": "105433",
+            "title": "01 - Chapters I and II.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_01_wells_64kb.mp3",
+            "seconds": 1267,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105434",
+            "title": "02 - Chapters III and IV.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_02_wells_64kb.mp3",
+            "seconds": 1422,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105435",
+            "title": "03 - Chapters V, VI, and VII.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_03_wells_64kb.mp3",
+            "seconds": 1729,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105436",
+            "title": "04 - Chapters VIII, IX, X, and XI.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_04_wells_64kb.mp3",
+            "seconds": 1469,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105437",
+            "title": "05 - Chapters XII and XIII.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_05_wells_64kb.mp3",
+            "seconds": 876,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105438",
+            "title": "06 - Chapters XIV and XV.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_06_wells_64kb.mp3",
+            "seconds": 915,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105439",
+            "title": "07 - Chapters XVI and XVII.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_07_wells_64kb.mp3",
+            "seconds": 1338,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105440",
+            "title": "08 - Chapters XVIII and XIX.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_08_wells_64kb.mp3",
+            "seconds": 1086,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105441",
+            "title": "09 - Chapters XX and XXI.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_09_wells_64kb.mp3",
+            "seconds": 1597,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105442",
+            "title": "10 - Chapters XXII and XXIII.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_10_wells_64kb.mp3",
+            "seconds": 1735,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105443",
+            "title": "11 - Chapters XXIV, XXV, and XXVI.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_11_wells_64kb.mp3",
+            "seconds": 1254,
+            "readers": "Cate Barratt"
+          },
+          {
+            "id": "105444",
+            "title": "12 - Chapters XXVII, XXVIII, and Epilogue.",
+            "url": "https://archive.org/download/invisibleman_1209_librivox_cb/invisibleman_12_wells_64kb.mp3",
+            "seconds": 2018,
+            "readers": "Cate Barratt"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "4d630b332b41dcaf824a44f1c0046466e4323e35b7ae8c3873aa3c1668e967af"
+      }
+    },
+    {
+      "id": "pg-84",
+      "gutenbergId": 84,
+      "title": "Frankenstein; or, The modern Prometheus",
+      "authors": "Shelley, Mary Wollstonecraft",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/84",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/84/pg84.rdf",
+      "mirrorPath": "8/84/84-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/84/84-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Shelley, Mary Wollstonecraft",
+          "death": 1851
+        }
+      ],
+      "downloads": 182729,
+      "snapshotAt": "2026-11-13T01:44:57.488777+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "541a4965defce9d2c8a295191b1c27834d74c048a51d3edeb970c306325d0ba1",
+      "textSha256": "06c37d2c52d208d3d81eb12c3b10b5edbd7728b73554325ddceadbe2fb427e77",
+      "editionVersion": "2fa887b55ac74e182a8cab4b35070c27f67013376327db00d363aafc930c17eb",
+      "pageCount": 67,
+      "originalBytes": 421633,
+      "assetBytes": 168368,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "5668",
+        "sourceUrl": "https://librivox.org/frankenstein-by-mary-shelley/",
+        "title": "Frankenstein, or the Modern Prometheus (version 3)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/84",
+        "duration": "7:26:03",
+        "tracks": [
+          {
+            "id": "70739",
+            "title": "Letters",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_00_shelley_64kb.mp3",
+            "seconds": 1976,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70740",
+            "title": "01",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_01_shelley_64kb.mp3",
+            "seconds": 641,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70741",
+            "title": "02",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_02_shelley_64kb.mp3",
+            "seconds": 822,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70742",
+            "title": "03",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_03_shelley_64kb.mp3",
+            "seconds": 992,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70743",
+            "title": "04",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_04_shelley_64kb.mp3",
+            "seconds": 899,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70744",
+            "title": "05",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_05_shelley_64kb.mp3",
+            "seconds": 826,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70745",
+            "title": "06",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_06_shelley_64kb.mp3",
+            "seconds": 980,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70746",
+            "title": "07",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_07_shelley_64kb.mp3",
+            "seconds": 1254,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70747",
+            "title": "08",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_08_shelley_64kb.mp3",
+            "seconds": 1073,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70748",
+            "title": "09",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_09_shelley_64kb.mp3",
+            "seconds": 790,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70749",
+            "title": "10",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_10_shelley_64kb.mp3",
+            "seconds": 898,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70750",
+            "title": "11",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_11_shelley_64kb.mp3",
+            "seconds": 1024,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70751",
+            "title": "12",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_12_shelley_64kb.mp3",
+            "seconds": 799,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70752",
+            "title": "13",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_13_shelley_64kb.mp3",
+            "seconds": 781,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70753",
+            "title": "14",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_14_shelley_64kb.mp3",
+            "seconds": 684,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70754",
+            "title": "15",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_15_shelley_64kb.mp3",
+            "seconds": 1173,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70755",
+            "title": "16",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_16_shelley_64kb.mp3",
+            "seconds": 1171,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70756",
+            "title": "17",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_17_shelley_64kb.mp3",
+            "seconds": 683,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70757",
+            "title": "18",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_18_shelley_64kb.mp3",
+            "seconds": 968,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70758",
+            "title": "19",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_19_shelley_64kb.mp3",
+            "seconds": 880,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70759",
+            "title": "20",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_20_shelley_64kb.mp3",
+            "seconds": 1171,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70760",
+            "title": "21",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_21_shelley_64kb.mp3",
+            "seconds": 1261,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70761",
+            "title": "22",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_22_shelley_64kb.mp3",
+            "seconds": 1163,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70762",
+            "title": "23",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_23_shelley_64kb.mp3",
+            "seconds": 886,
+            "readers": "Caden Vaughn Clegg"
+          },
+          {
+            "id": "70763",
+            "title": "24",
+            "url": "https://archive.org/download/frankenstein_1107_librivox/frankenstein_24_shelley_64kb.mp3",
+            "seconds": 2968,
+            "readers": "Caden Vaughn Clegg"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "bf619c6c0a091adcc24d3a4431dfb1da1790791ab689a7f270c38793d0652974"
+      }
+    },
+    {
+      "id": "pg-3748",
+      "gutenbergId": 3748,
+      "title": "A Journey into the Interior of the Earth",
+      "authors": "Verne, Jules",
+      "translators": "Malleson, F. A. (Frederick Amadeus)",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/3748",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/3748/pg3748.rdf",
+      "mirrorPath": "3/7/4/3748/3748-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/3748/3748-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Verne, Jules",
+          "death": 1905
+        },
+        {
+          "role": "rel:trl",
+          "name": "Malleson, F. A. (Frederick Amadeus)",
+          "death": 1897
+        }
+      ],
+      "downloads": 3483,
+      "snapshotAt": "2026-11-13T01:44:57.489252+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "0b35a9ce0c15d85b497b2d9ba9d117da56a2dbca61623837ba13b7c321cfa9e2",
+      "textSha256": "d7907d471716269f943994703e1a43a60e018aeb9214f5ab83b820854cf93015",
+      "editionVersion": "1627b7ff8e58149d3b30ee1e1c8c5c9e33f3f3d273b2b1ff2198dcbcefbbafac",
+      "pageCount": 65,
+      "originalBytes": 419236,
+      "assetBytes": 174409,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "174",
+        "sourceUrl": "https://librivox.org/a-journey-to-the-interior-of-the-earth-by-jules-verne/",
+        "title": "Journey to the Interior of the Earth",
+        "textSourceUrl": "https://www.gutenberg.org/etext/3748",
+        "duration": "8:10:16",
+        "tracks": [
+          {
+            "id": "123258",
+            "title": "Chapters 01 to 03",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_01-03_verne_64kb.mp3",
+            "seconds": 1930,
+            "readers": "Vinny Bove"
+          },
+          {
+            "id": "123259",
+            "title": "Chapters 04 to 06",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_04-06_verne_64kb.mp3",
+            "seconds": 1992,
+            "readers": "Mark Bradford"
+          },
+          {
+            "id": "123260",
+            "title": "Chapter 07",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_07_verne_64kb.mp3",
+            "seconds": 849,
+            "readers": "Hugh McGuire"
+          },
+          {
+            "id": "123261",
+            "title": "Chapter 08",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_08_verne_64kb.mp3",
+            "seconds": 920,
+            "readers": "Hugh McGuire"
+          },
+          {
+            "id": "123262",
+            "title": "Chapter 09",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_09_verne_64kb.mp3",
+            "seconds": 942,
+            "readers": "Hugh McGuire"
+          },
+          {
+            "id": "123263",
+            "title": "Chapter 10",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_10_verne_64kb.mp3",
+            "seconds": 600,
+            "readers": "Kristin LeMoine"
+          },
+          {
+            "id": "123264",
+            "title": "Chapter 11",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_11_verne_64kb.mp3",
+            "seconds": 790,
+            "readers": "Kristin LeMoine"
+          },
+          {
+            "id": "123265",
+            "title": "Chapter 12",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_12_verne_64kb.mp3",
+            "seconds": 674,
+            "readers": "Kristin LeMoine"
+          },
+          {
+            "id": "123266",
+            "title": "Chapter 13",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_13_verne_64kb.mp3",
+            "seconds": 614,
+            "readers": "Mur Lafferty"
+          },
+          {
+            "id": "123267",
+            "title": "Chapter 14",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_14_verne_64kb.mp3",
+            "seconds": 657,
+            "readers": "Mur Lafferty"
+          },
+          {
+            "id": "123268",
+            "title": "Chapter 15",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_15_verne_64kb.mp3",
+            "seconds": 633,
+            "readers": "Mur Lafferty"
+          },
+          {
+            "id": "123269",
+            "title": "Chapter 16",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_16_verne_64kb.mp3",
+            "seconds": 675,
+            "readers": "Vinny Bove"
+          },
+          {
+            "id": "123270",
+            "title": "Chapter 17",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_17_verne_64kb.mp3",
+            "seconds": 490,
+            "readers": "Vinny Bove"
+          },
+          {
+            "id": "123271",
+            "title": "Chapter 18",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_18_verne_64kb.mp3",
+            "seconds": 567,
+            "readers": "Vinny Bove"
+          },
+          {
+            "id": "123272",
+            "title": "Chapter 19",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_19_verne_64kb.mp3",
+            "seconds": 565,
+            "readers": "Paul S. Jenkins"
+          },
+          {
+            "id": "123273",
+            "title": "Chapter 20",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_20_verne_64kb.mp3",
+            "seconds": 573,
+            "readers": "Paul S. Jenkins"
+          },
+          {
+            "id": "123274",
+            "title": "Chapter 21",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_21_verne_64kb.mp3",
+            "seconds": 536,
+            "readers": "Paul S. Jenkins"
+          },
+          {
+            "id": "123275",
+            "title": "Chapter 22",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_22_verne_64kb.mp3",
+            "seconds": 399,
+            "readers": "Paul S. Jenkins"
+          },
+          {
+            "id": "123276",
+            "title": "Chapter 23",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_23_verne_64kb.mp3",
+            "seconds": 591,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123277",
+            "title": "Chapter 24",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_24_verne_64kb.mp3",
+            "seconds": 432,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123278",
+            "title": "Chapter 25",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_25_verne_64kb.mp3",
+            "seconds": 498,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123279",
+            "title": "Chapter 26",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_26_verne_64kb.mp3",
+            "seconds": 328,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123280",
+            "title": "Chapter 27",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_27_verne_64kb.mp3",
+            "seconds": 422,
+            "readers": "Kristen McQuillin"
+          },
+          {
+            "id": "123281",
+            "title": "Chapter 28",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_28_verne_64kb.mp3",
+            "seconds": 575,
+            "readers": "Kristen McQuillin"
+          },
+          {
+            "id": "123282",
+            "title": "Chapter 29",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_29_verne_64kb.mp3",
+            "seconds": 383,
+            "readers": "Kristen McQuillin"
+          },
+          {
+            "id": "123283",
+            "title": "Chapter 30",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_30_verne_64kb.mp3",
+            "seconds": 1037,
+            "readers": "Michael Crowl"
+          },
+          {
+            "id": "123284",
+            "title": "Chapter 31",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_31_verne_64kb.mp3",
+            "seconds": 550,
+            "readers": "Michael Crowl"
+          },
+          {
+            "id": "123285",
+            "title": "Chapter 32",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_32_verne_64kb.mp3",
+            "seconds": 929,
+            "readers": "Michael Crowl"
+          },
+          {
+            "id": "123286",
+            "title": "Chapter 33",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_33_verne_64kb.mp3",
+            "seconds": 814,
+            "readers": "Brad Bush"
+          },
+          {
+            "id": "123287",
+            "title": "Chapter 34",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_34_verne_64kb.mp3",
+            "seconds": 586,
+            "readers": "Brad Bush"
+          },
+          {
+            "id": "123288",
+            "title": "Chapter 35",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_35_verne_64kb.mp3",
+            "seconds": 786,
+            "readers": "Brad Bush"
+          },
+          {
+            "id": "123289",
+            "title": "Chapter 36",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_36_verne_64kb.mp3",
+            "seconds": 683,
+            "readers": "Lana Taylor"
+          },
+          {
+            "id": "123290",
+            "title": "Chapter 37",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_37_verne_64kb.mp3",
+            "seconds": 593,
+            "readers": "Lana Taylor"
+          },
+          {
+            "id": "123291",
+            "title": "Chapter 38",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_38_verne_64kb.mp3",
+            "seconds": 717,
+            "readers": "Lana Taylor"
+          },
+          {
+            "id": "123292",
+            "title": "Chapter 39",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_39_verne_64kb.mp3",
+            "seconds": 765,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123293",
+            "title": "Chapter 40",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_40_verne_64kb.mp3",
+            "seconds": 597,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123294",
+            "title": "Chapter 41",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_41_verne_64kb.mp3",
+            "seconds": 605,
+            "readers": "Alex Foster"
+          },
+          {
+            "id": "123295",
+            "title": "Chapter 42",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_42_verne_64kb.mp3",
+            "seconds": 770,
+            "readers": "Kara Shallenberg (1969-2023)"
+          },
+          {
+            "id": "123296",
+            "title": "Chapter 43",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_43_verne_64kb.mp3",
+            "seconds": 862,
+            "readers": "Kara Shallenberg (1969-2023)"
+          },
+          {
+            "id": "123297",
+            "title": "Chapter 44",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_44_verne_64kb.mp3",
+            "seconds": 854,
+            "readers": "Kara Shallenberg (1969-2023)"
+          },
+          {
+            "id": "123298",
+            "title": "Chapter 45",
+            "url": "https://archive.org/download/journey_verne_librivox/journey_interior_earth_45_verne_64kb.mp3",
+            "seconds": 552,
+            "readers": "Kara Shallenberg (1969-2023)"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "8dc47fcf510ba75de25f929682874ec02ae595c10433a4123d3f66fd7aacb09c"
+      }
+    },
+    {
+      "id": "pg-164",
+      "gutenbergId": 164,
+      "title": "Twenty Thousand Leagues under the Sea",
+      "authors": "Verne, Jules",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/164",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/164/pg164.rdf",
+      "mirrorPath": "1/6/164/164-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/164/164-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Verne, Jules",
+          "death": 1905
+        }
+      ],
+      "downloads": 15583,
+      "snapshotAt": "2026-11-13T01:44:57.489726+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "fd24926953890a2e14aba807cdc6ba342f0c561236a8e5b75c999abf7dc5c578",
+      "textSha256": "841074c9e2df544892e27249652828ed90c951640634bd928646785b8a112b2a",
+      "editionVersion": "97371ba7c33695ad8da2e7dae25234e6092e7feb78a92e5aa48752ccdf0bfbc7",
+      "pageCount": 95,
+      "originalBytes": 618734,
+      "assetBytes": 239632,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-83",
+      "gutenbergId": 83,
+      "title": "From the Earth to the moon; and, round the moon",
+      "authors": "Verne, Jules",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/83",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/83/pg83.rdf",
+      "mirrorPath": "8/83/83-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/83/83-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Verne, Jules",
+          "death": 1905
+        }
+      ],
+      "downloads": 6770,
+      "snapshotAt": "2026-11-13T01:44:57.490273+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "b6d21c2385d0f0550103bdedc4198b4f59e7f9ef5531a19e2da0406e8af594f6",
+      "textSha256": "30f8d5569cf98e6801761845f235e1d53bd6bc20a54a600e138488a2ba1c613a",
+      "editionVersion": "6c6f0aba58ef206d4830128a8606c9d4075f37551440951cb7a3b239ffeed547",
+      "pageCount": 83,
+      "originalBytes": 565698,
+      "assetBytes": 212511,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged."
+    },
+    {
+      "id": "pg-62",
+      "gutenbergId": 62,
+      "title": "A princess of Mars",
+      "authors": "Burroughs, Edgar Rice",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/62",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/62/pg62.rdf",
+      "mirrorPath": "6/62/62-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/62/62-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Burroughs, Edgar Rice",
+          "death": 1950
+        }
+      ],
+      "downloads": 11211,
+      "snapshotAt": "2026-11-13T01:44:57.490716+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "62c8a96ca0763c348fb49f1d3d27de373eb3fa1dd1fac649510c1ffbf1e25176",
+      "textSha256": "35a49c2d5e27788b51f4ab1ef29716900f66a9d2d1b0084f7d5b03a6366fbbb9",
+      "editionVersion": "5712971b5057dfd105c567b2574c273b66e4f048259c40cd7d94c5a1a4ffec7c",
+      "pageCount": 58,
+      "originalBytes": 380177,
+      "assetBytes": 147903,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "2481",
+        "sourceUrl": "https://librivox.org/a-princess-of-mars-by-edgar-rice-burroughs-2/",
+        "title": "Princess of Mars (version 2)",
+        "textSourceUrl": "https://www.gutenberg.org/etext/62",
+        "duration": "7:26:07",
+        "tracks": [
+          {
+            "id": "165623",
+            "title": "Chapters 00-02",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_00-02_burroughs_64kb.mp3",
+            "seconds": 2191,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165624",
+            "title": "Chapters 03-04",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_03-04_burroughs_64kb.mp3",
+            "seconds": 1919,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165625",
+            "title": "Chapters 05-06",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_05-06_burroughs_64kb.mp3",
+            "seconds": 1251,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165626",
+            "title": "Chapters 07-08",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_07-08_burroughs_64kb.mp3",
+            "seconds": 1619,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165627",
+            "title": "Chapters 09-10",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_09-10_burroughs_64kb.mp3",
+            "seconds": 2040,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165628",
+            "title": "Chapters 11-12",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_11_12_burroughs_64kb.mp3",
+            "seconds": 1774,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165629",
+            "title": "Chapters 13-14",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_13-14_burroughs_64kb.mp3",
+            "seconds": 2158,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165630",
+            "title": "Chapters 15-16",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_15-16_burroughs_64kb.mp3",
+            "seconds": 2690,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165631",
+            "title": "Chapters 17-18",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_17-18_burroughs_64kb.mp3",
+            "seconds": 1792,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165632",
+            "title": "Chapters 19-20",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_19-20_burroughs_64kb.mp3",
+            "seconds": 2006,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165633",
+            "title": "Chapters 21-22",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_21-22_burroughs_64kb.mp3",
+            "seconds": 2782,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165634",
+            "title": "Chapters 23-24",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_23-24_burroughs_64kb.mp3",
+            "seconds": 1900,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165635",
+            "title": "Chapters 25-26",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_25-26_burroughs_64kb.mp3",
+            "seconds": 1625,
+            "readers": "Mark Nelson"
+          },
+          {
+            "id": "165636",
+            "title": "Chapters 27-28",
+            "url": "https://archive.org/download/princess_mars_0810_librivox/aprincessofmars_27-28_burroughs_64kb.mp3",
+            "seconds": 1020,
+            "readers": "Mark Nelson"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "ec417c1bb1d9243fdf965ba6d4ce344fbe87861027e77c5385c49beb6def3b80"
+      }
+    },
+    {
+      "id": "pg-139",
+      "gutenbergId": 139,
+      "title": "The Lost World",
+      "authors": "Doyle, Arthur Conan",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/139",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/139/pg139.rdf",
+      "mirrorPath": "1/3/139/139-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/139/139-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Doyle, Arthur Conan",
+          "death": 1930
+        }
+      ],
+      "downloads": 9009,
+      "snapshotAt": "2026-11-13T01:44:57.491134+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "25ed9808c405480d88deaaa7131a35f90bc2519adfb97ba3cab21d4389cc1d86",
+      "textSha256": "81e4af1169b86dc18fccf2da882d28041692243360ebae929252cd4945a04344",
+      "editionVersion": "52281ecdd774849ac8b3990f944a4c1dedec6a636496359afd344ba87f785cc8",
+      "pageCount": 69,
+      "originalBytes": 432212,
+      "assetBytes": 174096,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "8243",
+        "sourceUrl": "https://librivox.org/the-lost-world-by-sir-arthur-conan-doyle-2/",
+        "title": "Lost World (version 3)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/139",
+        "duration": "08:24:27",
+        "tracks": [
+          {
+            "id": "295428",
+            "title": "Ch. 1 - There Are Heroisms All Round Us; Ch. 2 - Try Your Luck with Professor Challenger",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_01_doyle_64kb.mp3",
+            "seconds": 1896,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295429",
+            "title": "Ch. 3 - He is a Perfectly Impossible Person; Ch. 4 - It's Just the very Biggest Thing in the World",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_02_doyle_64kb.mp3",
+            "seconds": 3447,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295430",
+            "title": "Ch. 5 - Question!",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_03_doyle_64kb.mp3",
+            "seconds": 1797,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295431",
+            "title": "Ch. 6 - I was the Flail of the Lord; Ch 7 - Tomorrow we Disappear into the Unknown",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_04_doyle_64kb.mp3",
+            "seconds": 2584,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295432",
+            "title": "Ch. 8 - The Outlying Pickets of the New World",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_05_doyle_64kb.mp3",
+            "seconds": 1801,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295433",
+            "title": "Ch. 9 - Who could have Foreseen it?",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_06_doyle_64kb.mp3",
+            "seconds": 3353,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295434",
+            "title": "Ch. 10 - The Most Wonderful Things have Happened",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_07_doyle_64kb.mp3",
+            "seconds": 2017,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295435",
+            "title": "Ch. 11 - For once I was the Hero",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_08_doyle_64kb.mp3",
+            "seconds": 2248,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295436",
+            "title": "Ch. 12 - It was Dreadful in the Forest",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_09_doyle_64kb.mp3",
+            "seconds": 2234,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295437",
+            "title": "Ch. 13 - A Sight which I shall Never Forget",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_10_doyle_64kb.mp3",
+            "seconds": 2056,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295438",
+            "title": "Ch. 14 - Those Were the Real Conquests",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_11_doyle_64kb.mp3",
+            "seconds": 2004,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295439",
+            "title": "Ch. 15 - Our Eyes have seen Great Wonders",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_12_doyle_64kb.mp3",
+            "seconds": 2196,
+            "readers": "Bob Neufeld"
+          },
+          {
+            "id": "295440",
+            "title": "Ch. 16 - A Procession! A Procession!",
+            "url": "https://archive.org/download/lostworld_1403_librivox/lostworld_13_doyle_64kb.mp3",
+            "seconds": 2634,
+            "readers": "Bob Neufeld"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "b5a36ec29c5b276abb5faff03a414e2573f28afc8d6749f1aac24fbd3ec55cfd"
+      }
+    },
+    {
+      "id": "pg-97",
+      "gutenbergId": 97,
+      "title": "Flatland: A Romance of Many Dimensions",
+      "authors": "Abbott, Edwin Abbott",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/97",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/97/pg97.rdf",
+      "mirrorPath": "9/97/97-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/97/97-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Abbott, Edwin Abbott",
+          "death": 1926
+        }
+      ],
+      "downloads": 2694,
+      "snapshotAt": "2026-11-13T01:44:57.491515+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "22ec79b29e670b296cd25853e4f12fc4cecad1c986c474a7754e32fbec7aef24",
+      "textSha256": "9e79d417b89298aa54c7ffb4f3850d617d1ac11f5183b9bd7be82b65ccfdd7b5",
+      "editionVersion": "b7329634714e3a642aed889dec0530bc05e5ade85624144ec14171cb97826f2d",
+      "pageCount": 33,
+      "originalBytes": 219084,
+      "assetBytes": 82474,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "12161",
+        "sourceUrl": "https://librivox.org/flatland-version-2-by-edwin-abbott-abbott/",
+        "title": "Flatland: A Romance of Many Dimensions (version 2)",
+        "textSourceUrl": "https://www.gutenberg.org/ebooks/97",
+        "duration": "04:31:02",
+        "tracks": [
+          {
+            "id": "410416",
+            "title": "PREFACE TO THE SECOND AND REVISED EDITION, 1884, BY THE EDITOR",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_00_abbott_64kb.mp3",
+            "seconds": 722,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410367",
+            "title": "Of the Nature of Flatland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_01_abbott_64kb.mp3",
+            "seconds": 355,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410368",
+            "title": "Of the Climate and Houses in Flatland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_02_abbott_64kb.mp3",
+            "seconds": 420,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410369",
+            "title": "Concerning the Inhabitants of Flatland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_03_abbott_64kb.mp3",
+            "seconds": 720,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410370",
+            "title": "Concerning the Women",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_04_abbott_64kb.mp3",
+            "seconds": 1013,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410371",
+            "title": "Of Our Methods of Recognizing One Another",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_05_abbott_64kb.mp3",
+            "seconds": 950,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410372",
+            "title": "Of Recognition by Sight",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_06_abbott_64kb.mp3",
+            "seconds": 944,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410373",
+            "title": "Concerning Irregular Figures",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_07_abbott_64kb.mp3",
+            "seconds": 659,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410374",
+            "title": "Of the Ancient Practice of Painting",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_08_abbott_64kb.mp3",
+            "seconds": 544,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410375",
+            "title": "Of the Universal Colour Bill",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_09_abbott_64kb.mp3",
+            "seconds": 658,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410376",
+            "title": "Of the Suppression of the Chromatic Sedition",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_10_abbott_64kb.mp3",
+            "seconds": 791,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410377",
+            "title": "Concerning Our Priests",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_11_abbott_64kb.mp3",
+            "seconds": 516,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410378",
+            "title": "Of the Doctrine of Our Priests",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_12_abbott_64kb.mp3",
+            "seconds": 875,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410379",
+            "title": "How I had a Vision of Lineland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_13_abbott_64kb.mp3",
+            "seconds": 792,
+            "readers": "Linda Olsen Fitak"
+          },
+          {
+            "id": "410380",
+            "title": "How I Vainly Tried to Explain the Nature of Flatland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_14_abbott_64kb.mp3",
+            "seconds": 812,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410381",
+            "title": "Concerning a Stranger from Spaceland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_15_abbott_64kb.mp3",
+            "seconds": 553,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410382",
+            "title": "How the Stranger Vainly Endeavored to Reveal to Me in Words the Mysteries of Spaceland",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_16_abbott_64kb.mp3",
+            "seconds": 1254,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410383",
+            "title": "How the Sphere, having in vain tried words, resorted to deeds",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_17_abbott_64kb.mp3",
+            "seconds": 368,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410384",
+            "title": "How I came to Spaceland, and what I saw there",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_18_abbott_64kb.mp3",
+            "seconds": 722,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410385",
+            "title": "How, though the Sphere shewed me other mysteries of Spaceland, I still desire more; and what came of it",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_19_abbott_64kb.mp3",
+            "seconds": 1064,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410386",
+            "title": "How the Sphere encouraged me in a vision",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_20_abbott_64kb.mp3",
+            "seconds": 493,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410387",
+            "title": "How I tried to teach the Theory of Three Dimensions to my Grandson, and with what success",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_21_abbott_64kb.mp3",
+            "seconds": 393,
+            "readers": "Aaron White"
+          },
+          {
+            "id": "410388",
+            "title": "How I then tried to diffuse the Theory of Three Dimensions by other means, and of the result",
+            "url": "https://archive.org/download/flatland_version_2_1901_librivox/flatland_22_abbott_64kb.mp3",
+            "seconds": 644,
+            "readers": "Aaron White"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "5dfe4b2f4475b7cdda4b081012672944fb15601a48d48eab849370b206b3d4a4"
+      }
+    },
+    {
+      "id": "pg-1013",
+      "gutenbergId": 1013,
+      "title": "The First Men in the Moon",
+      "authors": "Wells, H. G. (Herbert George)",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1013",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1013/pg1013.rdf",
+      "mirrorPath": "1/0/1/1013/1013-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1013/1013-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Wells, H. G. (Herbert George)",
+          "death": 1946
+        }
+      ],
+      "downloads": 2021,
+      "snapshotAt": "2026-11-13T01:44:57.491958+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "57f341c76b78508c14f842b46080627aa27e98f6cb9121b5b77e87587d1e7529",
+      "textSha256": "960bc5dc4af4ad74589bf2b1178c3629e2610a4ae52eb9a462dc92c651db2348",
+      "editionVersion": "47fcf143888d326f90b3b13a80abaff6f9cc25242854f31448ac220fa5cea4c9",
+      "pageCount": 61,
+      "originalBytes": 386627,
+      "assetBytes": 155610,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "1430",
+        "sourceUrl": "https://librivox.org/the-first-men-in-the-moon-by-hg-wells/",
+        "title": "First Men in the Moon",
+        "textSourceUrl": "https://www.gutenberg.org/etext/1013",
+        "duration": "8:02:44",
+        "tracks": [
+          {
+            "id": "144853",
+            "title": "Mr. Bedford Meets Mr. Cavor at Lympne",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_01_wells_64kb.mp3",
+            "seconds": 2213,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144854",
+            "title": "The First Making of Cavorite",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_02_wells_64kb.mp3",
+            "seconds": 1042,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144855",
+            "title": "The Building of the sphere",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_03_wells_64kb.mp3",
+            "seconds": 1082,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144856",
+            "title": "Inside the Sphere",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_04_wells_64kb.mp3",
+            "seconds": 545,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144857",
+            "title": "The Journey to the Moon",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_05_wells_64kb.mp3",
+            "seconds": 799,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144858",
+            "title": "The Landing on the Moon",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_06_wells_64kb.mp3",
+            "seconds": 575,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144859",
+            "title": "Sunrise on the Moon.",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_07_wells_64kb.mp3",
+            "seconds": 683,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144860",
+            "title": "A Lunar Morning.",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_08_wells_64kb.mp3",
+            "seconds": 563,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144861",
+            "title": "Prospecting Begins.",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_09_wells_64kb.mp3",
+            "seconds": 1196,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144862",
+            "title": "Lost Men in the Moon",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_10_wells_64kb.mp3",
+            "seconds": 727,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144863",
+            "title": "The Mooncalf Pastures",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_11_wells_64kb.mp3",
+            "seconds": 1415,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144864",
+            "title": "The Selenite's Face",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_12_wells_64kb.mp3",
+            "seconds": 614,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144865",
+            "title": "Mr. Cavor Makes Some Suggestions",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_13_wells_64kb.mp3",
+            "seconds": 983,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144866",
+            "title": "Experiments in intercourse",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_14_wells_64kb.mp3",
+            "seconds": 735,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144867",
+            "title": "The Giddy Bridge",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_15_wells_64kb.mp3",
+            "seconds": 1404,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144868",
+            "title": "Points of View",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_16_wells_64kb.mp3",
+            "seconds": 1038,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144869",
+            "title": "The Fight in the Cave of the Moon Butchers",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_17_wells_64kb.mp3",
+            "seconds": 1341,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144870",
+            "title": "In the Sunlight",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_18_wells_64kb.mp3",
+            "seconds": 1163,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144871",
+            "title": "Mr. Bedford Alone",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_19_wells_64kb.mp3",
+            "seconds": 1475,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144872",
+            "title": "Mr. Bedford in Infinite Space",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_20_wells_64kb.mp3",
+            "seconds": 1020,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144873",
+            "title": "Mr. Bedford at Littlestone",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_21_wells_64kb.mp3",
+            "seconds": 1919,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144874",
+            "title": "The Astonishing Communication of Mr. Julius Wendigee",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_22_wells_64kb.mp3",
+            "seconds": 537,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144875",
+            "title": "An Abstract of the Six Messages First Received from Mr. Cavor",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_23_wells_64kb.mp3",
+            "seconds": 1076,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144876",
+            "title": "The Natural History of the Selenites",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_24_wells_64kb.mp3",
+            "seconds": 2410,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144877",
+            "title": "The Grand Lunar",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_25_wells_64kb.mp3",
+            "seconds": 2135,
+            "readers": "Mark F. Smith"
+          },
+          {
+            "id": "144878",
+            "title": "The Last Message Cavor Sent to the Earth",
+            "url": "https://archive.org/download/men_moon_mfs_librivox/first_men_in_moon_26_wells_64kb.mp3",
+            "seconds": 274,
+            "readers": "Mark F. Smith"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "fce9b4efd57b4b87ce023b9f779c89d1e5fc68bc35187b8ed5114193882656ed"
+      }
+    },
+    {
+      "id": "pg-1164",
+      "gutenbergId": 1164,
+      "title": "The iron heel",
+      "authors": "London, Jack",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1164",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/1164/pg1164.rdf",
+      "mirrorPath": "1/1/6/1164/1164-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/1164/1164-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "London, Jack",
+          "death": 1916
+        }
+      ],
+      "downloads": 7811,
+      "snapshotAt": "2026-11-13T01:44:57.492418+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "assetSha256": "ae63682b03698fd7bb1392f3b5f5e856391b5c09b36ec3380b5ac18314d9dba5",
+      "textSha256": "51a8e4b489c10ae5890dfb332e3ac09c2d85bd4018183ebaddc1ced8a7f7415c",
+      "editionVersion": "ab9a2cca1dad11b7e0960310705c9ae30dff49dd68c2a4b5b439f99bd71cb413",
+      "pageCount": 78,
+      "originalBytes": 517182,
+      "assetBytes": 199607,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A classic work of science fiction.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. Listed authors and translators died before 1956. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": {
+        "recordingId": "4342",
+        "sourceUrl": "https://librivox.org/the-iron-heel-by-jack-london/",
+        "title": "Iron Heel",
+        "textSourceUrl": "https://www.gutenberg.org/etext/1164",
+        "duration": "8:17:39",
+        "tracks": [
+          {
+            "id": "35432",
+            "title": "00 - Foreword",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_00_london_64kb.mp3",
+            "seconds": 519,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35433",
+            "title": "01 - My Eagle",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_01_london_64kb.mp3",
+            "seconds": 1731,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35434",
+            "title": "02 - Challenges",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_02_london_64kb.mp3",
+            "seconds": 1661,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35435",
+            "title": "03 - Jackson's Arm",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_03_london_64kb.mp3",
+            "seconds": 1264,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35436",
+            "title": "04 - Slaves of the Machine",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_04_london_64kb.mp3",
+            "seconds": 986,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35437",
+            "title": "05 - The Philomaths",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_05_london_64kb.mp3",
+            "seconds": 2549,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35438",
+            "title": "06 - Adumbrations",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_06_london_64kb.mp3",
+            "seconds": 903,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35439",
+            "title": "07 - The Bishop's Vision",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_07_london_64kb.mp3",
+            "seconds": 765,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35440",
+            "title": "08 - The Machine Breakers",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_08_london_64kb.mp3",
+            "seconds": 1753,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35441",
+            "title": "09 - The Mathematics of a Dream",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_09_london_64kb.mp3",
+            "seconds": 1973,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35442",
+            "title": "10 - The Vortex",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_10_london_64kb.mp3",
+            "seconds": 1090,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35443",
+            "title": "11 - The Great Adventure",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_11_london_64kb.mp3",
+            "seconds": 936,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35444",
+            "title": "12 - The Bishop",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_12_london_64kb.mp3",
+            "seconds": 1215,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35445",
+            "title": "13 - The General Strike",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_13_london_64kb.mp3",
+            "seconds": 1103,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35446",
+            "title": "14 - The Beginning of the End",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_14_london_64kb.mp3",
+            "seconds": 986,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35447",
+            "title": "15 - Last Days",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_15_london_64kb.mp3",
+            "seconds": 662,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35448",
+            "title": "16 - The End",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_16_london_64kb.mp3",
+            "seconds": 1178,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35449",
+            "title": "17 - The Scarlet Livery",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_17_london_64kb.mp3",
+            "seconds": 1074,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35450",
+            "title": "18 - In the Shadow of Sonoma",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_18_london_64kb.mp3",
+            "seconds": 1007,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35451",
+            "title": "19 - Transformation",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_19_london_64kb.mp3",
+            "seconds": 1015,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35452",
+            "title": "20 - A Lost Oligarch",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_20_london_64kb.mp3",
+            "seconds": 882,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35453",
+            "title": "21 - The Roaring Abysmal Beast",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_21_london_64kb.mp3",
+            "seconds": 762,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35454",
+            "title": "22 - The Chicago Commune",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_22_london_64kb.mp3",
+            "seconds": 1379,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35455",
+            "title": "23 - The People of the Abyss",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_23_london_64kb.mp3",
+            "seconds": 1489,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35456",
+            "title": "24 - Nightmare",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_24_london_64kb.mp3",
+            "seconds": 738,
+            "readers": "Matt Soar"
+          },
+          {
+            "id": "35457",
+            "title": "25 - The Terrorists",
+            "url": "https://archive.org/download/iron_heel_1007_librivox/ironheel_25_london_64kb.mp3",
+            "seconds": 239,
+            "readers": "Matt Soar"
+          }
+        ],
+        "license": {
+          "label": "LibriVox public-domain recording (USA)",
+          "url": "https://librivox.org/pages/public-domain/"
+        },
+        "version": "055c8680519cf4344797e867676f659f254206e55914434020917aa80d607ca2"
+      }
+    },
+    {
+      "id": "pg-216",
+      "gutenbergId": 216,
+      "title": "The Tao Teh King, or the Tao and its Characteristics",
+      "authors": "Laozi",
+      "translators": "Legge, James",
+      "genre": "philosophy",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/216",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/216/pg216.rdf",
+      "mirrorPath": "2/1/216/216.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/216/216.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Laozi"
+        },
+        {
+          "role": "rel:trl",
+          "name": "Legge, James",
+          "death": 1897
+        }
+      ],
+      "downloads": 8408,
+      "snapshotAt": "2026-11-14T14:32:00.011642+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "textSha256": "3074702e524a8493a401c53cdbad25f6ce458a77a1c3266f91d499de899c0ecb",
+      "originalBytes": 80255,
+      "originalEncoding": "ascii",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A complete English translation of the Tao Teh King by James Legge.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. This is James Legge's translation; the translator died in 1897. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": null,
+      "assetSha256": "91d746a91e0b8217fe51ffe1052c1219befd4781a0102a4b287d39a712399145",
+      "editionVersion": "498334860ebcb05fe3acc992b7255d1840d31f406f908d7fd35d9e24476cec51",
+      "pageCount": 12,
+      "assetBytes": 29678
+    },
+    {
+      "id": "pg-11696",
+      "gutenbergId": 11696,
+      "title": "The Food of the Gods and How It Came to Earth",
+      "authors": "Wells, H. G. (Herbert George)",
+      "translators": "",
+      "genre": "science-fiction",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/11696",
+      "rdfUrl": "https://www.gutenberg.org/cache/epub/11696/pg11696.rdf",
+      "mirrorPath": "1/1/6/9/11696/11696-0.txt",
+      "originalTextUrl": "https://www.gutenberg.org/files/11696/11696-0.txt",
+      "contributors": [
+        {
+          "role": "dc:creator",
+          "name": "Wells, H. G. (Herbert George)",
+          "death": 1946
+        }
+      ],
+      "downloads": 1248,
+      "snapshotAt": "2026-11-14T14:32:00.011642+00:00",
+      "language": "English",
+      "languageCode": "en",
+      "textSha256": "5df7b197751b235a767ad211304b45fbcfd1af6b6570c6deeb69002dc8ae8c64",
+      "originalBytes": 435216,
+      "originalEncoding": "utf-8",
+      "providerId": "gutenberg",
+      "provider": "Project Gutenberg",
+      "format": "Text",
+      "description": "A science-fiction novel by H. G. Wells, presented as complete text without the edition's illustrations.",
+      "license": {
+        "label": "Public-domain text · Project Gutenberg terms",
+        "url": "https://www.gutenberg.org/policy/license.html"
+      },
+      "rightsNote": "Source text is public domain in the United States. The author H. G. Wells died in 1946. Rights vary by country; retain the included Project Gutenberg license. Text is presented with new reading-page breaks; wording is unchanged.",
+      "audio": null,
+      "assetSha256": "fca712390657fd58c553f18e347e5664d5670c6fa250d6b530833b72f824e9ff",
+      "editionVersion": "35e11a52fbfac7444b83ed2fb6bf95822bfab6c9c81c510c8d06b336480b7d85",
+      "pageCount": 67,
+      "assetBytes": 176323
+    }
+  ]
+}

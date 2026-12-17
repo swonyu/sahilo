@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "series": {
+    "id": "color-study",
+    "title": "Color study",
+    "description": "Two original geometric sample panels for testing local reading and progress.",
+    "language": "en",
+    "direction": "ltr"
+  },
+  "additionalSeries": [],
+  "books": [
+    {
+      "id": "color-study-e1",
+      "seriesId": "color-study",
+      "title": "Dawn and dusk",
+      "number": 1,
+      "language": "en",
+      "direction": "ltr",
+      "attribution": "Sahilo reader sample. Generated geometric artwork.",
+      "sourceUrl": "/manga/",
+      "license": "See the repository license",
+      "licenseUrl": "",
+      "downloadable": false,
+      "pages": [
+        { "file": "dawn.png", "contentType": "image/png" },
+        { "file": "dusk.png", "contentType": "image/png" }
+      ]
+    }
+  ]
+}

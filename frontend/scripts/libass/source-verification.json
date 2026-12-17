@@ -1,0 +1,20 @@
+{
+  "base_native_commit": "e46aedea0a0d17da4c4ef49d84b94a7994664ab5",
+  "base_native_version": "0.17.3",
+  "upstream_fix_commit": "f2ef59755292bc4bb950ef22710e18a5487c399d",
+  "original_git_blob": "d7f143d1210656c07b3ff89dfd16804b191730c9",
+  "patched_git_blob": "4a4a58b99ace18ad2e0a0b6607dc8fbb2232981b",
+  "fixed_reference_git_blob": "e7ea7314aaf81b7cb2bfb1c48c324bca8620a1b0",
+  "patch_sha256": "db8bb8c37561db5d92a48c6a879b913c5517352c0533fa3f0a21d33ae2e61d9b",
+  "patched_file_sha256": "cb9f84de99a48532358237e53c9519088dcf2a3f68db1ff1e53ceac414bb46b8",
+  "patch_applies_cleanly": true,
+  "git_diff_check": "passed",
+  "changed_paths": [
+    "libass/ass_render.c"
+  ],
+  "diff_stat": "libass/ass_render.c | 10 +++++++++-\n 1 file changed, 9 insertions(+), 1 deletion(-)",
+  "fixed_function_matches_upstream_exactly": true,
+  "compiled": false,
+  "binary_rebuilt": false,
+  "browser_tested": false
+}

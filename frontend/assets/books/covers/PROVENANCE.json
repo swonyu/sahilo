@@ -1,0 +1,45 @@
+{
+  "verified_on": "2026-11-10",
+  "covers": [
+    {
+      "id": "obp-0225",
+      "source": "https://books.openbookpublishers.com/10.11647/obp.0225.pdf",
+      "source_sha256": "743553d941908d86732131ff1c13658a2ffa6cee677805b503b92be4a4534e61",
+      "pdf_page": 1,
+      "cover_sha256": "53c997af83d7a57d7c396e07f7f73a2e9be91bf02976765914ca99082b2a7bca",
+      "cover_bytes": 49058,
+      "transformation": "JPEG at max 640 px; no crop, retouching, or content changes",
+      "license": "CC BY 4.0 with separate photo credits/licenses recorded in CREDITS.md"
+    },
+    {
+      "id": "obp-0177",
+      "source": "https://books.openbookpublishers.com/10.11647/obp.0177.pdf",
+      "source_sha256": "c8ff2009e4d09473768cd910a99397c8967deb3560c18e671c4c128a5a4782f7",
+      "pdf_page": 1,
+      "cover_sha256": "233c4bbf65c744afc18c21a64233b8ad74e42f258113cd690d23c4059f96171b",
+      "cover_bytes": 96591,
+      "transformation": "JPEG at max 640 px; no crop, retouching, or content changes",
+      "license": "CC BY 4.0 with separate photo credits/licenses recorded in CREDITS.md"
+    },
+    {
+      "id": "obp-0104",
+      "source": "https://books.openbookpublishers.com/10.11647/obp.0104.pdf",
+      "source_sha256": "54628fbf4e9021b5ddc9f628b8135d792aa0b9cae9fd074baa275172bec4bfe6",
+      "pdf_page": 1,
+      "cover_sha256": "080158193d34db90a507936afc4190c035d123b1d8a02aa4f9b2c75eb44e7b98",
+      "cover_bytes": 38312,
+      "transformation": "JPEG at max 640 px; no crop, retouching, or content changes",
+      "license": "CC BY 4.0 with separate photo credits/licenses recorded in CREDITS.md"
+    },
+    {
+      "id": "obp-0109",
+      "source": "https://books.openbookpublishers.com/10.11647/obp.0109.pdf",
+      "source_sha256": "9988c2958601f31f32cc451552e0769a9fb903411b40e449a5c7137c832b2521",
+      "pdf_page": 2,
+      "cover_sha256": "cb917e938f851324e325683ecac132fdfde14e48e1fa77262deae25ceaa8fbc2",
+      "cover_bytes": 76029,
+      "transformation": "JPEG at max 640 px; no crop, retouching, or content changes",
+      "license": "CC BY 4.0 with separate photo credits/licenses recorded in CREDITS.md"
+    }
+  ]
+}

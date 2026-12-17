@@ -1,0 +1,186 @@
+{
+  "notice": "Synthetic complete two-canvas fixture patterned after the NYU ACO IIIF 3 manifest. IDs, title, author and page set are fabricated.",
+  "manifest": {
+    "@context": "http://iiif.io/api/presentation/3/context.json",
+    "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/manifest.json",
+    "type": "Manifest",
+    "label": {
+      "en": [
+        "Synthetic test book"
+      ],
+      "ar": [
+        "كتاب اختباري"
+      ]
+    },
+    "behavior": [
+      "paged"
+    ],
+    "items": [
+      {
+        "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/canvas/1",
+        "type": "Canvas",
+        "label": {
+          "en": [
+            "1"
+          ]
+        },
+        "width": 2404,
+        "height": 3330,
+        "items": [
+          {
+            "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/page/1",
+            "type": "AnnotationPage",
+            "items": [
+              {
+                "@context": "http://iiif.io/api/presentation/3/context.json",
+                "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/annotation/painting/1",
+                "type": "Annotation",
+                "motivation": "painting",
+                "body": {
+                  "id": "https://sites.dlib.nyu.edu/viewer/api/image/books/fixture_aco000001/1",
+                  "type": "Image",
+                  "format": "image/jpeg",
+                  "service": [
+                    {
+                      "id": "https://sites.dlib.nyu.edu/viewer/api/image/books/fixture_aco000001/1",
+                      "type": "ImageService2",
+                      "profile": "level1"
+                    }
+                  ],
+                  "height": 3330,
+                  "width": 2404
+                },
+                "target": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/canvas/1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/canvas/2",
+        "type": "Canvas",
+        "label": {
+          "en": [
+            "2"
+          ]
+        },
+        "width": 2404,
+        "height": 3330,
+        "items": [
+          {
+            "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/page/2",
+            "type": "AnnotationPage",
+            "items": [
+              {
+                "@context": "http://iiif.io/api/presentation/3/context.json",
+                "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/annotation/painting/2",
+                "type": "Annotation",
+                "motivation": "painting",
+                "body": {
+                  "id": "https://sites.dlib.nyu.edu/viewer/api/image/books/fixture_aco000001/2",
+                  "type": "Image",
+                  "format": "image/jpeg",
+                  "service": [
+                    {
+                      "id": "https://sites.dlib.nyu.edu/viewer/api/image/books/fixture_aco000001/2",
+                      "type": "ImageService2",
+                      "profile": "level1"
+                    }
+                  ],
+                  "height": 3330,
+                  "width": 2404
+                },
+                "target": "https://sites.dlib.nyu.edu/viewer/api/presentation/books/fixture_aco000001/canvas/2"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "metadata": [
+      {
+        "label": {
+          "en": [
+            "Author/Contributor"
+          ],
+          "ar": [
+            "المؤلف/المساهم"
+          ]
+        },
+        "value": {
+          "en": [
+            "Test Author"
+          ],
+          "ar": [
+            "مؤلف اختباري"
+          ]
+        }
+      },
+      {
+        "label": {
+          "en": [
+            "Language"
+          ],
+          "ar": [
+            "اللغة"
+          ]
+        },
+        "value": {
+          "en": [
+            "Arabic"
+          ],
+          "ar": [
+            "Arabic"
+          ]
+        }
+      },
+      {
+        "label": {
+          "en": [
+            "Collection"
+          ]
+        },
+        "value": {
+          "en": [
+            "Arabic Collections Online"
+          ]
+        }
+      }
+    ],
+    "viewingDirection": "right-to-left",
+    "provider": [
+      {
+        "id": "https://wp.nyu.edu/library-dlts/",
+        "type": "Agent",
+        "label": {
+          "en": [
+            "NYU Digital Library Technology Services"
+          ]
+        }
+      }
+    ],
+    "requiredStatement": {
+      "label": {
+        "en": [
+          "Rights"
+        ]
+      },
+      "value": {
+        "en": [
+          "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/"
+        ]
+      }
+    },
+    "partOf": [
+      {
+        "id": "https://sites.dlib.nyu.edu/viewer/api/presentation/collections/aco:fixture/manifest.json",
+        "type": "Collection",
+        "label": {
+          "en": [
+            "Arabic Collections Online"
+          ]
+        }
+      }
+    ]
+  }
+}

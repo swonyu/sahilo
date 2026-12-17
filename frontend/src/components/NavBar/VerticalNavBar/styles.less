@@ -1,0 +1,101 @@
+// Copyright (C) 2017-2023 Smart code 203358507
+
+@import (reference) '~@stremio/stremio-colors/less/stremio-colors.less';
+@import (reference) '~stremio/common/screen-sizes.less';
+
+.vertical-nav-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: var(--vertical-nav-bar-size);
+    padding: 1rem 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-tab-button {
+        width: calc(var(--vertical-nav-bar-size) - 1.2rem);
+        height: calc(var(--vertical-nav-bar-size) - 1.2rem);
+        min-height: 3.5rem;
+    }
+}
+
+@media only screen and (max-width: @minimum) {
+    .vertical-nav-bar-container {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0;
+        height: var(--vertical-nav-bar-size);
+        width: 100%;
+        padding: 0 1rem;
+        overflow-y: hidden;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.6) rgba(255, 255, 255, 0.14);
+
+        &::-webkit-scrollbar { display: block; height: 8px; }
+        &::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.14); border-radius: 4px; }
+        &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.6); border-radius: 4px; }
+
+        .nav-tab-button {
+            flex: none;
+        }
+    }
+}
+
+// Streamio Atlas: rail spacing and a frosted mobile tab bar
+.vertical-nav-bar-container {
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+}
+
+@media only screen and (max-width: @minimum) {
+    .vertical-nav-bar-container {
+        gap: 0;
+        padding: 0 0.5rem;
+        background-color: rgba(10, 10, 14, 0.9);
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+        .nav-tab-button {
+            // Keep readable labels and touch targets as destinations are added.
+            // The existing horizontal rail scrolls instead of squeezing every tab.
+            flex: 1 0 4.5rem;
+            min-width: 4.5rem;
+            min-height: 44px;
+            height: calc(var(--vertical-nav-bar-size) - 1rem);
+        }
+    }
+}
+
+
+// Match MainNavBars' short-landscape side rail without shrinking its targets.
+@media (max-width: @minimum) and (max-height: 350px) and (orientation: landscape) {
+    .vertical-nav-bar-container {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 0.25rem;
+        width: var(--vertical-nav-bar-size);
+        height: auto;
+        padding: 0.25rem;
+        overflow-x: hidden;
+        overflow-y: auto;
+        border-top: 0;
+        border-inline-end: 1px solid rgba(255, 255, 255, 0.07);
+
+        .nav-tab-button {
+            flex: none;
+            width: 100%;
+            min-width: 44px;
+            min-height: 44px;
+            height: 4rem;
+        }
+    }
+}

@@ -1,0 +1,209 @@
+// Copyright (C) 2017-2023 Smart code 203358507
+
+.control-bar-container {
+    position: relative;
+    --player-control-size: max(3.25rem, 44px);
+    --player-primary-size: max(3.75rem, 48px);
+    --player-control-icon-size: 1.65rem;
+    --player-seek-target-size: 44px;
+    padding: 0.3rem 1rem 0.6rem;
+    color: #f5f7fa;
+
+    .seek-bar {
+        --track-size: 0.3rem;
+        --thumb-size: 1rem;
+        min-height: var(--player-seek-target-size);
+    }
+
+    .control-bar-buttons-container,
+    .transport-controls,
+    .essential-controls,
+    .control-bar-buttons-menu-container {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        min-width: 0;
+    }
+
+    // The full dock is the positioned ancestor, including its seek row.
+    .control-bar-buttons-container { position: static; flex-wrap: wrap; overflow: visible; }
+    .transport-controls, .essential-controls { flex: none; }
+    .transport-controls { margin-inline-end: 0.5rem; }
+    .essential-controls { padding-inline-start: 0.5rem; border-inline-start: 1px solid rgba(255, 255, 255, 0.18); }
+    .spacing { flex: 1; }
+
+    .control-bar-button, .control-bar-buttons-menu-button {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        width: var(--player-control-size);
+        min-width: 44px;
+        min-height: 44px;
+        height: var(--player-control-size);
+        border: 1px solid transparent;
+        border-radius: 0.85rem;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease;
+
+        &:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.16); }
+        &:disabled { cursor: default; opacity: 0.4; }
+        &:focus-visible { outline: 2px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 5px #10141c; }
+        .icon { flex: none; width: var(--player-control-icon-size); height: var(--player-control-icon-size); }
+    }
+
+    .control-bar-button.play-pause-button {
+        width: var(--player-primary-size);
+        height: var(--player-primary-size);
+        border-radius: 50%;
+        background: #f5f7fa;
+        color: #10141c;
+        &:hover:not(:disabled) { background: #dfe6ed; }
+        &:focus-visible { outline-color: #10141c; box-shadow: inset 0 0 0 5px #fff; }
+    }
+
+    .control-label { display: none; font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+    .essential-controls .control-bar-button { width: auto; padding: 0 0.65rem; }
+    .essential-controls .control-label { display: inline; }
+    .control-bar-button.sources-button { width: auto; padding: 0 0.7rem; font-size: 0.9rem; white-space: nowrap; }
+    .volume-slider { --track-size: 0.25rem; --thumb-size: 0.85rem; flex: 0 1 7rem; width: 7rem; height: var(--player-control-size); margin-inline: 0.25rem; }
+    .sound-group { display: none; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 0.45rem; min-width: 0; padding: 0.35rem 0.65rem; }
+    .sound-group .sound-volume-label, .sound-group .sound-volume-percent { flex: none; font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+    .sound-group .sound-volume-percent { font-variant-numeric: tabular-nums; }
+    .sound-group .sound-volume-slider { --track-size: 0.25rem; --thumb-size: 0.85rem; display: block; flex: 1 1 7rem; width: auto; min-width: 7rem; height: var(--player-control-size); margin-inline: 0; }
+    .sound-group .audio-boost-button { margin-inline: 0; }
+    .sound-group .audio-boost-status { position: static; right: auto; bottom: auto; max-width: none; flex-basis: 100%; }
+    .control-bar-buttons-menu-button { display: none; }
+    .control-bar-buttons-menu-container { flex: none; }
+}
+
+@media only screen and (max-width: 1100px) {
+    .control-bar-container {
+        padding-inline: 0.6rem;
+        .volume-slider { display: none; }
+        .transport-controls > .audio-boost-button,
+        .transport-controls > .audio-boost-status { display: none; }
+        .control-bar-buttons-menu-button { display: inline-flex; }
+        .control-bar-buttons-menu-container {
+            position: absolute;
+            z-index: 2;
+            inset-inline-end: 0;
+            bottom: calc(100% + 0.55rem);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+            width: 30rem;
+            max-width: 100%;
+            // Keep the actual header and a zoomed caption band above the scrollable popup.
+            max-height: max(calc(44px + 1rem + 2px), calc(var(--player-space-above-dock, var(--dynamic-viewport-height)) - var(--player-header-clearance, 0px) - 4rem - 0.55rem));
+            padding: 0.5rem;
+            scroll-padding-block: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 1rem;
+            background: #141820;
+            box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4);
+            overflow: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+
+            &:not(:global(.open)) { display: none; }
+            .sound-group { display: flex; }
+            .control-bar-button { justify-content: flex-start; width: 100%; min-width: 0; height: auto; min-height: 44px; padding: 0.65rem; text-align: start; white-space: normal; }
+            .control-label { display: inline; min-width: 0; overflow-wrap: anywhere; }
+            .control-bar-button.sources-button { font-weight: 600; }
+        }
+    }
+}
+
+@media only screen and (max-width: 760px) {
+    .control-bar-container {
+        .control-bar-buttons-container, .transport-controls, .essential-controls { gap: 2px; }
+        .transport-controls { margin-inline-end: 0; }
+        .essential-controls { border: 0; padding: 0; }
+        .essential-controls .control-bar-button { width: var(--player-control-size); padding: 0; }
+        .essential-controls .control-label { display: none; }
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .control-bar-container {
+        --player-control-size: 44px;
+        --player-primary-size: 44px;
+        padding: 0.15rem 0.375rem 0.35rem;
+        .spacing { display: none; }
+        .transport-controls { margin-inline-end: auto; }
+        .control-bar-buttons-menu-button { margin-inline-start: auto; }
+        .control-bar-buttons-menu-container { grid-template-columns: minmax(0, 1fr); }
+    }
+}
+
+// Compact controls retain a 44px CSS target at every interface scale.
+// Icons stay compact while the existing layout wraps the control groups.
+@media only screen and (max-width: 360px), only screen and (orientation: landscape) and (max-height: 500px) {
+    .control-bar-container {
+        --player-control-size: max(44px, calc(46px / var(--interface-scale, 1)));
+        --player-primary-size: var(--player-control-size);
+        --player-control-icon-size: calc(28px / var(--interface-scale, 1));
+        --player-seek-target-size: var(--player-control-size);
+        .volume-slider, .essential-controls .control-label { display: none; }
+        .transport-controls > .control-bar-button,
+        .essential-controls > .control-bar-button,
+        .control-bar-buttons-menu-button {
+            width: var(--player-control-size);
+            height: var(--player-control-size);
+            min-width: var(--player-control-size);
+            min-height: var(--player-control-size);
+            padding: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .control-bar-container .control-bar-button, .control-bar-container .control-bar-buttons-menu-button { transition: none; }
+}
+
+@media only screen and (max-width: 360px) {
+    .control-bar-container { padding-inline: 2px; }
+}
+
+// Reserve the compact player's height for captions and the complete header.
+@media only screen and (max-width: 360px), only screen and (orientation: landscape) and (max-height: 500px) {
+    .control-bar-container .control-bar-buttons-menu-container {
+        bottom: calc(100% + 2px);
+        max-height: max(48px, calc(var(--player-space-above-dock, var(--dynamic-viewport-height)) - var(--player-header-clearance, 0px) - 4rem - 2px));
+        padding: 1px;
+        scroll-padding-block: 1px;
+        .control-bar-button { padding-block: 0.25rem; }
+    }
+}
+
+// Three rows retain every full-size action, including Next on series.
+@media only screen and (max-width: 360px) {
+    .control-bar-container {
+        display: grid;
+        grid-template-columns: var(--player-control-size) minmax(0, 1fr);
+        gap: 1px;
+        padding-inline: 0;
+        .control-bar-buttons-container { display: contents; }
+        .transport-controls, .essential-controls {
+            grid-column: 1 / -1;
+            width: 100%;
+            margin: 0;
+            gap: 1px;
+            justify-content: space-between;
+        }
+        .transport-controls { grid-row: 1; }
+        .essential-controls { grid-row: 2; }
+        .control-bar-buttons-menu-button { grid-column: 1; grid-row: 3; margin: 0; }
+        .seek-bar { grid-column: 2; grid-row: 3; min-width: 0; }
+    }
+}
+
+.audio-boost-button { min-height: 44px; padding: 0 10px; margin-inline: 5px; border: 1px solid #8e7eae; border-radius: 8px; background: #211b2b; color: #f2e7ff; font: inherit; font-size: 12px; white-space: nowrap; }
+.audio-boost-button[aria-pressed="true"] { background: #50386d; border-color: #cba8f5; }
+.audio-boost-button:focus-visible { outline: 3px solid #edc67c; outline-offset: 2px; }
+.audio-boost-status { position: absolute; bottom: 100%; right: 1rem; max-width: min(30rem, 85vw); padding: .6rem .8rem; border-radius: .5rem; background: #211b2b; color: #f2e7ff; font-size: .8rem; }

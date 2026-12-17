@@ -1,0 +1,386 @@
+[
+  {
+    "file": "src/App/NeonWinnerAnnouncement/NeonRoundPanel.tsx",
+    "string": "NEON & CHAOS",
+    "maxOccurrences": 1,
+    "reason": "Preserve the existing event name, not translatable interface copy."
+  },
+  {
+    "file": "src/App/NeonWinnerAnnouncement/NeonWinnerAnnouncement.tsx",
+    "string": "NEON & CHAOS",
+    "maxOccurrences": 1,
+    "reason": "Preserve the existing event name, not translatable interface copy."
+  },
+  {
+    "file": "src/App/WorkspaceAssistant.js",
+    "string": "Brit. Sal",
+    "maxOccurrences": 2,
+    "reason": "Preserve the configured assistant identity; surrounding interface copy is translated separately."
+  },
+  {
+    "file": "src/routes/Board/SurpriseMe.js",
+    "string": "· IMDb",
+    "maxOccurrences": 1,
+    "reason": "Rating-provider attribution, including its separator."
+  },
+  {
+    "file": "src/routes/Board/DiscoveryShelves.js",
+    "string": "IMDb",
+    "maxOccurrences": 1,
+    "reason": "Rating-provider name."
+  },
+  {
+    "file": "src/routes/Books/Books.js",
+    "string": "PDF",
+    "maxOccurrences": 1,
+    "reason": "Standard file-format identifier."
+  },
+  {
+    "file": "src/routes/Books/Books.js",
+    "string": "Open Book Publishers",
+    "maxOccurrences": 1,
+    "reason": "Publisher name in the source filter."
+  },
+  {
+    "file": "src/routes/Books/Books.js",
+    "string": "LibriVox",
+    "maxOccurrences": 1,
+    "reason": "Catalog provider name in the source filter."
+  },
+  {
+    "file": "src/routes/Books/Books.js",
+    "string": "Internet Archive",
+    "maxOccurrences": 1,
+    "reason": "Catalog provider name in the source filter."
+  },
+  {
+    "file": "src/routes/Books/PdfReader.js",
+    "string": "100%",
+    "maxOccurrences": 1,
+    "reason": "Fixed PDF zoom value; the surrounding control label is localized."
+  },
+  {
+    "file": "src/routes/Books/PdfReader.js",
+    "string": "150%",
+    "maxOccurrences": 1,
+    "reason": "Fixed PDF zoom value; the surrounding control label is localized."
+  },
+  {
+    "file": "src/routes/Books/PdfReader.js",
+    "string": "200%",
+    "maxOccurrences": 1,
+    "reason": "Fixed PDF zoom value; the surrounding control label is localized."
+  },
+  {
+    "file": "src/routes/Player/StreamGuide.js",
+    "string": "SAHILO",
+    "maxOccurrences": 1,
+    "reason": "Existing product wordmark, not an interface instruction."
+  },
+  {
+    "file": "src/routes/Player/SpeedMenu/SpeedMenu.js",
+    "string": "x",
+    "maxOccurrences": 2,
+    "reason": "Playback-speed multiplier suffix, not an English word."
+  },
+  {
+    "file": "src/routes/Books/Books.js",
+    "string": "/5",
+    "maxOccurrences": 2,
+    "reason": "Numeric five-point rating scale marker, not translatable prose."
+  },
+  {
+    "file": "src/routes/Books/Books.js",
+    "string": "Open Library",
+    "maxOccurrences": 1,
+    "reason": "Source attribution uses the provider proper name."
+  },
+  {
+    "file": "src/routes/Settings/Account/Account.tsx",
+    "string": "Profile, avatar and sign-in are managed by your Sahilo website account.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio account/browser guidance retained in the upstream Settings redesign."
+  },
+  {
+    "file": "src/routes/Settings/Streaming/Streaming.tsx",
+    "string": "Compatible video sources play in your browser. A disconnected local server does not mean browser sources are unavailable.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio account/browser guidance retained in the upstream Settings redesign."
+  },
+  {
+    "file": "src/routes/Settings/Streaming/Streaming.tsx",
+    "string": "Advanced server settings",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio account/browser guidance retained in the upstream Settings redesign."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Popular with the community",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community-picks heading."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Manage sharing",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community-sharing settings action."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Opted-in activity from the last 30 days. Each title qualifies from at least 3 accounts; names and exact counts stay private.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community activity window, participation threshold and privacy explanation."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Sign in to your website account to see community picks.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community-picks authentication state."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Loading community picks…",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community-picks loading state."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Try again",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community-picks retry action."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Not enough recent shared activity yet.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community-picks empty state."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "IMDb",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio rating-provider attribution."
+  },
+  {
+    "file": "src/routes/Board/CommunityShelf.js",
+    "string": "Title details and any IMDb ratings are supplied by Cinemeta.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio community title-metadata attribution."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Search this view",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library search label."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Clear",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library search reset action."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "· Load more to include the rest.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library partial-result scope explanation."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Type",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library content-type filter label."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Sort",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library sort label."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Clear search",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library empty-state search reset action."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Show all types",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library empty-state filter reset action."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Discover titles",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library discovery action."
+  },
+  {
+    "file": "src/routes/Library/Library.js",
+    "string": "Load more titles",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio private-library pagination action."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "Explore",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga catalogue navigation label fragment."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "Searching",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga loading-state label fragment."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "search is unavailable right now.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga error-state label fragment."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "Retry",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga retry-action label fragment."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "No",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga empty-state sentence fragment."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "matched",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga empty-state sentence fragment."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": ". Try a title or author in the catalogue.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga empty-state catalogue guidance."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "Showing recently saved catalogue results.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Manga stale-catalogue result disclosure."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "Your session changed.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga account-boundary status."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "Sign in",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga account-boundary recovery action."
+  },
+  {
+    "file": "src/routes/Search/ReadingResults.js",
+    "string": "to search Books and Manga.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio Books/Manga account-boundary recovery guidance."
+  },
+  {
+    "file": "src/routes/Search/Search.js",
+    "string": "DISCOVER",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio unified-search section label."
+  },
+  {
+    "file": "src/routes/Search/Search.js",
+    "string": "Search results",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio compact search-results heading with the full query retained in the native field and accessible heading context."
+  },
+  {
+    "file": "src/routes/Search/Search.js",
+    "string": "Movies & series",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed Streamio unified-search video-results heading."
+  },
+  {
+    "file": "src/App/LoginCelebration/LoginCelebration.js",
+    "string": "Welcome back",
+    "maxOccurrences": 1,
+    "reason": "English-only owner instruction: brief login-celebration welcome for explicitly eligible accounts."
+  },
+  {
+    "file": "src/App/LoginCelebration/LoginCelebration.js",
+    "string": "Skip celebration",
+    "maxOccurrences": 1,
+    "reason": "English-only owner instruction: accessible dismissal action for the current optional celebration."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Open setup",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed explicit external setup action, separate from installation."
+  },
+  {
+    "file": "src/routes/Addons/Addon/Addon.js",
+    "string": "External provider links. A rental, purchase or subscription may be required; availability varies by country.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed external-provider availability and payment limits."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Already installed",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Source suggestions",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Start with title information and subtitles. Add optional catalogues when you want another way to browse.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Reviewing contacts the provider; providers receive your IP address and requested IDs. Retention is usually unspecified;\n                    installation stays separate.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Start here",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Optional browsing (",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "More catalogues and subtitles (",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "Open setup visits the provider in a new tab and shares your IP address. Choose the free features described below\n                        and keep saved account configurations private.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  },
+  {
+    "file": "src/routes/Addons/FreeAddons.js",
+    "string": "No source suggestions match your search. Try a name, catalogue or subtitles.",
+    "maxOccurrences": 1,
+    "reason": "Owner requires an English-only website; reviewed free add-on discovery, privacy, review and empty-result copy."
+  }
+]

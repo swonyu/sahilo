@@ -1,0 +1,81 @@
+// Copyright (C) 2017-2024 Smart code 203358507
+
+// Mirrors Addon/styles.less (padding, border, radius, logo tile, action row) so
+// loading has the same card structure. Card height follows content. Static on
+// purpose: no shimmer or animation.
+@placeholder-opacity: 0.1;
+@touch-target: ~'max(2.75rem, 44px)';
+
+.bar(@width, @height) {
+    width: @width;
+    height: @height;
+    border-radius: 0.4rem;
+    background-color: var(--primary-foreground-color);
+    opacity: @placeholder-opacity;
+}
+
+.addon-container {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    min-width: 0;
+    padding: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.035);
+    cursor: inherit;
+
+    .logo {
+        .bar(3.5rem, 3.5rem);
+        border-radius: 0.75rem;
+    }
+
+    .info-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        min-width: 0;
+        // Align the name bar with the card's 44px name row.
+        padding-top: 0.75rem;
+
+        .name { .bar(55%, 1.1rem); }
+        .meta { .bar(30%, 0.8rem); }
+
+        .chips {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 0.15rem;
+
+            .chip { .bar(4.5rem, 1.5rem); border-radius: 999px; }
+        }
+
+        .line {
+            .bar(100%, 0.85rem);
+
+            &:nth-last-child(2) { width: 92%; }
+            &:last-child { width: 64%; }
+        }
+    }
+
+    .buttons-container {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        .action { .bar(8.5rem, @touch-target); border-radius: 999px; }
+        .share { .bar(5.5rem, @touch-target); border-radius: 999px; }
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .addon-container {
+        gap: 0.85rem;
+        padding: 0.9rem;
+    }
+}

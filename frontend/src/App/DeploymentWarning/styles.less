@@ -1,0 +1,22 @@
+.banner {
+    position: fixed;
+    top: max(1rem, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    width: min(38rem, calc(100vw - 2rem));
+    max-height: 40vh;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 1rem 1.25rem;
+    border: 1px solid #ffd48a;
+    border-radius: 0.75rem;
+    background: #22202a;
+    color: #fff4de;
+    box-shadow: 0 0.4rem 2rem #0008;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    p { margin: 0.35rem 0 0; }
+    button { margin-top: 0.5rem; padding: 0.35rem 0.7rem; background: #fff4de; color: #22202a; border-radius: 0.3rem; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+}

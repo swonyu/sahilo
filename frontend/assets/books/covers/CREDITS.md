@@ -1,0 +1,12 @@
+# Books cover thumbnails
+
+These are reduced JPEG reproductions of the cover pages in the four publisher-hosted PDFs already listed in Streamio's curated Books catalog. No content was added, cropped or retouched. See PROVENANCE.json for exact source URLs, PDF page numbers, transformations and hashes. These third-party assets are not relicensed under the application source license.
+
+Publisher: [Open Book Publishers](https://www.openbookpublishers.com/). The PDF copyright pages identify the editions as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with separate image credits where stated. The same source/rights and cover credits remain accessible from each book's Details control.
+
+- **B C, Before Computers: On Information Technology from Writing to the Age of Digital Data.** Stephen Robertson, 2020. DOI: https://doi.org/10.11647/OBP.0225. Cover design: Anna Gatti. Cover image: Katsushika Hokusai (1760–1849), *A merchant making up the account*, public domain. Source: https://commons.wikimedia.org/wiki/File:A_merchant_making_up_the_account.jpg.
+- **Conservation Biology in Sub-Saharan Africa.** John W. Wilson and Richard B. Primack, 2019. DOI: https://doi.org/10.11647/OBP.0177. Cover photo and design: Anna Gatti. No separate restriction is stated for the cover on the edition's copyright page.
+- **Basic Knowledge and Conditions of Knowledge.** Mark McBride, 2017. DOI: https://doi.org/10.11647/OBP.0104. Cover design: Heidi Coburn. Cover photo: Bartosz Dworski, *Milickie Ponds Nature Reserve, Barycz Valley Landscape Park, Poland*, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source: https://commons.wikimedia.org/wiki/File:Dolina_Baryczy_1.jpg. The photograph retains its CC BY-SA 3.0 terms.
+- **What Works in Conservation 2017.** William J. Sutherland, Lynn V. Dicks, Nancy Ockendon and Rebecca K. Smith (editors), 2017. DOI: https://doi.org/10.11647/OBP.0109. Cover design: Heidi Coburn. Cover photo: Ben Clough, *Dwarf Cavendish leaf*, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source: https://commons.wikimedia.org/wiki/File:Dwarf_cavendish_leaf_2.jpg. The photograph retains its CC BY-SA 3.0 terms. This PDF starts with a publisher survey page, so the thumbnail is taken from page 2, the actual front cover.
+
+No Internet Archive or LibriVox artwork is bundled or fetched. Those search records keep an honest, book-shaped title fallback unless reviewed artwork is added separately.

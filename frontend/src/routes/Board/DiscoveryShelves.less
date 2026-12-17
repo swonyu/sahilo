@@ -1,0 +1,40 @@
+.discovery {
+    margin: 0 0 1.5rem;
+    color: #f5f4f8;
+    h2 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+    p { margin: 0; color: #bcb8c4; font-size: 0.9rem; line-height: 1.5; }
+    button { min-height: 44px; padding: 0.65rem 1.2rem; border: 1px solid #ff8f86; border-radius: 999px; background: #b8273b; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: default; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .shelf { margin-top: 1.5rem; min-width: 0; }
+    // Title and one-line intro share a row on wide screens and wrap beneath each other on narrow ones.
+    .heading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.85rem; row-gap: 0.15rem; margin: 0 0 0.5rem; }
+    .heading h2 { display: inline-block; padding-inline-start: 0.7rem; border-inline-start: 3px solid #ff8f86; }
+    .heading p { min-width: 0; font-size: 0.85rem; }
+    // The first card lines up with the hero and catalog-row gutter; the negative margin only reserves room for focus rings.
+    .cards { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(8.75rem, 16vw, 12rem); overflow-x: auto; gap: 1rem; margin-inline: -0.5rem; padding: 0.5rem 0.5rem 1rem; scrollbar-width: thin; scroll-snap-type: x proximity; scroll-padding-inline: 0.5rem; }
+    .card { min-width: 0; color: inherit; text-decoration: none; border-radius: 0.75rem; scroll-snap-align: start; }
+    .artwork { position: relative; width: 100%; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 0.75rem; border: 1px solid #3e3a43; background: linear-gradient(145deg, #28252f, #16151c); transition: border-color 150ms ease; }
+    .artwork img { width: 100%; height: 100%; object-fit: cover; }
+    .illustrated-cover { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 0.6rem 0.6rem 3rem; background-size: cover; background-position: center; color: #f5decc; font-size: 0.63rem; }
+    .rating { position: absolute; inset-inline-start: 0.5rem; bottom: 0.5rem; border-radius: 0.4rem; padding: 0.3rem 0.45rem; font-size: 0.75rem; font-weight: 800; color: #ffe19a; background: #15131ded; }
+    .card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; margin: 0.65rem 0 0; font-size: 0.95rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+    .card p { margin-top: 0.35rem; font-size: 0.75rem; }
+    // Provenance stays available behind a compact native disclosure; each card still shows its IMDb rating.
+    .source-note { margin-top: 0.5rem; }
+    .source-note summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding-inline: 0.25rem; color: #bcb8c4; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; border-radius: 0.5rem; }
+    .source-note summary::after { content: '⌄'; font-size: 1rem; }
+    .source-note[open] summary::after { transform: rotate(180deg); }
+    .source-note summary:hover { color: #fff; }
+    .source-note p { margin: 0 0 0.5rem; padding-inline-start: 0.25rem; font-size: 0.75rem; }
+    .notice { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; font-size: 0.85rem; }
+    .notice button { background: transparent; }
+    @media (hover: hover) { .card:hover .artwork { border-color: #ffaaa1; } }
+    @media (prefers-reduced-motion: reduce) { .artwork { transition: none; } }
+}
+@media (max-width: 600px) {
+    .discovery {
+        h2 { font-size: 1.2rem; }
+        .cards { grid-auto-columns: 42%; gap: 0.8rem; }
+    }
+}

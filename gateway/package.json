@@ -1,0 +1,20 @@
+{
+  "name": "sahilo-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node local.mjs",
+    "init": "node local.mjs init",
+    "test": "node --test --test-concurrency=2 test.mjs *.test.mjs integrations/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "fast-xml-parser": "5.11.2",
+    "http-proxy": "1.18.1",
+    "nodemailer": "10.4.0"
+  }
+}

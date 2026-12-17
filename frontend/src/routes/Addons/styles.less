@@ -1,0 +1,461 @@
+// Copyright (C) 2017-2024 Smart code 203358507
+
+@import (reference) '~@stremio/stremio-colors/less/stremio-colors.less';
+@import (reference) '~stremio/common/screen-sizes.less';
+
+:import('~stremio/components/ModalDialog/styles.less') {
+    share-modal-content: modal-dialog-content;
+}
+
+:import('~stremio/components/ModalDialog/styles.less') {
+    addon-modal-content: modal-dialog-content;
+    cancel-button-label: label;
+}
+
+:import('~stremio/components/ModalDialog/styles.less') {
+    filters-modal-container: modal-dialog-container;
+    filters-modal-content: modal-dialog-content;
+}
+
+@page-gutter: 1.5rem;
+@page-gutter-small: 1rem;
+@control-height: ~'max(3rem, 44px)';
+@text-muted: var(--workspace-muted-color);
+@coral-accent: var(--primary-accent-color);
+
+// Page order: shared-server notice, controls, capability caption, then cards.
+// Every toolbar control is @control-height tall and pill-shaped so the row reads
+// as one calm band; cards below use the same pill language for their actions.
+.addons-container {
+    .addons-content {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        margin-bottom: calc(var(--bottom-overlay-size) * -1);
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+
+        // Visible impact of changing the shared server (admin) or the read-only
+        // state (everyone else). Never dim enough to be mistaken for a footnote.
+        .server-scope {
+            flex: none;
+            margin: 1rem @page-gutter 0;
+            padding: 0.7rem 1rem;
+            border: 1px solid rgba(255, 170, 161, 0.22);
+            border-inline-start: 3px solid @coral-accent;
+            border-radius: var(--border-radius);
+            background-color: var(--overlay-color);
+            color: #dedee7;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .selectable-inputs-container {
+            flex: none;
+            align-self: stretch;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            padding: @page-gutter @page-gutter 0.75rem;
+            // Select menus open their popups over the list.
+            overflow: visible;
+            z-index: 2;
+
+            .add-button-container, .filter-button {
+                appearance: none;
+                border: 0;
+                color: var(--primary-foreground-color);
+                font: inherit;
+                cursor: pointer;
+                &:focus-visible { outline: 2px solid @coral-accent; outline-offset: 3px; }
+            }
+
+            .select-input-container {
+                flex: 0 1 12rem;
+                min-width: 0;
+                max-width: 100%;
+                height: @control-height;
+                background-color: var(--overlay-color);
+            }
+
+            .spacing {
+                display: none;
+            }
+
+            .add-button-container {
+                flex: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                height: @control-height;
+                padding: 0 1.5rem;
+                border-radius: 999px;
+                background-color: var(--primary-accent-color);
+                color: var(--on-accent-color);
+
+                &:hover {
+                    background-color: var(--primary-accent-hover-color);
+                }
+
+                &:focus {
+                    outline-color: var(--primary-foreground-color);
+                }
+
+                .icon {
+                    flex: none;
+                    width: 1.2rem;
+                    height: 1.2rem;
+                }
+
+                .add-button-label {
+                    font-weight: 700;
+                    line-height: 1.2;
+                }
+            }
+
+            // Search takes the free space but stays a comfortable width, and
+            // sits at the end edge on wide screens.
+            .search-bar {
+                flex: 1 1 16rem;
+                min-width: 12rem;
+                max-width: 26rem;
+                height: @control-height;
+                margin-inline-start: auto;
+            }
+
+            .filter-button {
+                flex: none;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                width: @control-height;
+                height: @control-height;
+                border-radius: 999px;
+                background-color: var(--overlay-color);
+
+                .filter-icon {
+                    flex: none;
+                    width: 1.4rem;
+                    height: 1.4rem;
+                }
+            }
+        }
+
+        .capability-note {
+            flex: none;
+            max-width: 72rem;
+            margin: 0;
+            padding: 0 @page-gutter 0.85rem;
+            color: @text-muted;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        // Cards: a responsive grid of self-contained cards, so descriptions keep
+        // a readable line length on wide screens and the list collapses to one
+        // column on phones. The bottom padding clears the phone navigation bar
+        // that overlays the end of the scroll area.
+        .addons-list-container {
+            flex: 1;
+            min-height: 0;
+            align-self: stretch;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(~'min(100%, 24rem)', 1fr));
+            align-content: start;
+            gap: 1rem;
+            padding: 0.25rem @page-gutter calc(@page-gutter + var(--bottom-overlay-size));
+            overflow-y: auto;
+            z-index: 1;
+
+            .addon {
+                margin: 0;
+            }
+
+            .empty-search {
+                grid-column: 1 / -1;
+            }
+        }
+
+        // Empty, filtered-out and error states share one quiet panel.
+        .message-container, .empty-search {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: @text-muted;
+        }
+
+        .message-container {
+            flex: none;
+            align-self: stretch;
+            margin: 0.25rem @page-gutter @page-gutter;
+            padding: 1.25rem 1.5rem;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            border-radius: var(--border-radius);
+        }
+    }
+}
+
+.filters-modal {
+    .filters-modal-container {
+        overflow: visible;
+
+        .filters-modal-content {
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+
+            .select-input-container {
+                height: @control-height;
+
+                &:not(:last-child) {
+                    margin-bottom: 1rem;
+                }
+            }
+        }
+    }
+}
+
+.add-addon-modal-container {
+    .addon-modal-content {
+        width: 30rem;
+
+        .notice {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            color: var(--primary-foreground-color);
+        }
+
+        .addon-url-input {
+            width: 100%;
+            padding: 1rem;
+            color: var(--primary-foreground-color);
+            border-radius: var(--border-radius);
+            background-color: var(--overlay-color);
+            outline: var(--focus-outline-size) solid var(--overlay-color);
+            outline-offset: calc(-1 * var(--focus-outline-size));
+
+            &:hover {
+                outline-color: var(--primary-foreground-color);
+            }
+
+            &:focus {
+                outline-color: var(--primary-foreground-color);
+            }
+        }
+    }
+
+    .cancel-button {
+        color: var(--primary-foreground-color);
+        background-color: transparent;
+        opacity: 1;
+
+        &:hover {
+            outline: var(--focus-outline-size) solid var(--primary-foreground-color);
+            opacity: 1;
+        }
+
+        &:focus {
+            outline-color: var(--primary-foreground-color);
+        }
+
+        .cancel-button-label {
+            color: var(--primary-foreground-color);
+        }
+    }
+}
+
+.share-modal-container {
+    .share-modal-content {
+        width: 30rem;
+
+        .title-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1rem;
+
+            .logo, .icon {
+                flex: none;
+                width: 4rem;
+                height: 4rem;
+                padding: 0.5rem;
+                border-radius: 0.75rem;
+                background: rgba(255, 255, 255, 0.06);
+            }
+
+            .logo {
+                object-fit: contain;
+                object-position: center;
+            }
+
+            .icon {
+                color: var(--primary-foreground-color);
+            }
+
+            .name-container {
+                flex: 1 1 0;
+                min-width: 0;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 0.25rem 0.5rem;
+                overflow-wrap: anywhere;
+
+                .name {
+                    font-size: 1.3rem;
+                    line-height: 1.3;
+                    color: var(--primary-foreground-color);
+                    unicode-bidi: plaintext;
+                }
+
+                .version {
+                    color: @text-muted;
+                }
+            }
+        }
+
+        .share-prompt-container {
+            margin-top: 1rem;
+        }
+    }
+}
+
+// Tablet and below: the search field no longer needs to hug the end edge, so a
+// wrapped row can use the full width instead of leaving it half empty.
+@media only screen and (max-width: @xsmall) {
+    .addons-container .addons-content .selectable-inputs-container .search-bar {
+        flex-basis: 16rem;
+        max-width: none;
+        margin-inline-start: 0;
+    }
+}
+
+// Phone: filters move into a modal, "add" gets its own full-width row first
+// (same order as the DOM, so keyboard order matches), then search + filter.
+@media only screen and (max-width: @minimum) {
+    .addons-container .addons-content {
+        .server-scope {
+            margin-inline: @page-gutter-small;
+        }
+
+        .capability-note {
+            padding-inline: @page-gutter-small;
+        }
+
+        .addons-list-container {
+            padding-inline: @page-gutter-small;
+        }
+
+        .message-container {
+            margin-inline: @page-gutter-small;
+        }
+
+        .selectable-inputs-container {
+            padding: @page-gutter-small;
+
+            .select-input-container {
+                display: none;
+            }
+
+            .add-button-container {
+                flex: 1 1 100%;
+            }
+
+            .search-bar {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+
+            .filter-button {
+                display: flex;
+            }
+        }
+    }
+
+    .share-modal-container {
+        .share-modal-content {
+            width: auto;
+        }
+    }
+
+    .add-addon-modal-container {
+        .addon-modal-content {
+            width: auto;
+
+            .notice {
+                margin-bottom: 1rem;
+            }
+        }
+    }
+}
+
+// On narrow or short screens the controls and cards share one scroll area.
+// This keeps cards reachable with browser zoom, the keyboard or a reminder open.
+@media only screen and (max-width: @minimum), only screen and (max-height: 650px) {
+    .addons-container .addons-content {
+        overflow-y: auto;
+        .addons-list-container {
+            flex: none;
+            overflow: visible;
+        }
+    }
+}
+
+// Native disclosure keeps optional research picks compact and keyboard accessible.
+.addons-container .addons-content .free-addons {
+    flex: none;
+    margin: 0 @page-gutter 1rem;
+    border-block: 1px solid rgba(255, 255, 255, 0.16);
+    color: #dedee7;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    summary {
+        cursor: pointer;
+        padding: 0.75rem 0;
+        min-height: 44px;
+    }
+    summary:focus-visible, button:focus-visible, .setup-link:focus-visible {
+        outline: 3px solid @coral-accent;
+        outline-offset: 3px;
+    }
+    .free-addons-content {
+        max-height: 45vh;
+        overflow-y: auto;
+        padding: 0 0.5rem 0.75rem;
+        overflow-wrap: anywhere;
+    }
+    p { margin: 0.4rem 0 0.8rem; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+        padding: 0.8rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        > div { flex: 1 1 20rem; min-width: 0; }
+    }
+    h2 { margin: 0.5rem 0; font-size: 1.05rem; font-weight: 600; }
+    h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .installed-note { color: #c5ead7; font-size: 0.85rem; }
+    button, .setup-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+        min-height: 44px;
+        padding: 0.5rem 0.85rem;
+        border: 1px solid rgba(255, 170, 161, 0.5);
+        border-radius: var(--border-radius);
+        color: inherit;
+        background: transparent;
+        font: inherit;
+        white-space: normal;
+        text-align: center;
+    }
+}

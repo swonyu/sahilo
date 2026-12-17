@@ -1,0 +1,26 @@
+.backdrop { position: fixed; inset: 0; z-index: 12000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+.panel { width: min(520px, 100%); max-height: calc(var(--small-viewport-height) - 32px); overflow-y: auto; padding: 24px; border-radius: 20px; background: #14141d; color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 16px 48px #000a;
+    header { margin-bottom: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    h2 { margin: 0; font-size: 23px; letter-spacing: -.5px; }
+    p { margin: 12px 0; line-height: 1.45; opacity: 0.92; }
+}
+.close { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
+.nominees { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.nominee { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06); }
+.meta { display: flex; flex-direction: column; min-width: 0; span { opacity: 0.75; font-size: 14px; } }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap;
+    button, a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25);
+        background: transparent; color: inherit; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
+    button[aria-pressed='true'] { background: #cc344133; border-color: #ffb0a9; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #ff7b72; outline-offset: 2px; }
+}
+.vote { background: #cc3441 !important; border-color: #cc3441 !important; font-weight: 600; }
+.status { min-height: 1.4em; font-size: 14px; }
+.later { min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) { .nominee { flex-direction: column; align-items: stretch; } .buttons > * { flex: 1; justify-content: center; } }
+
+.close:focus-visible, .later:focus-visible { outline: 3px solid #ffb0a9; outline-offset: 3px; }
+.meta { overflow-wrap: anywhere; }

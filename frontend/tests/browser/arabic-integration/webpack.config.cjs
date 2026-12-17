@@ -1,0 +1,11 @@
+const path=require('node:path');
+const fs=require('node:fs');
+const frontend=path.resolve(__dirname,'../../..');
+const deps=path.join(frontend,'node_modules');
+const output=process.env.ARABIC_FIXTURE_OUTPUT;
+if(!output) throw new Error('Set ARABIC_FIXTURE_OUTPUT to a path outside the repository.');
+const webpack=require(path.join(deps,'webpack'));
+const Html=require(path.join(deps,'html-webpack-plugin'));
+const Css=require(path.join(deps,'mini-css-extract-plugin'));
+const fixture=__dirname;
+module.exports={mode:'development',devtool:false,parallelism:1,entry:path.join(fixture,'entry.jsx'),output:{path:path.resolve(output),filename:'fixture.js',publicPath:'/',clean:true},resolve:{extensions:['.js','.jsx','.ts','.tsx','.less'],modules:[deps,'node_modules'],alias:{'i18next$':require.resolve(path.join(deps,'i18next')),'stremio/common$':path.join(fixture,'common.js'),'stremio/common/CONSTANTS$':path.join(frontend,'src/common/CONSTANTS.js'),'stremio/components$':path.join(fixture,'components.js'),'stremio$':path.join(frontend,'src')}},resolveLoader:{modules:[deps]},module:{rules:[{test:/\.jsx?$/,exclude:/node_modules/,use:{loader:'babel-loader',options:{presets:[require.resolve(path.join(deps,'@babel/preset-react'))]}}},{test:/\.tsx?$/,exclude:/node_modules/,use:{loader:'ts-loader',options:{transpileOnly:true,configFile:path.join(fixture,'tsconfig.json')}}},{test:/\.less$/,use:[Css.loader,{loader:'css-loader',options:{esModule:false,modules:{localIdentName:'[local]-[hash:base64:5]'}}},'less-loader']},{test:/\.(woff2?|ttf|svg|png|wasm)$/,type:'asset/resource'}]},plugins:[new Css({filename:'fixture.css'}),new Html({template:path.join(fixture,'index.html')}),new webpack.NormalModuleReplacementPlugin(/^\.\/subtitlesRenderer$/,r=>{if(/[\\/]@stremio[\\/]stremio-video[\\/]src[\\/]withHTMLSubtitles$/.test(r.context))r.request=path.join(frontend,'src/routes/Player/subtitleRenderer.js');})],optimization:{minimize:false},performance:{hints:false}};

@@ -1,0 +1,5 @@
+# Font sources
+
+- Plus Jakarta Sans 2.006 is the variable font from [Tokotype](https://github.com/tokotype/PlusJakartaSans), as included in Stremio Web. The embedded copyright and [SIL Open Font License 1.1](PlusJakartaSans-2.006-OFL.txt) apply.
+- TwemojiFlags.woff2 is the flags font included by [Stremio Web](https://github.com/Stremio/stremio-web/tree/991c0dedad545f212844522f170027455cd31954/assets/fonts). The embedded family name is Twemoji Mozilla. [Mozilla's license notice](TwemojiFlags-LICENSE.md) identifies [Apache 2.0](Apache-2.0.txt) for the code and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the Twemoji artwork. The font is supplied as received from Stremio Web. See [Mozilla's font project](https://github.com/mozilla/twemoji-colr) and [Twemoji](https://github.com/twitter/twemoji).
+- Noto Sans Arabic 2.013 is distributed under the [SIL Open Font License 1.1](NotoSansArabic-2.013-OFL.txt). Its [source and checksum](NotoSansArabic-2.013-provenance.json) accompany the font.

@@ -1,0 +1,37 @@
+.dialog {
+    box-sizing: border-box;
+    width: min(30rem, calc(var(--dynamic-viewport-width) - 2rem));
+    max-height: calc(var(--dynamic-viewport-height) - 2rem);
+    overflow: auto;
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid #bd83ff;
+    border-radius: 1rem;
+    background: #171024;
+    color: #fff;
+    box-shadow: 0 0 2rem #a54dff44;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font: inherit;
+    &::backdrop { background: #000b; }
+    h2 { margin: 1rem 0; font-size: 1.5rem; }
+    h3 { margin: 1rem 0 .5rem; font-size: 1.25rem; }
+    p { line-height: 1.5; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #9dfff2; outline-offset: 4px; }
+}
+.brand { color: #9dfff2; letter-spacing: .12em; font-size: .8rem; }
+.close {
+    display: block;
+    margin-inline-start: auto;
+    border: 1px solid #b89dcb;
+    border-radius: .4rem;
+    padding: .6rem .8rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+}
+.artwork { display: block; width: min(15rem, 100%); aspect-ratio: 1; object-fit: cover; margin: 1rem auto; border-radius: .6rem; }
+.listen { display: inline-block; padding: .8rem 1rem; border-radius: .6rem; background: #a3ffe2; color: #14251d; text-decoration: none; font-weight: bold; }
+@media (max-width: 400px) { .dialog { padding: 1rem; } }

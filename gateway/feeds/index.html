@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>RSS Feeds · Sahilo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to feeds</a>
+    <header class="top">
+      <a class="brand" href="/">Sahilo<span>RSS FEEDS</span></a>
+      <nav aria-label="Workspace"><a href="/">Back to player</a><a href="/account">Account</a></nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">YOUR STREAMING WORKSPACE</p>
+          <h1>Keep up. Tune in.</h1>
+          <p class="lede">
+            Film, television and anime updates, with your download feeds in one place.
+          </p>
+        </div>
+        <span class="rss-symbol" aria-hidden="true">◔</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Feed type">
+        <button
+          id="news-tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="news-panel"
+          tabindex="0"
+        >
+          News & releases</button
+        ><button
+          id="downloads-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="downloads-panel"
+          tabindex="-1"
+          hidden
+        >
+          Download feeds
+        </button>
+      </div>
+      <section id="news-panel" role="tabpanel" aria-labelledby="news-tab">
+        <div class="toolbar">
+          <label
+            >Category<select id="category">
+              <option value="">All updates</option>
+              <option value="movies">Movies</option>
+              <option value="tv">Television</option>
+              <option value="anime">Anime</option>
+              <option value="stremio">Stremio</option>
+            </select></label
+          ><button id="news-refresh" class="button">Refresh news</button>
+        </div>
+        <p id="news-status" class="muted" role="status">Loading the latest updates…</p>
+        <div id="news-errors" role="status"></div>
+        <div id="news-list" class="news-grid"></div>
+        <details class="sources">
+          <summary>Included RSS sources</summary>
+          <ul id="news-sources"></ul>
+          <p class="muted">
+            Publisher feeds are checked at most once every 15 minutes. Dates and summaries come from
+            the publishers. Release coverage is not a playback-availability guarantee.
+          </p>
+        </details>
+      </section>
+      <section id="downloads-panel" role="tabpanel" aria-labelledby="downloads-tab" hidden>
+        <div class="section-title">
+          <div>
+            <h2>Your download feeds</h2>
+            <p class="muted">Choose a title filter before turning on automatic downloads.</p>
+          </div>
+          <button id="downloads-refresh" class="button">Refresh feeds</button>
+        </div>
+        <p id="downloads-status" role="status"></p>
+        <div id="downloads-list" class="download-list"></div>
+        <div id="feed-items" hidden></div>
+        <details id="add-feed" class="add-feed">
+          <summary>Add an RSS download feed</summary>
+          <form id="add-form" class="form-grid">
+            <label
+              >Feed name<input
+                name="name"
+                required
+                maxlength="100"
+                placeholder="My weekly releases" /></label
+            ><label
+              >Feed URL<input
+                name="url"
+                type="url"
+                required
+                maxlength="2048"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://publisher.example/feed.xml" /></label
+            ><label
+              >Download type<select name="type">
+                <option value="torrent">Source</option>
+                <option value="usenet">Usenet</option>
+                <option value="webdl">Web download</option>
+              </select></label
+            ><label
+              >Title contains<input
+                name="titleFilter"
+                maxlength="100"
+                placeholder="A specific title to follow" /></label
+            ><label
+              >Check every<select name="intervalMinutes">
+                <option value="60">60 minutes</option>
+                <option value="120">2 hours</option>
+                <option value="360">6 hours</option>
+                <option value="1440">24 hours</option>
+              </select></label
+            ><label class="check"
+              ><input name="autoDownload" type="checkbox" />Automatically download matching new
+              items</label
+            >
+            <p class="form-note">
+              Automatic downloads are off by default. Your feed URL stays out of the displayed
+              results. Add feeds for content you have permission to download.
+            </p>
+            <button type="submit" class="button primary">Add feed</button>
+          </form>
+        </details>
+        <p class="muted provider-note">
+          Your provider processes downloads in your account. Available files can be accessed through your
+          configured playback add-on. This page does not start video playback.
+        </p>
+        <a
+          class="external"
+          href="https://torbox.app/dashboard"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open provider dashboard ↗</a
+        >
+      </section>
+      <p id="page-error" class="notice" role="alert" hidden></p>
+    </main>
+    <footer>
+      Sahilo Atlas <span>•</span> News for everyone. Download controls for the owner.
+    </footer>
+  </body>
+</html>

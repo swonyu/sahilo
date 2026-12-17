@@ -1,0 +1,417 @@
+{
+  "films": [
+    {
+      "collection": "dune",
+      "title": "Dune",
+      "year": 2021,
+      "id": "tt1160419",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1160419.json"
+    },
+    {
+      "collection": "dune",
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "id": "tt15239678",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt15239678.json"
+    },
+    {
+      "collection": "jumanji",
+      "title": "Jumanji",
+      "year": 1995,
+      "id": "tt0113497",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0113497.json"
+    },
+    {
+      "collection": "jumanji",
+      "title": "Jumanji: Welcome to the Jungle",
+      "year": 2017,
+      "id": "tt2283362",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt2283362.json"
+    },
+    {
+      "collection": "jumanji",
+      "title": "Jumanji: The Next Level",
+      "year": 2019,
+      "id": "tt7975244",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt7975244.json"
+    },
+    {
+      "collection": "spider-verse",
+      "title": "Spider-Man: Into the Spider-Verse",
+      "year": 2018,
+      "id": "tt4633694",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt4633694.json"
+    },
+    {
+      "collection": "spider-verse",
+      "title": "Spider-Man: Across the Spider-Verse",
+      "year": 2023,
+      "id": "tt9362722",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt9362722.json"
+    },
+    {
+      "collection": "john-wick",
+      "title": "John Wick",
+      "year": 2014,
+      "id": "tt2911666",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt2911666.json"
+    },
+    {
+      "collection": "john-wick",
+      "title": "John Wick: Chapter 2",
+      "year": 2017,
+      "id": "tt4425200",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt4425200.json"
+    },
+    {
+      "collection": "john-wick",
+      "title": "John Wick: Chapter 3 - Parabellum",
+      "year": 2019,
+      "id": "tt6146586",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt6146586.json"
+    },
+    {
+      "collection": "john-wick",
+      "title": "John Wick: Chapter 4",
+      "year": 2023,
+      "id": "tt10366206",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt10366206.json"
+    },
+    {
+      "collection": "matrix",
+      "title": "The Matrix",
+      "year": 1999,
+      "id": "tt0133093",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0133093.json"
+    },
+    {
+      "collection": "matrix",
+      "title": "The Matrix Reloaded",
+      "year": 2003,
+      "id": "tt0234215",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0234215.json"
+    },
+    {
+      "collection": "matrix",
+      "title": "The Matrix Revolutions",
+      "year": 2003,
+      "id": "tt0242653",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0242653.json"
+    },
+    {
+      "collection": "matrix",
+      "title": "The Matrix Resurrections",
+      "year": 2021,
+      "id": "tt10838180",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt10838180.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible",
+      "year": 1996,
+      "id": "tt0117060",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0117060.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible II",
+      "year": 2000,
+      "id": "tt0120755",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0120755.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible III",
+      "year": 2006,
+      "id": "tt0317919",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0317919.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible - Ghost Protocol",
+      "year": 2011,
+      "id": "tt1229238",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1229238.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible - Rogue Nation",
+      "year": 2015,
+      "id": "tt2381249",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt2381249.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible - Fallout",
+      "year": 2018,
+      "id": "tt4912910",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt4912910.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible - Dead Reckoning Part One",
+      "year": 2023,
+      "id": "tt9603212",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt9603212.json"
+    },
+    {
+      "collection": "mission-impossible",
+      "title": "Mission: Impossible - The Final Reckoning",
+      "year": 2025,
+      "id": "tt9603208",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt9603208.json"
+    },
+    {
+      "collection": "hunger-games",
+      "title": "The Hunger Games",
+      "year": 2012,
+      "id": "tt1392170",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1392170.json"
+    },
+    {
+      "collection": "hunger-games",
+      "title": "The Hunger Games: Catching Fire",
+      "year": 2013,
+      "id": "tt1951264",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1951264.json"
+    },
+    {
+      "collection": "hunger-games",
+      "title": "The Hunger Games: Mockingjay - Part 1",
+      "year": 2014,
+      "id": "tt1951265",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1951265.json"
+    },
+    {
+      "collection": "hunger-games",
+      "title": "The Hunger Games: Mockingjay - Part 2",
+      "year": 2015,
+      "id": "tt1951266",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1951266.json"
+    },
+    {
+      "collection": "hunger-games",
+      "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+      "year": 2023,
+      "id": "tt10545296",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt10545296.json"
+    },
+    {
+      "collection": "indiana-jones",
+      "title": "Raiders of the Lost Ark",
+      "year": 1981,
+      "id": "tt0082971",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0082971.json"
+    },
+    {
+      "collection": "indiana-jones",
+      "title": "Indiana Jones and the Temple of Doom",
+      "year": 1984,
+      "id": "tt0087469",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0087469.json"
+    },
+    {
+      "collection": "indiana-jones",
+      "title": "Indiana Jones and the Last Crusade",
+      "year": 1989,
+      "id": "tt0097576",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0097576.json"
+    },
+    {
+      "collection": "indiana-jones",
+      "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+      "year": 2008,
+      "id": "tt0367882",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0367882.json"
+    },
+    {
+      "collection": "indiana-jones",
+      "title": "Indiana Jones and the Dial of Destiny",
+      "year": 2023,
+      "id": "tt1462764",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1462764.json"
+    },
+    {
+      "collection": "pirates-of-the-caribbean",
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "year": 2003,
+      "id": "tt0325980",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0325980.json"
+    },
+    {
+      "collection": "pirates-of-the-caribbean",
+      "title": "Pirates of the Caribbean: Dead Man's Chest",
+      "year": 2006,
+      "id": "tt0383574",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0383574.json"
+    },
+    {
+      "collection": "pirates-of-the-caribbean",
+      "title": "Pirates of the Caribbean: At World's End",
+      "year": 2007,
+      "id": "tt0449088",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0449088.json"
+    },
+    {
+      "collection": "pirates-of-the-caribbean",
+      "title": "Pirates of the Caribbean: On Stranger Tides",
+      "year": 2011,
+      "id": "tt1298650",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1298650.json"
+    },
+    {
+      "collection": "pirates-of-the-caribbean",
+      "title": "Pirates of the Caribbean: Dead Men Tell No Tales",
+      "year": 2017,
+      "id": "tt1790809",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1790809.json"
+    },
+    {
+      "collection": "star-wars-original",
+      "title": "Star Wars: Episode IV - A New Hope",
+      "year": 1977,
+      "id": "tt0076759",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0076759.json"
+    },
+    {
+      "collection": "star-wars-original",
+      "title": "Star Wars: Episode V - The Empire Strikes Back",
+      "year": 1980,
+      "id": "tt0080684",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0080684.json"
+    },
+    {
+      "collection": "star-wars-original",
+      "title": "Star Wars: Episode VI - Return of the Jedi",
+      "year": 1983,
+      "id": "tt0086190",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0086190.json"
+    },
+    {
+      "collection": "mad-max",
+      "title": "Mad Max",
+      "year": 1979,
+      "id": "tt0079501",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0079501.json"
+    },
+    {
+      "collection": "mad-max",
+      "title": "The Road Warrior",
+      "year": 1981,
+      "id": "tt0082694",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0082694.json"
+    },
+    {
+      "collection": "mad-max",
+      "title": "Mad Max: Beyond Thunderdome",
+      "year": 1985,
+      "id": "tt0089530",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0089530.json"
+    },
+    {
+      "collection": "mad-max",
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "id": "tt1392190",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1392190.json"
+    },
+    {
+      "collection": "mad-max",
+      "title": "Furiosa: A Mad Max Saga",
+      "year": 2024,
+      "id": "tt12037194",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt12037194.json"
+    },
+    {
+      "collection": "shrek",
+      "title": "Shrek",
+      "year": 2001,
+      "id": "tt0126029",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0126029.json"
+    },
+    {
+      "collection": "shrek",
+      "title": "Shrek 2",
+      "year": 2004,
+      "id": "tt0298148",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0298148.json"
+    },
+    {
+      "collection": "shrek",
+      "title": "Shrek the Third",
+      "year": 2007,
+      "id": "tt0413267",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0413267.json"
+    },
+    {
+      "collection": "shrek",
+      "title": "Shrek Forever After",
+      "year": 2010,
+      "id": "tt0892791",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0892791.json"
+    },
+    {
+      "collection": "toy-story",
+      "title": "Toy Story",
+      "year": 1995,
+      "id": "tt0114709",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0114709.json"
+    },
+    {
+      "collection": "toy-story",
+      "title": "Toy Story 2",
+      "year": 1999,
+      "id": "tt0120363",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0120363.json"
+    },
+    {
+      "collection": "toy-story",
+      "title": "Toy Story 3",
+      "year": 2010,
+      "id": "tt0435761",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0435761.json"
+    },
+    {
+      "collection": "toy-story",
+      "title": "Toy Story 4",
+      "year": 2019,
+      "id": "tt1979376",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt1979376.json"
+    },
+    {
+      "collection": "toy-story",
+      "title": "Toy Story 5",
+      "year": 2026,
+      "id": "tt29355505",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt29355505.json"
+    },
+    {
+      "collection": "jurassic-world",
+      "title": "Jurassic World",
+      "year": 2015,
+      "id": "tt0369610",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt0369610.json"
+    },
+    {
+      "collection": "jurassic-world",
+      "title": "Jurassic World: Fallen Kingdom",
+      "year": 2018,
+      "id": "tt4881806",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt4881806.json"
+    },
+    {
+      "collection": "jurassic-world",
+      "title": "Jurassic World: Dominion",
+      "year": 2022,
+      "id": "tt8041270",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt8041270.json"
+    },
+    {
+      "collection": "jurassic-world",
+      "title": "Jurassic World: Rebirth",
+      "year": 2025,
+      "id": "tt31036941",
+      "source": "https://v3-cinemeta.strem.io/meta/movie/tt31036941.json"
+    }
+  ]
+}

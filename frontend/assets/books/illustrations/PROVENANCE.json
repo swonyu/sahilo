@@ -1,0 +1,50 @@
+{
+  "created": "2026-11-28",
+  "source": "Original OpenAI-generated atlas supplied by integration owner",
+  "sourceAtlasSha256": "6749d961a234e24d2f5cfbf5e57504892019e211ef899cee43fa45f4d2f269b3",
+  "processing": "Exact 512x512 crops; libwebp quality 78",
+  "assets": [
+    {
+      "file": "anime-train.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 53198,
+      "sha256": "f4a01eb7ac4edc59283b11edb3355ca632f6fc2801dfce871290222114f261c6"
+    },
+    {
+      "file": "botanical.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65526,
+      "sha256": "655a3c4c57da36dde30ac1bfe240e3ee7e55e23ad10193b58836c2b79c64724c"
+    },
+    {
+      "file": "cinema.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 49214,
+      "sha256": "4d7981db839ce1ed20dc3fa18fab7b933d9753354ad73474f8d7edd288461a9b"
+    },
+    {
+      "file": "desert.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16040,
+      "sha256": "8651fb4dec0272e08e5bf08f4e00da451e8b170041b3230f20c03292d2f44582"
+    },
+    {
+      "file": "library.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 38608,
+      "sha256": "0c2916da5aece34f08c6f8491e2237bf8f627e8bafaede229ba57efc05260f64"
+    },
+    {
+      "file": "manga-sun.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 56698,
+      "sha256": "592c976f364abf3693165284252eab4573d682628429f533ac180f32885057a1"
+    }
+  ]
+}

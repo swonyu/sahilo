@@ -1,0 +1,39 @@
+// Streamio additions, 2026. GPL-2.0; see frontend/LICENSE.md.
+.public-reading {
+    border: 1px solid #726386;
+    border-radius: 18px;
+    padding: 22px;
+    background: #211c2b;
+    color: #f7f1ff;
+    p { line-height: 1.55; margin: 10px 0; }
+    a { color: #ddc9ff; text-decoration: underline; text-underline-offset: 3px; }
+    button { min-height: 44px; flex-shrink: 0; }
+    :is(button, input, select, a):focus-visible { outline: 3px solid #f8c986; outline-offset: 3px; }
+}
+.heading { h3 { margin-top: 6px; } }
+.eyebrow { color: #dbc7f8; font-size: 13px; letter-spacing: .04em; }
+.search {
+    display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin: 18px 0 10px;
+    label { display: grid; gap: 7px; font-size: 14px; }
+    label:first-child { flex: 1 1 210px; }
+    input, select { box-sizing: border-box; width: 100%; min-height: 44px; border: 1px solid #887699; background: #16121e; color: #fff; border-radius: 9px; padding: 9px 11px; font: inherit; }
+    input::placeholder { color: #b8acbf; }
+    button { background: #e1c7ff; color: #251333; }
+}
+.note { color: #c6bacf; font-size: 13px; }
+.illustration { flex-shrink: 0; border-radius: 8px; object-fit: cover; }
+.record { flex: 1; }
+.results, .edition {
+    ul { list-style: none; padding: 0; margin: 10px 0 0; }
+    li { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-top: 1px solid #514459; padding: 15px 0; }
+    li > div { min-width: 0; display: grid; gap: 6px; }
+    strong { overflow-wrap: anywhere; line-height: 1.4; }
+    small, li span { color: #c6bacf; line-height: 1.5; }
+}
+.edition { margin-top: 20px; border-top: 2px solid #9274b1; padding-top: 10px; h4 { font-size: 18px; } }
+@media (max-width: 550px) {
+    .public-reading { padding: 16px; }
+    .results li, .edition li { align-items: start; flex-wrap: wrap; gap: 10px; }
+    .results li > button, .edition li > button { margin-left: auto; }
+    .search > button { width: 100%; }
+}

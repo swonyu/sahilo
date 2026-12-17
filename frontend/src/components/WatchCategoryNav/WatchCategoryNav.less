@@ -1,0 +1,94 @@
+// Streamio viewing category additions, 2026. GPL-2.0; see frontend/LICENSE.md.
+.categories {
+    display: flex;
+    flex: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.8rem 0;
+    color: var(--primary-foreground-color);
+}
+.label {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-foreground-color);
+    opacity: 0.7;
+}
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+}
+.category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-width: 7rem;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--primary-foreground-color);
+    text-decoration: none;
+    white-space: nowrap;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-foreground-color);
+        outline-offset: 3px;
+    }
+
+    &.active {
+        border-color: var(--primary-accent-color);
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+.arrow {
+    flex: none;
+    opacity: 0.65;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+@media (max-width: 480px) {
+    .categories { gap: 0.5rem; }
+    .label { width: 100%; }
+    .links { flex: 1; }
+    .category {
+        flex: 1 1 auto;
+        min-width: max-content;
+        gap: 0.7rem;
+        padding: 0.65rem 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category { transition: none; }
+}
+
+// Keep category names intact; wrap whole controls when enlarged text needs more room.
+@media (max-width: 640px) {
+    .categories.compact {
+        .label { display: none; }
+        .links { flex: 1; flex-wrap: wrap; }
+        .category {
+            flex: 1 1 auto;
+            min-width: max-content;
+            gap: 0.3rem;
+            padding-inline: 0.65rem;
+        }
+    }
+}

@@ -1,0 +1,42 @@
+// Streamio additions, 2026. GPL-2.0; see frontend/LICENSE.md.
+.surprise-me {
+    margin: 0.25rem 0 0.5rem;
+    color: #f5f4f8;
+
+    // Single top control, centered on the same axis as the hero copy.
+    .actions { display: flex; justify-content: center; }
+    button {
+        min-height: 44px;
+        padding: 0.65rem 1.25rem;
+        border: 1px solid #ec6574;
+        border-radius: 999px;
+        background: #b8273b;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+    }
+    button:disabled { opacity: 0.55; cursor: default; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .suggestion {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        max-width: 32rem;
+        margin: 0.75rem auto 0;
+        padding: 1rem;
+        border: 1px solid #35313c;
+        border-radius: 0.9rem;
+        background: #19171f;
+    }
+    .suggestion img { width: 4rem; flex-shrink: 0; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 0.4rem; }
+    .illustrated-cover { display: block; width: 4rem; flex: 0 0 4rem; aspect-ratio: 2 / 3; border-radius: 0.4rem; }
+    .suggestion > div { min-width: 0; }
+    .suggestion h3 { margin: 0; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .suggestion p { margin: 0.35rem 0 0; color: #bcb8c4; font-size: 0.85rem; line-height: 1.5; }
+    .details-link { display: inline-flex; align-items: center; min-height: 44px; color: #ffb3ac; font-weight: 600; text-underline-offset: 0.2em; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (hover: hover) { button:hover:not(:disabled) { background: #ce3045; } }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+}

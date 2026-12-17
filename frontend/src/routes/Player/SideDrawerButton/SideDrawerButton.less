@@ -1,0 +1,21 @@
+// Copyright (C) 2017-2024 Smart code 203358507
+
+.side-drawer-button {
+    &[hidden] { display: none; }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--player-control-size, max(3.25rem, 44px));
+    height: var(--player-control-size, max(3.25rem, 44px));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.9rem;
+    background: rgba(12, 16, 23, 0.9);
+    color: #f5f7fa;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 140ms ease;
+    .icon { width: var(--player-control-icon-size, 1.65rem); height: var(--player-control-icon-size, 1.65rem); }
+    &:hover { background: #262d39; }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 5px #10141c; }
+}
+@media (prefers-reduced-motion: reduce) { .side-drawer-button { transition: none; } }

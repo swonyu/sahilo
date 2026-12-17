@@ -1,0 +1,18 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const {COOKIE,cookieStore,planPrompt,canPresent,claimPrompt,dismissSession,isComplete}=require('../src/App/NeonWinnerAnnouncement/neonSessionPrompt');
+const memory=()=>({value:'',read(){return this.value},write(v){this.value=v;return true}});
+test('random gate makes one session-wide decision',()=>{const s=memory();assert.equal(planPrompt(s,'a',0,()=>.8),null);assert.equal(s.read(),'skipped');assert.equal(planPrompt(s,'b',0,()=>0),null);});
+test('eligible session schedules between30 and90 seconds',()=>{const s=memory();let r=[.1,.5];const p=planPrompt(s,'a',100,()=>r.shift());assert.equal(p.deadline,60100);assert.equal(s.read(),'planned:a');});
+test('other tab and remount cannot schedule a second prompt',()=>{const s=memory();const p=planPrompt(s,'a',0,()=>0);assert.ok(p);assert.equal(planPrompt(s,'b',0,()=>0),null);});
+test('popup waits for delay, visible safe state and valid round',()=>{const s=memory(),p=planPrompt(s,'a',0,()=>0);const state={now:30000,visible:true,safe:true,hasRound:true,session:s.read()};assert.equal(canPresent(p,state),true);for(const field of ['visible','safe','hasRound'])assert.equal(canPresent(p,{...state,[field]:false}),false);assert.equal(canPresent(p,{...state,now:29999}),false);});
+test('unknown or stale data never triggers an error popup',()=>{const s=memory(),p=planPrompt(s,'a',0,()=>0);assert.equal(canPresent(p,{now:90000,visible:true,safe:true,hasRound:false,session:s.read()}),false);});
+test('serialized claims permit only one tab to display',()=>{const s=memory(),p=planPrompt(s,'a',0,()=>0);assert.equal(claimPrompt(s,p),true);assert.equal(claimPrompt(s,p),false);assert.equal(s.read(),'shown');});
+test('dismissal survives remount reload and another tab',()=>{const s=memory(),p=planPrompt(s,'a',0,()=>0);claimPrompt(s,p);dismissSession(s);assert.equal(planPrompt(s,'b',90000,()=>0),null);assert.equal(claimPrompt(s,p),false);assert.ok(isComplete(s.read()));});
+test('new browser session can choose independently',()=>{const old=memory();dismissSession(old);const fresh=memory();assert.ok(planPrompt(fresh,'fresh',0,()=>0));});
+test('cookie is a host-only non-sensitive session preference',()=>{let raw='',assigned='';const doc={get cookie(){return raw},set cookie(v){assigned=v;raw=v.split(';')[0]}};const s=cookieStore(doc,true);assert.equal(s.write('dismissed'),true);assert.equal(s.read(),'dismissed');assert.ok(assigned.startsWith(COOKIE+'='));assert.match(assigned,/SameSite=Strict/);assert.match(assigned,/Secure/);assert.doesNotMatch(assigned,/Max-Age|Expires|Domain|account|password|token/i);});
+test('blocked cookies fail quiet rather than repeat',()=>{const s=cookieStore({get cookie(){return ''},set cookie(v){}},true);assert.equal(planPrompt(s,'a',0,()=>0),null);});
+test('invalid random values and overwritten claims fail quiet',()=>{const s=memory();assert.equal(planPrompt(s,'a',0,()=>NaN),null);const p=planPrompt(s,'a',0,()=>0);s.write('dismissed');assert.equal(claimPrompt(s,p),false);});
+
+const {claimAnnouncement}=require('../src/App/NeonWinnerAnnouncement/neonSessionPrompt');
+test('winner and nominees share one session gate',()=>{const s=memory(),p=planPrompt(s,'a',0,()=>0);assert.equal(claimAnnouncement(s),true);assert.equal(claimPrompt(s,p),false);assert.equal(claimAnnouncement(s),false);dismissSession(s);assert.equal(claimAnnouncement(s),false);});
+test('already dismissed winner prevents later nominees',()=>{const s=memory();assert.equal(claimAnnouncement(s),true);dismissSession(s);assert.equal(planPrompt(s,'later',0,()=>0),null);});

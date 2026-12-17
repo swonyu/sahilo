@@ -1,0 +1,15 @@
+{
+    "pg-35": {
+        "title": "The Time Machine",
+        "screen": [
+            { "type": "movie", "id": "tt0054387", "label": "The Time Machine · Film, 1960", "credit": "https://www.bfi.org.uk/lists/hg-wells-10-essential-film-adaptations" }
+        ]
+    },
+    "pg-36": {
+        "title": "The War of the Worlds",
+        "screen": [
+            { "type": "movie", "id": "tt0046534", "label": "The War of the Worlds · Film, 1953", "credit": "https://www.paramountmovies.com/movies/the-war-of-the-worlds-1953" },
+            { "type": "series", "id": "tt8001226", "label": "The War of the Worlds · BBC miniseries, 2019", "credit": "https://www.youtube.com/watch?v=r-yas0yPbLU" }
+        ]
+    }
+}

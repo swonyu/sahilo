@@ -1,0 +1,36 @@
+.notice {
+    position: fixed;
+    z-index: 9500;
+    left: 20px;
+    right: 20px;
+    bottom: calc(12px + var(--safe-area-inset-bottom, 0px));
+    margin-inline: auto;
+    width: min(640px, calc(100% - 40px));
+    // One scrolling surface must fit a 44px action and its focus outline.
+    max-height: max(64px, min(280px, calc(var(--small-viewport-height, 100svh) * 0.25)));
+    overflow: auto;
+    scroll-padding-block: 6px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    padding: 18px;
+    color: #f5f5f7;
+    background: #24202a;
+    border: 1px solid #8b6877;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px #0008;
+    font-size: 14px;
+    line-height: 1.5;
+    // Only the details scroll; dismissal keeps its own sticky grid cell.
+    > div { min-width: 0; overflow: visible; }
+    h2 { margin: 0 0 8px; font-size: 17px; overflow-wrap: anywhere; }
+    p { margin: 0 0 8px; }
+    a { display: inline-flex; align-items: center; min-height: 44px; color: #ffb0a9; text-decoration: underline; }
+    button { position: sticky; top: 0; white-space: nowrap; min-height: 44px; padding: 8px 12px; color: inherit; border: 1px solid #8b6877; border-radius: 8px; background: #302834; cursor: pointer; font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #ffb0a9; outline-offset: 3px; }
+}
+
+:global(#app):has(.notice) {
+    padding-bottom: calc(var(--recovery-notice-height, 0px) + 24px + var(--safe-area-inset-bottom, 0px));
+}

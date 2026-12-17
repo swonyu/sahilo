@@ -1,0 +1,79 @@
+.releases {
+    height: 100%; min-width: 0; overflow: auto; padding: 0.25rem 1.5rem 2rem; color: #f5f1f6;
+    * { box-sizing: border-box; }
+    h2, h3, h4, p { margin: 0; }
+    p { line-height: 1.6; }
+    button, input, select { font: inherit; }
+    button, input, select { min-height: 44px; border: 1px solid #615160; border-radius: 0.65rem; padding: 0.6rem 0.8rem; color: #f9f4f8; background: #211c26; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: default; }
+    a { color: #ffb7ae; text-underline-offset: 0.2em; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #ffd1b0; outline-offset: 3px; }
+    .intro { margin-bottom: 1.2rem; }
+    .intro p:first-child { font-size: 1rem; color: #dcd1df; }
+    .intro p:last-child { font-size: 0.85rem; color: #c9ac98; margin-top: 0.35rem; }
+    .controls { display: flex; align-items: end; flex-wrap: wrap; gap: 0.8rem; padding: 1rem; border: 1px solid #403441; border-radius: 1rem; background: #17141d; }
+    .controls label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; color: #d4c6d8; min-width: 0; }
+    .controls select, .controls input { max-width: 100%; }
+    .month-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 0.5rem; }
+    .month-controls button { font-size: 0.8rem; }
+    .status { color: #ddc3ab; font-size: 0.9rem; margin: 0.8rem 0; }
+    .layout { display: grid; grid-template-columns: minmax(19rem, 0.9fr) minmax(21rem, 1.25fr); gap: 1.3rem; align-items: start; }
+    .month-panel { border: 1px solid #423447; background: linear-gradient(145deg, #241c2a, #16131d); border-radius: 1rem; padding: 1rem; }
+    .month-panel h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .window-help { color: #bfb1c5; font-size: 0.76rem; margin: 0.6rem 0; }
+    .weekdays, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; }
+    .weekdays { margin: 1rem 0 0.6rem; font-size: 0.7rem; color: #bbaabe; text-align: center; }
+    .day { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; min-width: 0; padding: 0.25rem; border-color: transparent; background: #15121b; font-size: 0.9rem; }
+    .day[data-covered='true'] { background: #302435; border-color: #514057; }
+    .day[aria-pressed='true'] { border-color: #ffb4a7; background: #6d3042; color: #fff; }
+    .today > span:first-child { text-decoration: underline; text-underline-offset: 0.25em; font-weight: 800; }
+    .markers { display: flex; min-height: 0.5rem; gap: 0.2rem; margin-top: 0.35rem; }
+    i[data-kind] { display: inline-block; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: #e5bb8a; }
+    i[data-kind='anime'] { background: #bc9cfa; }
+    i[data-kind='episode'] { background: #86d9c8; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.75rem; margin: 1rem 0; color: #d5c6d9; }
+    .legend > span { display: flex; align-items: center; gap: 0.4rem; }
+    .event-panel { min-width: 0; }
+    .list-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin: 0.2rem 0 0.7rem; }
+    .list-heading h2 { font-size: 1.25rem; }
+    .list-heading > span { color: #beadbd; font-size: 0.75rem; }
+    .time-note { color: #c1b2c7; font-size: 0.78rem; margin-bottom: 1rem; }
+    .date-group { margin-bottom: 1.4rem; }
+    .date-group > h3 { padding-inline-start: 0.65rem; border-inline-start: 3px solid #ca927f; font-size: 0.95rem; margin-bottom: 0.65rem; }
+    .event { border: 1px solid #433747; border-inline-start: 3px solid #d8ad7e; border-radius: 0.75rem; padding: 1rem; margin-top: 0.6rem; background: #1b1621; }
+    .event[data-kind='anime'] { border-inline-start-color: #bc9cfa; }
+    .event[data-kind='episode'] { border-inline-start-color: #86d9c8; }
+    .event-top { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; color: #b9aabb; font-size: 0.72rem; }
+    .kind { display: inline-flex; padding: 0.2rem 0.5rem; border-radius: 0.4rem; background: #342b31; color: #efcca5; font-weight: 700; }
+    .kind[data-kind='anime'] { color: #d3b7ff; background: #2d2340; }
+    .kind[data-kind='episode'] { color: #9be7d8; background: #1c3632; }
+    .event h4 { margin: 0.7rem 0 0.4rem; font-size: 1.1rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .event p { color: #c9bdce; font-size: 0.83rem; margin-top: 0.3rem; overflow-wrap: anywhere; }
+    .event .when { color: #ece0e5; }
+    .event .market { color: #bdabbd; font-size: 0.75rem; }
+    .event-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 0.5rem; font-size: 0.8rem; }
+    .event-links a { display: inline-flex; min-height: 44px; align-items: center; }
+    .empty { padding: 1.5rem; border: 1px dashed #584459; border-radius: 0.75rem; color: #c5b3ca; }
+    .freshness { margin: 0 0 0.8rem; color: #cbbcd0; font-size: 0.8rem; line-height: 1.6; overflow-wrap: anywhere; }
+    /* Date and freshness states always carry text; border style and weight are secondary cues, never color alone. */
+    .date-status { display: inline-block; margin-inline-start: 0.4rem; padding: 0.1rem 0.5rem; border: 1px solid #6b5a6e; border-radius: 0.4rem; background: #251f2a; color: #d9cadd; font-size: 0.72rem; font-weight: 600; vertical-align: middle; }
+    .date-status[data-date-status='today'] { border: 2px solid #86d9c8; background: #1c3632; color: #c6f4ea; font-weight: 800; }
+    .date-status[data-date-status='upcoming'] { border-style: dashed; color: #f0dcc5; }
+    .date-status[data-date-status='past'] { border-style: dotted; color: #b7a8bb; }
+    .event[data-stale='true'] { border-style: dashed; border-inline-start-style: solid; }
+    .event .stale-flag { display: inline-block; padding: 0.15rem 0.5rem; border: 1px dashed #d9a066; border-radius: 0.4rem; background: #2f241f; color: #f3c8a5; font-size: 0.75rem; }
+    .event .market[data-scope='global'] { color: #f0d4b8; }
+    .show-more { margin-bottom: 1rem; width: 100%; }
+    .sources { margin: 0.65rem 0 1rem; border: 1px solid #413445; border-radius: 0.75rem; padding: 0 0.75rem; }
+    .sources summary { min-height: 44px; padding: 0.7rem 0; font-size: 0.85rem; cursor: pointer; line-height: 1.5; }
+    .coverage-window { margin-inline-start: 0.65rem; color: #c4b2ca; font-size: 0.8rem; }
+    .sources p { color: #bcaec3; font-size: 0.8rem; margin: 0.35rem 0; }
+    .sources ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; list-style: none; }
+    .sources li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.8rem; }
+    .sources a { display: inline-flex; align-items: center; min-height: 44px; }
+    [data-status] { border-radius: 0.4rem; padding: 0.25rem 0.5rem; background: #29352e; color: #bcdec7; font-size: 0.7rem; }
+    [data-status='partial'], [data-status='unavailable'] { background: #3a2b24; color: #f3c8a5; }
+    @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .month-panel { max-width: 40rem; width: 100%; } }
+    @media (max-width: 600px) { padding: 0.25rem 0.65rem 1.5rem; .controls { padding: 0.75rem; } .month-controls { display: grid; grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr); width: 100%; } .month-controls label { grid-column: 1 / -1; min-width: 0; } .month-controls input { width: 100%; min-width: 0; } .month-controls button { min-width: 44px; overflow-wrap: anywhere; } .month-controls > button:last-child { grid-column: 1 / -1; } .month-panel { padding: 0.7rem; } .weekdays, .days { gap: 0.15rem; } .event { padding: 0.85rem; } }
+}

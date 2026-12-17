@@ -1,0 +1,199 @@
+// Copyright (C) 2017-2023 Smart code 203358507
+
+// Shared card tokens. AddonPlaceholder.less mirrors this geometry so loading
+// and loaded states share their edge, logo and action-row styling.
+@card-muted: var(--workspace-muted-color);
+@card-coral: var(--primary-accent-color);
+@card-hairline: var(--workspace-border-color);
+@touch-target: ~'max(2.75rem, 44px)';
+
+// The card is self-contained: it lays itself out from its own width (logo and
+// text on top, actions underneath) so it behaves the same in a one-column phone
+// list and in a multi-column desktop grid without viewport breakpoints.
+.addon-container {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    min-width: 0;
+    padding: 1.1rem;
+    border: 1px solid @card-hairline;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.035);
+    overflow: visible;
+
+    &:focus-within {
+        border-color: var(--primary-accent-color);
+    }
+
+    button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid @card-coral;
+            outline-offset: 3px;
+        }
+    }
+
+    .logo-container {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 0.75rem;
+        background: rgba(255, 255, 255, 0.06);
+
+        .logo, .icon {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0.5rem;
+            object-fit: contain;
+        }
+
+        .icon { color: #ff8f86; }
+    }
+
+    .info-container {
+        min-width: 0;
+        overflow: visible;
+        overflow-wrap: anywhere;
+
+        // The name is the details link; the row is the 44px target.
+        .name-container {
+            display: block;
+            width: 100%;
+            min-height: @touch-target;
+            padding: 0.5rem 0;
+            text-align: start;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+            &:hover { color: @card-coral; }
+        }
+
+        .version-container, .types-container {
+            display: inline;
+            font-size: 0.85rem;
+            color: @card-muted;
+            line-height: 1.6;
+        }
+
+        .version-container { margin-inline-end: 0.65rem; }
+        .types-container { text-transform: capitalize; }
+
+        .capabilities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.65rem 0 0;
+            padding: 0;
+            list-style: none;
+            overflow: visible;
+
+            li {
+                padding: 0.2rem 0.6rem;
+                border: 1px solid rgba(255, 170, 161, 0.22);
+                border-radius: 999px;
+                color: #ffb7af;
+                font-size: 0.8rem;
+                line-height: 1.4;
+                background: rgba(255, 143, 134, 0.07);
+            }
+        }
+
+        .description-block { overflow: visible; }
+
+        .description-container {
+            margin: 0.7rem 0 0;
+            color: @card-muted;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .description-collapsed {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+        }
+
+        .description-toggle {
+            display: block;
+            min-height: @touch-target;
+            padding: 0.25rem 0;
+            color: @card-coral;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+    }
+
+    // Action row: pill controls that match the toolbar above the list. The
+    // primary action stays at the start edge and Share sits at the end edge.
+    .buttons-container {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: visible;
+
+        .action-buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            overflow: visible;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: @touch-target;
+            min-height: @touch-target;
+            padding: 0.55rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+            &:hover { background: rgba(255, 255, 255, 0.08); }
+            .icon { flex: none; width: 1.2rem; height: 1.2rem; }
+            .label { overflow: visible; }
+        }
+
+        .install-button-container {
+            border-color: transparent;
+            background: var(--primary-accent-color);
+            color: var(--on-accent-color);
+            &:hover { background: var(--primary-accent-hover-color); }
+        }
+
+        // Icon-only control: a circle, not a wide pill.
+        .configure-button-container { flex: none; padding-inline: 0.55rem; }
+        .uninstall-button-container { color: #dedee7; }
+        .share-button-container {
+            margin-inline-start: auto;
+            padding-inline: 0.8rem;
+            border-color: transparent;
+            color: @card-muted;
+        }
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .addon-container {
+        gap: 0.85rem;
+        padding: 0.9rem;
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packageName": "@stremio/libass-wasm",
+  "packageVersion": "4.2.7-streamio.1",
+  "source": {
+    "repository": "https://github.com/Stremio/JavascriptSubtitlesOctopus.git",
+    "jsoCommit": "365fe89113098e0e028acb54f86b4def946da460",
+    "libassCommit": "e46aedea0a0d17da4c4ef49d84b94a7994664ab5",
+    "libassVersion": "0.17.3",
+    "libassFixCommit": "f2ef59755292bc4bb950ef22710e18a5487c399d",
+    "patchSha256": "db8bb8c37561db5d92a48c6a879b913c5517352c0533fa3f0a21d33ae2e61d9b",
+    "originalSourceGitBlob": "d7f143d1210656c07b3ff89dfd16804b191730c9",
+    "patchedSourceGitBlob": "4a4a58b99ace18ad2e0a0b6607dc8fbb2232981b",
+    "submodules": {
+      "lib/brotli": "e61745a6b7add50d380cfd7d3883dd6c62fc2c71",
+      "lib/expat": "654d2de0da85662fcc7644a7acd7c2dd2cfb21f0",
+      "lib/fontconfig": "7861a719616b4b132b9cac089c6c64f47832edb1",
+      "lib/freetype": "e8ebfe988b5f57bfb9a3ecb13c70d9791bce9ecf",
+      "lib/fribidi": "bca04dc3cd3af85a9d9220c430737333634d622a",
+      "lib/harfbuzz": "970321db7bddbe8c579b73751fc655a924ea3ce6",
+      "lib/libass": "e46aedea0a0d17da4c4ef49d84b94a7994664ab5"
+    }
+  },
+  "baseImage": "emscripten/emsdk@sha256:3a5cec571c533e448f1d2bcba9757382f9122771e74394106c4acd6235b026f5",
+  "originalInstalledAssets": {
+    "subtitles-octopus-worker.wasm": {
+      "sha256": "a05c60de37dd4cca94b3b97d73f25f6858c58fab90a5f528983a32069669c23f",
+      "bytes": 2280983
+    },
+    "subtitles-octopus-worker-legacy.js": {
+      "sha256": "da79ab8478eaacf5bf926114ad91006e3ce2f5ee9656044a1a9da91bcfb16723",
+      "bytes": 4811487
+    },
+    "subtitles-octopus-worker.js": {
+      "sha256": "da977885d6494a17a5bf66b199195f2140a432155baffa0cb72fe5eeb6762267"
+    },
+    "subtitles-octopus-assets.js": {
+      "sha256": "8a6cebd3de9e36775224b04efb68d3c76a7c15c1263098965b237382be32fb7b"
+    },
+    "subtitles-octopus.js": {
+      "sha256": "9fb8d892ef019b649dd6e662719f5238ac6586869f5089261f835afb0f326ef1"
+    }
+  }
+}

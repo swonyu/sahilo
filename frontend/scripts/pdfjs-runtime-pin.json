@@ -1,0 +1,12 @@
+{
+    "package": "pdfjs-dist",
+    "version": "6.5.438",
+    "license": "Apache-2.0",
+    "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+    "integrity": "sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==",
+    "fileCount": 203,
+    "manifestSha256": "b4a1150d47caaffc4915fb2df515905c57ae9324eb494a829ccb50c4afccdbcb",
+    "upstreamManifestSha256": "799f1db0496628313015cb9f97a8ef0e61b2a3ac7dc68de68d59cd5f292ee05b",
+    "patchFile": "pdfjs-runtime-patch.json",
+    "patchSha256": "08d047b600d5e8623adc26b9dcbe33768aba3701932d75a3b0ca39a1e03f05b5"
+}

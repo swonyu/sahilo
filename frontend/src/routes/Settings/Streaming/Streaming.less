@@ -1,0 +1,79 @@
+// Copyright (C) 2017-2026 Smart code 203358507
+
+.cache-location-control {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+
+    .cache-location-error {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--primary-foreground-color);
+    }
+}
+
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.25rem;
+
+    .icon {
+        flex: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-top: 0.05rem;
+        color: var(--primary-foreground-color);
+        opacity: 0.6;
+    }
+
+    .text {
+        flex: 1;
+        min-width: 0;
+
+        .title {
+            line-height: 1.4;
+            color: var(--primary-foreground-color);
+        }
+
+        .description {
+            margin-top: 0.15rem;
+            font-size: 0.875rem;
+            line-height: 1.45;
+            color: var(--primary-foreground-color);
+            opacity: 0.6;
+        }
+    }
+}
+
+// Streamio: browser-playback explanation with the server address collapsed.
+.browser-connection {
+    width: 100%;
+
+    p {
+        margin: 0 0 1rem;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--workspace-muted-color, var(--primary-foreground-color));
+    }
+
+    details {
+        width: 100%;
+    }
+
+    summary {
+        display: list-item;
+        min-height: 44px;
+        padding: 0.8rem 0;
+        cursor: pointer;
+        font-weight: 600;
+        color: #ffb0a9;
+
+        &:focus-visible {
+            outline: 2px solid #ffb0a9;
+            outline-offset: 3px;
+        }
+    }
+}

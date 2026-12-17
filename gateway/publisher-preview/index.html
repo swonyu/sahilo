@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Books preview</title>
+  <link rel="stylesheet" href="/publisher-preview/style.css">
+  <script src="/publisher-preview/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Publisher preview</p>
+      <h1>Google Books</h1>
+      <p class="intro">Preview pages supplied by Google Books. Available pages can vary by location.</p>
+    </header>
+    <p id="status" role="status" aria-live="polite">Loading preview…</p>
+    <button id="retry" type="button" hidden>Try again</button>
+    <section id="viewerCanvas" aria-label="Google Books preview" hidden></section>
+    <footer>
+      <a id="googleBooksLink" aria-label="Google Preview" rel="noopener noreferrer" target="_blank" hidden><img src="/publisher-preview/preview-button.svg" width="88" height="31" alt="Google Preview"></a>
+      <span>Content and page access are provided by Google Books.</span>
+    </footer>
+  </main>
+</body>
+</html>

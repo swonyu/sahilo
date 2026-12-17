@@ -1,0 +1,37 @@
+{
+  "font": "Noto Sans Arabic Regular",
+  "version": "2.013",
+  "file": "NotoSansArabic-Regular-2.013.ttf",
+  "bytes": 271652,
+  "sha256": "7ed3fe069312aceac454f17cf613a30f95271d6ed7ce58005ed4d016bd3823d7",
+  "unmodifiedUpstreamBytes": true,
+  "releaseUrl": "https://github.com/notofonts/arabic/releases/tag/NotoSansArabic-v2.013",
+  "releaseTag": "NotoSansArabic-v2.013",
+  "archiveUrl": "https://github.com/notofonts/arabic/releases/download/NotoSansArabic-v2.013/NotoSansArabic-v2.013.zip",
+  "archiveBytes": 18777381,
+  "archiveSha256": "1301aceaea84c501cf2e6dcfb3182e2328c8eae5725817fcb239672bda7154f1",
+  "archiveMember": "NotoSansArabic/full/ttf/NotoSansArabic-Regular.ttf",
+  "license": {
+    "name": "SIL Open Font License 1.1",
+    "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)",
+    "file": "NotoSansArabic-2.013-OFL.txt",
+    "archiveMember": "OFL.txt",
+    "bytes": 4382,
+    "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af"
+  },
+  "purpose": "Additional product font for styled ASS subtitles; retain embedded Liberation Sans and provider fonts. No global interface font change.",
+  "coverageVerification": {
+    "sample": "اختبار الترجمة",
+    "lettersCovered": 9,
+    "lettersTotal": 9,
+    "printableAsciiCovered": 95,
+    "printableAsciiTotal": 95,
+    "layoutTables": [
+      "GDEF",
+      "GPOS",
+      "GSUB"
+    ],
+    "limit": "Cmap and table coverage do not prove shaping, glyph selection or native rendered readability."
+  },
+  "qualificationReceiptSha256": "1b24cd92be7c168337a67bf4ba1462f07a24bf631850ed164f5ec2f7b3a6e125"
+}

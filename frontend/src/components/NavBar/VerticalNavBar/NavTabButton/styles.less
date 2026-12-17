@@ -1,0 +1,212 @@
+// Copyright (C) 2017-2024 Smart code 203358507
+
+@import (reference) '~@stremio/stremio-colors/less/stremio-colors.less';
+@import (reference) '~stremio/common/screen-sizes.less';
+
+.nav-tab-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+
+    @media (pointer: fine) {
+        &:hover {
+            background-color: var(--overlay-color);
+
+            .label {
+                opacity: 0.6;
+            }
+
+            &:global(.selected) {
+                .label {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    &:global(.selected) {
+        .icon {
+            opacity: 1;
+        }
+
+        .icon, .label {
+            color: var(--primary-accent-color);
+        }
+    }
+
+    .icon, .logo {
+        flex: none;
+        width: 2.2rem;
+        height: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .icon {
+        opacity: 0.35;
+    }
+
+    .label {
+        flex: none;
+        position: relative;
+        max-width: 100%;
+        max-height: 2.4em;
+        padding: 0 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.01rem;
+        text-align: center;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        opacity: 0;
+    }
+
+    .description {
+        flex: none;
+        max-width: 100%;
+        color: #e0e0e8;
+        font-size: 0.68rem;
+        font-weight: 450;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: normal;
+        opacity: 0.82;
+    }
+}
+
+@media only screen and (max-width: @minimum) {
+    .nav-tab-button-container {
+        .label {
+            opacity: 0.6;
+        }
+
+        &:global(.selected) {
+            .label {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@media (pointer: coarse) {
+    .nav-tab-button-container {
+        transition: scale 100ms ease-out;
+
+        &:active {
+            scale: 0.9;
+        }
+    }
+}
+
+// Streamio Atlas: labelled rail tabs with an ember indicator
+.nav-tab-button-container {
+    position: relative;
+    gap: 0.35rem;
+    border-radius: 1rem;
+    transition: background-color 150ms ease;
+
+    .icon, .logo {
+        width: 1.6rem;
+        height: 1.6rem;
+        margin-bottom: 0;
+    }
+
+    .icon {
+        opacity: 0.55;
+        color: var(--primary-foreground-color);
+    }
+
+    .label {
+        opacity: 0.55;
+        padding: 0 0.2rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    @media (pointer: fine) {
+        &:hover {
+            .icon, .label {
+                opacity: 0.95;
+            }
+        }
+    }
+
+    &:global(.selected) {
+        background-color: var(--workspace-selection-color);
+
+        .icon, .label {
+            opacity: 1;
+            color: var(--primary-accent-color);
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 24%;
+            bottom: 24%;
+            inset-inline-start: 0;
+            width: 3px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, var(--primary-accent-hover-color), var(--primary-accent-color));
+        }
+    }
+}
+
+@media only screen and (max-width: @minimum) {
+    .nav-tab-button-container {
+        .description {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        &:global(.selected) {
+            background-color: transparent;
+
+            &::before {
+                top: auto;
+                bottom: 0.35rem;
+                inset-inline-start: 32%;
+                inset-inline-end: 32%;
+                width: auto;
+                height: 3px;
+            }
+        }
+    }
+}
+
+// Cycle 1: readable rail labels and keyboard focus.
+.nav-tab-button-container {
+    .label { font-size: 0.78rem; opacity: 0.9; }
+    .icon { opacity: 0.8; }
+    &:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+}
+
+// Reserve space for two-line rail descriptions above the phone breakpoint.
+@media only screen and (min-width: (@minimum + 1px)) {
+    a.nav-tab-button-container.described {
+        min-height: 5.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-tab-button-container { transition: none; &:active { scale: 1; } }
+}
+
+// Keep every destination legible without relying on hover.
+.nav-tab-button-container {
+    min-width: 44px; min-height: 44px;
+    .label { font-size: 0.75rem; opacity: 0.84; letter-spacing: 0; }
+    .icon { opacity: 0.78; }
+    &:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: -3px; }
+    @media (prefers-reduced-motion: reduce) { transition: none; &:active { scale: 1; } }
+}

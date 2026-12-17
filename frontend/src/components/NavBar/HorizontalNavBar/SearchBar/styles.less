@@ -1,0 +1,157 @@
+// Copyright (C) 2017-2023 Smart code 203358507
+
+@import (reference) '~@stremio/stremio-colors/less/stremio-colors.less';
+@import (reference) '~stremio/common/screen-sizes.less';
+
+.search-bar-container {
+    --search-bar-size: 3.25rem;
+    display: flex;
+    flex-direction: row;
+    height: var(--search-bar-size);
+    border-radius: var(--search-bar-size);
+    background-color: var(--overlay-color);
+    position: relative;
+    overflow: visible;
+
+    .search-input {
+        flex: 1;
+        align-self: stretch;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 0 0.5rem 0 2rem;
+        font-weight: 500;
+        cursor: text;
+
+        &::placeholder, .placeholder-label {
+            max-height: 1.2em;
+            opacity: 1;
+            opacity: 0.6;
+        }
+    }
+
+    .submit-button-container {
+        flex: none;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: var(--search-bar-size);
+        padding: 0 1.5rem;
+
+        .icon {
+            flex: none;
+            width: 1.7rem;
+            height: 1.7rem;
+            opacity: 0.6;
+        }
+    }
+
+    .menu-container {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: auto;
+        max-height: max(0px, calc(var(--dynamic-viewport-height) - var(--horizontal-nav-bar-size) - var(--safe-area-inset-top) - var(--safe-area-inset-bottom) - var(--search-menu-bottom-inset, 0px) - 1rem));
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        z-index: 10;
+        padding: 1rem;
+        margin: 0 auto;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.5rem;
+        background-color: var(--modal-background-color);
+        border-radius: var(--border-radius);
+        
+        .item:focus-visible, .search-history-clear:focus-visible {
+            outline: 2px solid var(--primary-foreground-color);
+            outline-offset: -2px;
+        }
+
+        .label {
+            font-size: 0.9rem;
+            color: var(--primary-foreground-color);
+        }
+
+        .title {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            opacity: 0.8;
+            padding-bottom: 1rem;
+
+            .search-history-clear {
+                min-height: 44px;
+                min-width: 44px;
+                padding-inline: 0.25rem;
+                cursor: pointer;
+                color: var(--primary-foreground-color);
+                font-size: 0.9rem;
+
+                &:hover {
+                    opacity: 0.6;
+                }
+            }
+        }
+
+        .items {
+            flex: none;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+
+            .item {
+                flex: none;
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                width: 90%;
+                color: var(--primary-foreground-color);
+                text-align: left;
+                text-decoration: none;
+                padding: 0.5rem 1rem;
+                border-radius: var(--border-radius);
+                width: 100%;
+                cursor: pointer;
+                z-index: 10;
+
+                &:hover {
+                    background-color: var(--secondary-background-color);
+                }
+            }
+        }
+    }
+}
+
+// Let the positioned header bound suggestions when its input is squeezed.
+@media only screen and (max-width: @minimum) {
+    .search-bar-container {
+        position: static;
+
+        .search-input {
+            min-width: 0;
+            padding: 0 0.5rem;
+        }
+
+        .submit-button-container {
+            width: max(44px, 2.75rem);
+            min-width: 44px;
+            height: 100%;
+            min-height: 44px;
+            padding: 0;
+        }
+
+        .menu-container {
+            left: calc(var(--search-menu-left-inset, 0px) + 0.5rem);
+            right: 0.5rem;
+            width: auto;
+        }
+    }
+}

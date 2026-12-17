@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Manga · Sahilo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="embed.js"></script>
+    <script defer src="downloads.js"></script>
+    <script defer src="reader-position.js"></script>
+    <script defer src="reader-settings.js"></script>
+    <script defer src="reader-tools.js"></script>
+    <script defer src="webtoon.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to manga</a>
+    <header class="top">
+      <a class="brand" href="/">Sahilo<span>MANGA</span></a>
+      <nav aria-label="Workspace"><a href="/">Back to player</a><a href="/account">Account</a></nav>
+    </header>
+    <main id="main">
+      <div class="intro" id="intro">
+        <p class="eyebrow">MANGA · MANHWA · MANHUA</p>
+        <h1>Something good to read.</h1>
+        <p class="lede">Find a title. Save it for later. Make it your next read.</p>
+      </div>
+
+      <nav class="tabs" aria-label="Manga sections">
+        <a href="#/files" data-tab="files">Read now</a>
+        <a href="#/discover" data-tab="discover">Catalogue</a>
+        <a href="#/downloads" data-tab="downloads">Downloads</a>
+        <a href="#/library" data-tab="library">Library</a>
+        <a href="#/sources" data-tab="sources">Sources</a>
+        <a href="#/requests" data-tab="requests">Requests</a>
+      </nav>
+
+      <form class="search" id="search-form" role="search">
+        <div class="search-main">
+          <label class="visually-hidden" for="q">Search manga by any title</label>
+          <input id="q" name="q" type="search" maxlength="100" autocomplete="off" placeholder="Search a title, in any language…" />
+          <button class="button primary" type="submit">Search</button>
+        </div>
+        <details class="search-options" id="search-options">
+          <summary><span id="filter-label">Filters &amp; source</span><span class="options-hint">Make it your kind of read</span></summary>
+          <div class="options-content">
+            <div class="search-filters">
+              <label for="genre">Genre<select id="genre" name="genre"><option value="">All genres</option></select></label>
+              <label for="kind">Type<select id="kind" name="kind"></select></label>
+              <label for="sort">Sort<select id="sort" name="sort"></select></label>
+              <label for="publication-status">Status<select id="publication-status" name="status"></select></label>
+            </div>
+            <details class="source-settings">
+              <summary>Source &amp; saved preferences</summary>
+              <label class="source-label" for="source">Catalogue source<select id="source" name="source" aria-describedby="source-info"></select></label>
+              <div class="source-defaults">
+                <label class="check-label"><input type="checkbox" id="default-source" /> Start with this source</label>
+                <button class="button" type="button" id="save-defaults">Save preferences</button>
+                <button class="button" type="button" id="reset-defaults">Reset preferences</button>
+                <p class="muted">Saves your search and filters for this source.</p>
+              </div>
+              <p id="source-info" class="muted"></p>
+            </details>
+            <button class="button" type="button" id="clear-filters">Clear filters</button>
+            <button class="button primary" type="submit">Apply filters</button>
+          </div>
+        </details>
+      </form>
+      <p id="preferences-status" class="muted" role="status" aria-live="polite"></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <section id="view" tabindex="-1" aria-live="off"></section>
+
+      <footer class="rights">
+        <details>
+        <summary>Sources &amp; credits</summary>
+        <p>
+          Metadata and source covers by <a href="https://www.mangaupdates.com" target="_blank" rel="noopener noreferrer">MangaUpdates</a>.
+          Fallback edition covers by <a href="https://openlibrary.org/dev/docs/api/covers" target="_blank" rel="noopener noreferrer">Open Library</a>.
+          Cover and language may vary by edition. Some titles have no verified cover.
+          Read now offers licensed starter comics. Other titles need an authorized reading source.
+        </p>
+        </details>
+      </footer>
+    </main>
+    <template id="card">
+      <li class="card">
+        <a class="card-link">
+          <span class="cover"
+            ><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+          /></span>
+          <span class="card-title"></span>
+          <span class="card-meta"></span>
+        </a>
+      </li>
+    </template>
+  </body>
+</html>

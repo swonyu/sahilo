@@ -1,0 +1,609 @@
+[
+  {
+    "id": "classic-0",
+    "name": "Horizon 1",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 0
+    }
+  },
+  {
+    "id": "classic-1",
+    "name": "Horizon 2",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 1
+    }
+  },
+  {
+    "id": "classic-2",
+    "name": "Horizon 3",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 2
+    }
+  },
+  {
+    "id": "classic-3",
+    "name": "Horizon 4",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 3
+    }
+  },
+  {
+    "id": "classic-4",
+    "name": "Horizon 5",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 4
+    }
+  },
+  {
+    "id": "classic-5",
+    "name": "Horizon 6",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 5
+    }
+  },
+  {
+    "id": "classic-6",
+    "name": "Horizon 7",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 6
+    }
+  },
+  {
+    "id": "classic-7",
+    "name": "Horizon 8",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 7
+    }
+  },
+  {
+    "id": "classic-8",
+    "name": "Horizon 9",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 8
+    }
+  },
+  {
+    "id": "classic-9",
+    "name": "Horizon 10",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 9
+    }
+  },
+  {
+    "id": "classic-10",
+    "name": "Horizon 11",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 10
+    }
+  },
+  {
+    "id": "classic-11",
+    "name": "Horizon 12",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 11
+    }
+  },
+  {
+    "id": "classic-12",
+    "name": "Horizon 13",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 12
+    }
+  },
+  {
+    "id": "classic-13",
+    "name": "Horizon 14",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 13
+    }
+  },
+  {
+    "id": "classic-14",
+    "name": "Horizon 15",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 14
+    }
+  },
+  {
+    "id": "classic-15",
+    "name": "Horizon 16",
+    "category": "originals",
+    "collection": "Horizon",
+    "sprite": {
+      "set": "classic",
+      "index": 15
+    }
+  },
+  {
+    "id": "anime-0",
+    "name": "Sunrise 1",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 0
+    }
+  },
+  {
+    "id": "anime-1",
+    "name": "Sunrise 2",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 1
+    }
+  },
+  {
+    "id": "anime-2",
+    "name": "Sunrise 3",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 2
+    }
+  },
+  {
+    "id": "anime-3",
+    "name": "Sunrise 4",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 3
+    }
+  },
+  {
+    "id": "anime-4",
+    "name": "Sunrise 5",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 4
+    }
+  },
+  {
+    "id": "anime-5",
+    "name": "Sunrise 6",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 5
+    }
+  },
+  {
+    "id": "anime-6",
+    "name": "Sunrise 7",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 6
+    }
+  },
+  {
+    "id": "anime-7",
+    "name": "Sunrise 8",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 7
+    }
+  },
+  {
+    "id": "anime-8",
+    "name": "Sunrise 9",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 8
+    }
+  },
+  {
+    "id": "anime-9",
+    "name": "Sunrise 10",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 9
+    }
+  },
+  {
+    "id": "anime-10",
+    "name": "Sunrise 11",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 10
+    }
+  },
+  {
+    "id": "anime-11",
+    "name": "Sunrise 12",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 11
+    }
+  },
+  {
+    "id": "anime-12",
+    "name": "Sunrise 13",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 12
+    }
+  },
+  {
+    "id": "anime-13",
+    "name": "Sunrise 14",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 13
+    }
+  },
+  {
+    "id": "anime-14",
+    "name": "Sunrise 15",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 14
+    }
+  },
+  {
+    "id": "anime-15",
+    "name": "Sunrise 16",
+    "category": "originals",
+    "collection": "Sunrise",
+    "sprite": {
+      "set": "anime",
+      "index": 15
+    }
+  },
+  {
+    "id": "pokemon-1",
+    "name": "Orbit 1",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-1.png"
+  },
+  {
+    "id": "pokemon-2",
+    "name": "Orbit 2",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-2.png"
+  },
+  {
+    "id": "pokemon-3",
+    "name": "Orbit 3",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-3.png"
+  },
+  {
+    "id": "pokemon-4",
+    "name": "Orbit 4",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-4.png"
+  },
+  {
+    "id": "pokemon-5",
+    "name": "Comète",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-5.png"
+  },
+  {
+    "id": "pokemon-6",
+    "name": "Orbit 6",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-6.png"
+  },
+  {
+    "id": "pokemon-7",
+    "name": "Orbit 7",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-7.png"
+  },
+  {
+    "id": "pokemon-8",
+    "name": "Orbit 8",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-8.png"
+  },
+  {
+    "id": "pokemon-9",
+    "name": "Orbit 9",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-9.png"
+  },
+  {
+    "id": "pokemon-10",
+    "name": "Orbit 10",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-10.png"
+  },
+  {
+    "id": "pokemon-11",
+    "name": "Orbit 11",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-11.png"
+  },
+  {
+    "id": "pokemon-12",
+    "name": "Orbit 12",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-12.png"
+  },
+  {
+    "id": "pokemon-13",
+    "name": "Orbit 13",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-13.png"
+  },
+  {
+    "id": "pokemon-14",
+    "name": "Orbit 14",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-14.png"
+  },
+  {
+    "id": "pokemon-15",
+    "name": "Orbit 15",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-15.png"
+  },
+  {
+    "id": "pokemon-16",
+    "name": "Orbit 16",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-16.png"
+  },
+  {
+    "id": "pokemon-17",
+    "name": "Orbit 17",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-17.png"
+  },
+  {
+    "id": "pokemon-18",
+    "name": "Orbit 18",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-18.png"
+  },
+  {
+    "id": "pokemon-19",
+    "name": "Orbit 19",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-19.png"
+  },
+  {
+    "id": "pokemon-20",
+    "name": "Orbit 20",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-20.png"
+  },
+  {
+    "id": "pokemon-21",
+    "name": "Orbit 21",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-21.png"
+  },
+  {
+    "id": "pokemon-22",
+    "name": "Orbit 22",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-22.png"
+  },
+  {
+    "id": "pokemon-23",
+    "name": "Orbit 23",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-23.png"
+  },
+  {
+    "id": "pokemon-24",
+    "name": "Orbit 24",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-24.png"
+  },
+  {
+    "id": "pokemon-25",
+    "name": "Orbit 25",
+    "category": "games",
+    "collection": "Orbit",
+    "image": "/account-assets/portraits/pokemon-25.png"
+  },
+  {
+    "id": "anilist-1",
+    "name": "Nova 1",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-1.png"
+  },
+  {
+    "id": "anilist-2",
+    "name": "Nova 2",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-2.png"
+  },
+  {
+    "id": "anilist-3",
+    "name": "Nova 3",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-3.png"
+  },
+  {
+    "id": "anilist-4",
+    "name": "Nova 4",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-4.png"
+  },
+  {
+    "id": "anilist-5",
+    "name": "Nova 5",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-5.png"
+  },
+  {
+    "id": "anilist-6",
+    "name": "Nova 6",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-6.png"
+  },
+  {
+    "id": "anilist-7",
+    "name": "Nova 7",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-7.png"
+  },
+  {
+    "id": "anilist-8",
+    "name": "Nova 8",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-8.png"
+  },
+  {
+    "id": "anilist-9",
+    "name": "Nova 9",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-9.png"
+  },
+  {
+    "id": "anilist-10",
+    "name": "Nova 10",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-10.png"
+  },
+  {
+    "id": "anilist-11",
+    "name": "Nova 11",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-11.png"
+  },
+  {
+    "id": "anilist-12",
+    "name": "Nova 12",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-12.png"
+  },
+  {
+    "id": "anilist-13",
+    "name": "Nova 13",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-13.png"
+  },
+  {
+    "id": "anilist-14",
+    "name": "Nova 14",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-14.png"
+  },
+  {
+    "id": "anilist-15",
+    "name": "Nova 15",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-15.png"
+  },
+  {
+    "id": "anilist-16",
+    "name": "Nova 16",
+    "category": "anime",
+    "collection": "Nova",
+    "image": "/account-assets/portraits/anilist-16.png"
+  }
+]

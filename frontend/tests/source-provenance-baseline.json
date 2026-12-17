@@ -1,0 +1,1665 @@
+{
+  "version": 1,
+  "repository": "sahilo:prepublication-baseline",
+  "commit": "046463ad5f6981f95e1395e9f32f8e9f7c7ecc66",
+  "scope": "src/**/*.js and src/**/*.less",
+  "licenseSha256NormalizedLF": "aef8b4222b79d0dbf6bf17cfff71c90a6a6bb8917a4162abe417b469ed22da2e",
+  "files": {
+    "src/App/App.js": {
+      "sourceSha256": "83234a1d5268dbc45ea4d98e0ac3e284ca731b6267d2eb219eb08eba8f76f1a4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/App/DeepLinkHandler.js": {
+      "sourceSha256": "e4273d91c2038878b4d3137b947952448c41e567e9f489f1603bac8ef289bfa1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/App/DeploymentWarning/index.js": {
+      "sourceSha256": "00a9a555922700fee9f5346c25d8e2ec5f92646bbb64c2e33dea4cb1fe869ba0",
+      "upstreamNotice": null
+    },
+    "src/App/DeploymentWarning/policy.js": {
+      "sourceSha256": "d771ab0fa64bd99f9e236c7cb592d5ceb8e6f2e537260dbc589fd62830307ae2",
+      "upstreamNotice": null
+    },
+    "src/App/DeploymentWarning/styles.less": {
+      "sourceSha256": "1ffce07563ed6656e603179f0e833c5e4e7b1f26faf51ee92c47922bc11855c5",
+      "upstreamNotice": null
+    },
+    "src/App/GamepadModal/styles.less": {
+      "sourceSha256": "2212d2cfb23e585039ab66af94a7902610a69974a43f00ec99ffe6a00dcb4249",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/App/NeonWinnerAnnouncement/NeonRoundPanel.less": {
+      "sourceSha256": "f2a63b54f01cd9e05e6cff1ce5ce9f3821f231ac0fe3d68de78dcfb557a1df14",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/NeonWinnerAnnouncement.less": {
+      "sourceSha256": "78d6154e1e34b98c223bd5463eec886a935c0a3d1b83b472106fc5d2efd11d3e",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/announcementPolicy.js": {
+      "sourceSha256": "454f85f0436493ef20988f7727052b20456a841c1d2e4ab8b49eb9e7231f3c4f",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/neonAnnouncementClient.js": {
+      "sourceSha256": "58072cf24e58a3bd71aea487e48b28d86e32e175e621e51e28c1a7081b535f88",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/neonFeatureFlags.js": {
+      "sourceSha256": "c001c6d2bbc927a8956d66809885cc2b5752529e25a7dae85825fb8242412c12",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/neonRoundClient.js": {
+      "sourceSha256": "f0f088f57c7cd40768e458f136faef9eb506f13560d79c3a76ecf3ad03a210b3",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/neonSessionPrompt.js": {
+      "sourceSha256": "2f518ac1057510fba2ece9bed4d8a0399b3ddfe8c58207ce596ebde903913062",
+      "upstreamNotice": null
+    },
+    "src/App/NeonWinnerAnnouncement/roundStatePolicy.js": {
+      "sourceSha256": "5dd0d47fe1df4b2a7a938cf0f13fa4f3921f8409be224a31f8893d3fd5a0abc5",
+      "upstreamNotice": null
+    },
+    "src/App/RecoveryNotice.js": {
+      "sourceSha256": "8d75f0fa18418e63bc3bde1665e85df55a196b2437c75d614e9ebda28ceae680",
+      "upstreamNotice": null
+    },
+    "src/App/RecoveryNotice.less": {
+      "sourceSha256": "bf4f84947d9f3308e4888cceab7c2e8c053f061446bae3ba453e7b562a031b4f",
+      "upstreamNotice": null
+    },
+    "src/App/SearchParamsHandler.js": {
+      "sourceSha256": "5cf85e100cafe702ddde4fe5891cf009d32da68933d435c8e00212df2479e04c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/App/ServicesToaster.js": {
+      "sourceSha256": "5ea35443e0a183a98b5069262489e4e268417389d67013516e16ed54a47c2d8c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/App/ShortcutsModal/styles.less": {
+      "sourceSha256": "4bf02e7e41a10bdd6cc5d55e2e7e1b6539d638bf102905c5216f3fb3e1b16a8d",
+      "upstreamNotice": null
+    },
+    "src/App/StreamingServerUrlModal/styles.less": {
+      "sourceSha256": "c1d77175f7fe2f7c9c9fc6ec97fc78cb9afb3b6df3e8ab869799cc2e5f95c9a5",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/App/VotePrompt.js": {
+      "sourceSha256": "de66ef90a90949487d0325be87680e31a1b317d16cd6f5c18d492302face4a9b",
+      "upstreamNotice": null
+    },
+    "src/App/VotePrompt.less": {
+      "sourceSha256": "b935bba9e467e75b7500578125682714d3c2d2ba485d423b6c51997467a8ecaa",
+      "upstreamNotice": null
+    },
+    "src/App/WebUpdateScreen/WebUpdateScreen.less": {
+      "sourceSha256": "06e9509d4323e232e6297afeac860f38c0e02bd6e3355c644939e56494e1598f",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/App/WorkspaceAccount.js": {
+      "sourceSha256": "dfa45c56a5a1b295d588529590a1298c76cc652ec7f49463934576cd0c91a240",
+      "upstreamNotice": null
+    },
+    "src/App/WorkspaceAccount.less": {
+      "sourceSha256": "b14fc810d14f626896d258933eeefb1ff595ce0c940f312fe7e162a7cd1f0f30",
+      "upstreamNotice": null
+    },
+    "src/App/WorkspaceAssistant.js": {
+      "sourceSha256": "00834d8089c783b83f17ceccd3c48442cbd4455ad7edd5606e98ee7026042c92",
+      "upstreamNotice": null
+    },
+    "src/App/WorkspaceAssistant.less": {
+      "sourceSha256": "783c4d489c26c74547c96291d557883b180a980a595ac1c872084d48edf3b97d",
+      "upstreamNotice": null
+    },
+    "src/App/assistantActions.js": {
+      "sourceSha256": "a8119ac18be8c46b20f714df12d3f3cca1eaa7d8151eaf2eb44304b71ca4cffd",
+      "upstreamNotice": null
+    },
+    "src/App/assistantPlayback.js": {
+      "sourceSha256": "b416d54c5a9d3d53c56c7ede1384c60673d09f94e206de4359bfe1c892fe8fdc",
+      "upstreamNotice": null
+    },
+    "src/App/assistantSearch.js": {
+      "sourceSha256": "e1f566acc44c26baffd4cda207ef7b96436758dc4907ea0718221a17c439bbfc",
+      "upstreamNotice": null
+    },
+    "src/App/assistantSession.js": {
+      "sourceSha256": "04f664502b92eb2ec7a5a9286ddedaa100f00c3a38b9452230230d9e7c086496",
+      "upstreamNotice": null
+    },
+    "src/App/index.js": {
+      "sourceSha256": "6a5f968abd4ae2cd92058fcf77df40d7c2dfaa41917cdc30386880565d645502",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/App/recoveryNoticePolicy.js": {
+      "sourceSha256": "d4a08c33af7c26ae06e0d4bf6a2b56dd404dc5d68d973fb84e220a51af16b876",
+      "upstreamNotice": null
+    },
+    "src/App/styles.less": {
+      "sourceSha256": "c337fce4e3a67d93fd2244d0b3010514574908373429a4e78282c4af12283edc",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/App/votePolicy.js": {
+      "sourceSha256": "fccd41ca06728e972c885c3b28d2933abb42d39c65487afde3aa99e7b3d0ab81",
+      "upstreamNotice": null
+    },
+    "src/common/CONSTANTS.js": {
+      "sourceSha256": "f596e10e1dedf8d46e9e5f254640b33c6f259018dca1790630a3b69bfc738de6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/CoreSuspender.js": {
+      "sourceSha256": "84fa2279f10c100754126051e609be46c4b569d37482e4f14265c24c25c72edd",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/FileDrop/styles.less": {
+      "sourceSha256": "61bbbd6de3f77eb6fe5ff87314ebdf22489e1674a6642c56407deed71690028d",
+      "upstreamNotice": null
+    },
+    "src/common/Toast/ToastContext.js": {
+      "sourceSha256": "0a1e0e767b9eeeab1da963d96632cdeef3cf1e873e1502cb1a89ff0ff498c98a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Toast/ToastItem/ToastItem.js": {
+      "sourceSha256": "c5d10011ca4e3c121bd03b9207c92cc609c301df739ed507c95dc70256b43105",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Toast/ToastItem/index.js": {
+      "sourceSha256": "3008caaa9382cea40b0ae366914f48e29efd9d6217c6ad72740452804f12618d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Toast/ToastItem/styles.less": {
+      "sourceSha256": "245bb45baac98cf8157d16d49500a5a9fe8c204956a53e9ef38c590240a1d79b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Toast/ToastProvider.js": {
+      "sourceSha256": "3b3dd6d7797581d3d34815eb36a74c294e351566d3b8a52a9e38fb7ac3fd416c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Toast/index.js": {
+      "sourceSha256": "67e51c6c53929a9ef37deddf97a87f3b9ff502f65c40a946fa2b7a107d0489b3",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Toast/useToast.js": {
+      "sourceSha256": "d028efcfcc9074981c739851d4617f8f3cc320da544e1fd1dc2c0db114b7af22",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/Tooltip/Tooltip.js": {
+      "sourceSha256": "460a00bb66ae3fb649e0bffcd9b33d5544c1e2d53d1bdfbe19e2e9754a482e7c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/Tooltip/index.js": {
+      "sourceSha256": "e9a4136e4d312cff37093fda7d5d903aebcaf485bd545c41cd52b5d0c2d06c02",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/Tooltip/styles.less": {
+      "sourceSha256": "0e3f081a3e25ad044954385c7353daf14d60a4e9fe87dea1f85e91f6d1807193",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/TooltipContext.js": {
+      "sourceSha256": "33c9d2be285545ba73d8c2201294bb2c4d590a48e64f4cb640b41cb2d34f1872",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/TooltipItem/TooltipItem.js": {
+      "sourceSha256": "58f1d434d1cf1a6f7949aa7aec9490527a9dde87608bcd4d5e621251262def0e",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/TooltipItem/index.js": {
+      "sourceSha256": "a26f68becb3b7e3bbeea4647f0c8564e75b25482bbe1c1eb76d9d5a60db5a600",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/TooltipItem/styles.less": {
+      "sourceSha256": "efae603927d8da4d89de2791855d1be72ff56c80ecdb776a31b85f0764319fe9",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/TooltipProvider.js": {
+      "sourceSha256": "fac0f2d8f336d0a99c15f03ecc2ee49f081926023f0355f3437582ada625e04a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/index.js": {
+      "sourceSha256": "8975898ba9b8b1f8a9ed71cb0573a8f9e29c46c1cfca330d42a636f0ec9fe122",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/Tooltips/useTooltip.js": {
+      "sourceSha256": "11bc90da4aeb76ec20a7e6d535bcbf39fd507863c12b0c738a0cb6501794cca9",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/addonsAccess.js": {
+      "sourceSha256": "bfe7d8e853906ea4c160558829e500d97cce537ccdd87eeafeae2e6b032aa032",
+      "upstreamNotice": null
+    },
+    "src/common/animations.less": {
+      "sourceSha256": "67480519e77cd2b4ec10bd8aebd7f388de493550cb216b76a8e5d670ac56c4d4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/getVisibleChildrenRange.js": {
+      "sourceSha256": "d3f489eb57adc17e88e5744e2b28baf44528fb44fb83c99efa57f12b206ab603",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/index.js": {
+      "sourceSha256": "614d12ac5bc2ea0e31d642d353e73b2e94fc4f353c008d98c68d115587779fee",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/routesRegexp.js": {
+      "sourceSha256": "ab83f81b9b3e2ae03bb15d2e5bda9ace9261ef5ae49db02167fdbecea4dede62",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/screen-sizes.less": {
+      "sourceSha256": "b2d11ea4f71052c2cefd25457b3ca4193b7f924b8815ffd11a8972c24cc85d8d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/sourceLabel.js": {
+      "sourceSha256": "6db676219af9d4ffb52eea95886c37175b1dc376f704209f8b9172b59ca6c068",
+      "upstreamNotice": null
+    },
+    "src/common/useAnimationFrame.js": {
+      "sourceSha256": "e1836ed4e7ff04e8c9875a24116d1b05f4ed0bbec3a8ea78945e28a8d0b519c4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useBinaryState.js": {
+      "sourceSha256": "e729d9052f248bad9b245b8591715d8a752303913ba7fd03feeed71bc956d00d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useLiveRef.js": {
+      "sourceSha256": "48e770a465f3d491e0a581c9790531e8d66300876f274d989d78dadafe1303d4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useModelState.js": {
+      "sourceSha256": "9e1506e770c5d487ec0c34ffe7ce67bacbff89dc9aa0666f7e8cff5e129bb2fd",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useNotifications.js": {
+      "sourceSha256": "9f977c5ba06a147e9d4d803fcb7de88ce27a26db4dcf3c600e6aabbc05d9b671",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useOnScrollToBottom.js": {
+      "sourceSha256": "547afa850741efd9afbca00033ba1b0d2a130b2619e9181a7082f9d7a5f053a0",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/usePWA.js": {
+      "sourceSha256": "664f665f627c4853041fc8587a9c25746fbb94d710904f4b3298019e7b123f3f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useProfile.js": {
+      "sourceSha256": "46d6d6c2a645cdd05e8f64b62cb23792ba30c0429cf663837fe7634e9a6f80ef",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useStreamingServer.js": {
+      "sourceSha256": "77e9f978355d1af6f0b78c851d0267340dac29644b9dd73b549e1f66f8b33638",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useTorrent.js": {
+      "sourceSha256": "e5843a13be757451595c9dae1b46fdc647f6a3a84b5c6dd7ea083e42ef36263a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/useTranslate.js": {
+      "sourceSha256": "44d3a06fab13e2a1f2fe07642a4eda1de9d9f391f8f1821c7ba8b70918abc64c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/common/websiteAvatar.js": {
+      "sourceSha256": "e51ecd1f34edce50eb4b3407a51a00e86892d76d6bc9aa1be068372d63477f1f",
+      "upstreamNotice": null
+    },
+    "src/common/workspaceAccessRequest.js": {
+      "sourceSha256": "21ff5d4c278e24fc47ae0eaa001bcb254942e4f97dee9ce416c5699b014ceb5c",
+      "upstreamNotice": null
+    },
+    "src/components/ActionMenu/ActionMenu.less": {
+      "sourceSha256": "8350edc8f99ed7fc8936ae2bd5aa1ef46b61b418d64e675a3d1f4942687d2832",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/ActionsGroup/ActionsGroup.less": {
+      "sourceSha256": "a1a277c79d3c1d367be647b859fa7c093d18b20844d69329a09065837986e028",
+      "upstreamNotice": "// Copyright (C) 2017-2025 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/AddonDetails/AddonDetails.js": {
+      "sourceSha256": "f24a53ccccdd1c7d434e6491c6e48759beefb19ad6fa70c6523825adcf46cc7c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/AddonDetails/index.js": {
+      "sourceSha256": "dc969aea417ce3807cfe1635925da9cfa1060994ee3f301c94b6593355421d34",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/AddonDetails/styles.less": {
+      "sourceSha256": "04e7432ecdb90dde1f82d5c1671a834f94f2484fc816cbb2a3067406caca87ca",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/AddonDetailsModal.js": {
+      "sourceSha256": "ed27422b4a03c394b301af3f355bc0f454400c6f319f41ba68d9ec6f083f7d0f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/index.js": {
+      "sourceSha256": "2e97b5fe5df16ea16dd56642b91043cb1238f6b7e6c7529571c4f14671377339",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/receivesWatchActivity.js": {
+      "sourceSha256": "e0d6faf358819570bd4d099e4fe6ddaa1e30b6c013b198072e3fd1abba717fc6",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/styles.less": {
+      "sourceSha256": "10a2623163d5b7947757ad58878409f18169fbf86034ade6d6bcff12637d04c3",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/AddonDetailsModal/useAddonDetails.js": {
+      "sourceSha256": "06a4c3e7e1552e3ee244c1c5fba3f3caf4822a92eecf1adf51a5e12710678914",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/BottomSheet/BottomSheet.less": {
+      "sourceSha256": "3523de1a7ec57b92fc1a377fdc07518ea2dd4d659afeb608cae9f4cb03b7be43",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/Button/Button.less": {
+      "sourceSha256": "1efb0319a105c3d922557942c5b3c1e2a2285e7ddd6f4ea7b7e3e194bbe5a02e",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/Checkbox/Checkbox.less": {
+      "sourceSha256": "6f35a028ca859e5cd3546be4671bc2e0b23268afa6f081d33cc4ff6e847f2d66",
+      "upstreamNotice": "// Copyright (C) 2017-2025 Smart code 203358507"
+    },
+    "src/components/Chips/Chip/Chip.less": {
+      "sourceSha256": "c7bd62d87dec04dddacbc8f7546eb8f543d23f129245f703357be318bb374f07",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/Chips/Chips.less": {
+      "sourceSha256": "5788636aa09127b8e8ff504bad8b68fe2661c5647165b50ceaca023736112ef3",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/ColorInput/ColorInput.less": {
+      "sourceSha256": "2f32190b65217dabd7dc5ca9aa70ee737faf1e037e604f352fceba30d3f65563",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/ContextMenu/ContextMenu.less": {
+      "sourceSha256": "a806541ede6e91c365eeeb3b312a82f314ae2961ac21f343e9f29c2c77a45b06",
+      "upstreamNotice": null
+    },
+    "src/components/ContinueWatchingItem/ContinueWatchingItem.js": {
+      "sourceSha256": "20bbc93e09589a9d296815e6911ec545c10f82a9d5172e2f85c23cdd7f1ea78b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/ContinueWatchingItem/index.js": {
+      "sourceSha256": "0c648629de07ec8405cfb0cf43ac21c9c2edb7988d74e0b28b2d6de8ddf08834",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/DelayedRenderer/DelayedRenderer.js": {
+      "sourceSha256": "c21435be7873ad3982f9059b6f986f61110b2655845bb7be864165062b6ed0e3",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/DelayedRenderer/index.js": {
+      "sourceSha256": "642626818e83d0ef35f3b7524784841d02002c73265351c236901c6038a03161",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/EpgProgramModal/EpgProgramModal.less": {
+      "sourceSha256": "f622d1b3056fdfb5dd7ff11a7cefae929ac673f4160e5168485748ebff1db0c4",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/EpgProgramModal/ProgramInfo.less": {
+      "sourceSha256": "e52b255e3a7155e9e66eefb2036893f3ab2d31a80521008728806f26c97b825f",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/EventModal/EventModal.js": {
+      "sourceSha256": "409adafb049ce2cea4423c69149472017aef1c6091c8cc34e82c928e47033e3f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/EventModal/index.js": {
+      "sourceSha256": "85f68685fe7ff2adabb019cc4b968324a13f4cf75a4ebcbe42aaf15f564a0b45",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/EventModal/styles.less": {
+      "sourceSha256": "5d2bce3f836498d677245e90f2621db68d6dd6e2a15d5a9ba2972513a0bb1af6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/EventModal/useEvents.js": {
+      "sourceSha256": "c68a836c6620a55806a8ce308c4ff9096d5de530727bb2461e25017653cd907c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/HorizontalScroll/HorizontalScroll.less": {
+      "sourceSha256": "45441111fc1d3af3a09335a2f19f7329d96bd28b31137abad8805727f9e73fb0",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/LibItem/LibItem.js": {
+      "sourceSha256": "8f67615c838b7860f7de071c0fec7584b244da722132f6dac2f77c86cea1b1b9",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/LibItem/index.js": {
+      "sourceSha256": "1a09f6a840d71267ea655a512a79ee22318c4cb30289c620ee59c50f6f4b32b6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/LiveTvContinueWatchingItem/LiveTvContinueWatchingItem.less": {
+      "sourceSha256": "2727da4b6c01136cc6086003cc48841b3784d78f672602e4ca6037c4a4e98b18",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/MainNavBars/FeedbackDialog.less": {
+      "sourceSha256": "f9ea0bec173f5395d9fc23c3961acc7ab211f40ff400777531b4fc0b23ab47e4",
+      "upstreamNotice": null
+    },
+    "src/components/MainNavBars/MainNavBars.less": {
+      "sourceSha256": "006ca6d59957fee5087b1f121ab750295c05279b55ec718debc8dc3fc42e3f17",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/MetaItem/MetaItem.js": {
+      "sourceSha256": "b08df52ceef1801a2a1aac7689eb4840e21b2f99c07edf1ae0b3fbf65aa672c1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaItem/index.js": {
+      "sourceSha256": "77baa48c3038d1234f9e8843569ae33f34516137223d6cb6dd6f91c18518a467",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaItem/styles.less": {
+      "sourceSha256": "5328a880ecc877fecbf29e11d6088436a3a268bcb076dcc41108e4a216b28870",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/MetaPreview/ActionButton/ActionButton.js": {
+      "sourceSha256": "efc3ac9ee484ed5fce488e068c03c3e8efc9dc0b20e94fe6bd4ea55c400c6eef",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/ActionButton/index.js": {
+      "sourceSha256": "7a0679d8ca6895daccc8dbefc63a9bf70899e10012803dc849eff092de700c90",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/ActionButton/styles.less": {
+      "sourceSha256": "6c04590411aaa215e9b6f373b2ca37e831365caea1cd939ac51c67fe9aec7a37",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaLinks/MetaLinks.js": {
+      "sourceSha256": "4710138421de23aeb8f47840d8c0ccd8763b62605cac66b728aff89d80874cbb",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaLinks/index.js": {
+      "sourceSha256": "5402e2842d845b32158f6f76f3239ebaf35118c1d286ab8ef9eceed5a70a65c7",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaLinks/styles.less": {
+      "sourceSha256": "fb8fa0e50f0b10bf5664717e378f77275fa6ebcca0225c54689777c458bbdf2a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaPreview.js": {
+      "sourceSha256": "c802fea5ebb86c0ed982c691fe9392cff2e0e32eca1dd4a119cfb36f28a0bd93",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaPreviewPlaceholder/MetaPreviewPlaceholder.js": {
+      "sourceSha256": "70b4331e6dac1d6da2ef335871492f8cf229430b9f8cf08e0d954ece8bb9f91f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaPreviewPlaceholder/index.js": {
+      "sourceSha256": "370bc8c39747c9ccb3ca1505c20f81296818a2f8d3d98eeee76ac58b70db43c8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/MetaPreviewPlaceholder/styles.less": {
+      "sourceSha256": "10a23e267cd1f3f6a6d3cf3ad7e30168f87f4a2aedb936778d340cf5a6b3dece",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/index.js": {
+      "sourceSha256": "3ad1b7ec5ee9a5cd0cd7c469b5a045e5eba2f628d6c0790d69e29c3e68876dbd",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreview/styles.less": {
+      "sourceSha256": "b8ca3e7bb73bed08c5f48027461442a5c992f06fc64f0c09cedaab378d20fc1d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaPreviewSheet/MetaPreviewSheet.less": {
+      "sourceSha256": "4b44352ccf5c5df36f03cfc480665a43a330899013862c5350a922003c0cce1f",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/MetaRow/MetaRow.js": {
+      "sourceSha256": "a5af572df7178217655c8d1df8fa5e76d4d6ca8dc0b69205c3bc1349dc52af6d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaRow/MetaRowPlaceholder/MetaRowPlaceholder.js": {
+      "sourceSha256": "7989ca8a163256609ad769e813468689219663a3751f135b357aa1136375f74f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaRow/MetaRowPlaceholder/index.js": {
+      "sourceSha256": "2cae6bd2876a7399feda47364064bf20cdf5a1ad5a54c9d8efe56e47c5a91031",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaRow/MetaRowPlaceholder/styles.less": {
+      "sourceSha256": "f758af216dc65f1d61a29c162486d9bc2fcc8c18244b3997c97a5182d156168d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaRow/index.js": {
+      "sourceSha256": "3190a2873b8e4fec2d5f12b3df7cd21605c4def0f569297fa7901cf4b79656da",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MetaRow/styles.less": {
+      "sourceSha256": "0673e77f181664a5ca94d400a7f1347a17a376d4dc5638d12cc76457a0a5a363",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/ModalDialog/ModalDialog.js": {
+      "sourceSha256": "a5ebd184b0b1fd4cd9864138b7fce6c6f1d5c41dbb7cc5b6af048f5139ee4d57",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/ModalDialog/index.js": {
+      "sourceSha256": "b19a8f14f998ff5a2100fd24aa4f1badb877ec298054ab6dee4ed80dab45f13b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/ModalDialog/styles.less": {
+      "sourceSha256": "3180d288fe05ffd89cb8392474fda001850d81ba383e4abf59a70a99f61d1233",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Multiselect/Multiselect.js": {
+      "sourceSha256": "ceed64c926f77a970d64f05357ca55992f156d1c565b6687b3d3b5097957214f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Multiselect/index.js": {
+      "sourceSha256": "88c07bbad68112f908892bd383d1fd7dcbeeb9bfa846fe2d9f958c4ba93becf9",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Multiselect/styles.less": {
+      "sourceSha256": "90a448b9848c1c46337f5711f9cada5e51c5932287ac1d3ca819c68951c7f8b5",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/MultiselectMenu/Dropdown/Dropdown.less": {
+      "sourceSha256": "847bfe0a08c1e455f053d70baf5a4f374797c39f65cb925083c065078730bb96",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/MultiselectMenu/Dropdown/Option/Option.less": {
+      "sourceSha256": "31e1df5f4f175805262df9e422602a56c8f4516ab4764f4b28c18223b0feca73",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/MultiselectMenu/Label/Label.less": {
+      "sourceSha256": "78a7422dbd28f40429285c5479b35570bd7c3b73196bcf62d433127de303afef",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/components/MultiselectMenu/MultiselectMenu.less": {
+      "sourceSha256": "13161b70d7b6d4eba923ba451d96be9264e0cdefe9e2421c2f8f4c4fccb532e8",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/HorizontalNavBar.js": {
+      "sourceSha256": "ec14710dd1a6ebeae928a76ebd90d6fec4c3f8d84686449d3a201738271e30a1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/NavMenu/NavMenu.js": {
+      "sourceSha256": "7eb66708cf2412a3231d5692de9e85665ee32079776bc96ce2b9eef0f263f355",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/NavMenu/NavMenuContent.js": {
+      "sourceSha256": "8ca0eecddad53a1cf00c0b8efe11d6f94b51930c6bd8089aa87b06292f383b85",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/NavMenu/index.js": {
+      "sourceSha256": "91cf75e52f938cdfbf3d559ca44216438eb8512876ade6c136899d3ab9e079d1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/NavMenu/styles.less": {
+      "sourceSha256": "99d69f090b9af76ac5edf952e739121c626ca1555698fa629280ebd40bf06ea4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/SearchBar/SearchBar.js": {
+      "sourceSha256": "5b368b6cc41e64ade202411e427fb533d1dc0019a89eb6fac8567aab30f1efda",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/SearchBar/index.js": {
+      "sourceSha256": "4e530fc68c0aab067bb4bd09f1876125988787c14d05df05818faf35c3336de4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/SearchBar/styles.less": {
+      "sourceSha256": "9699a7cd6ca418a5fc7d9d86fcd906b614920938c3014a7c084d916648962ded",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/SearchBar/useLocalSearch.js": {
+      "sourceSha256": "4113e5e4e974b4e3109dbc088cf09b0d7d9f3c8a741300063b63b289a7425f3c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/SearchBar/useSearchHistory.js": {
+      "sourceSha256": "a8b967db9c8e596af12f66c231ff6dcd8c7213f3cd7046880facc37905767b7d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/index.js": {
+      "sourceSha256": "499b2a0afc8d7bc78e990f68b31e421f435d9013f9d1fe398683de72457383b5",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/HorizontalNavBar/styles.less": {
+      "sourceSha256": "ccf373ad1bbff3ca8bb0c0400a8e179e3b4b34fa0439e4c48428a1672b0be6bc",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/NavBar/VerticalNavBar/NavTabButton/NavTabButton.js": {
+      "sourceSha256": "7d752e322c6ade2458cae4a9ecc994a4b8022fd43c563826bf5082a2ce9f7c44",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/VerticalNavBar/NavTabButton/index.js": {
+      "sourceSha256": "5e3303402ec82f35cec226a83e9a4ecbd640a202131ac47a4042ac39a93ee452",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/VerticalNavBar/NavTabButton/styles.less": {
+      "sourceSha256": "614df9a2ad881075f6d85a43ea27c8d9cd86b2ff000ec73320293daeedb01bf9",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/NavBar/VerticalNavBar/VerticalNavBar.js": {
+      "sourceSha256": "77cae78eeca60b6e5bbccf36e74ee380fee70abccadb0742b4384fa2888d9861",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/VerticalNavBar/index.js": {
+      "sourceSha256": "958f48e2060b420d9253a40f6540024530af6875eb296f70aed89cbd2ce6968d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/VerticalNavBar/styles.less": {
+      "sourceSha256": "249039b9cfb4e5033bc45978e46e635bab51ef4fa6e1d53bdf1c1f76c34c83e0",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NavBar/index.js": {
+      "sourceSha256": "30f3e671684cccfe39101eeb0f6d65d298f24fc98e94b623b91a310b36f99540",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/NumberInput/NumberInput.less": {
+      "sourceSha256": "f4b66e02aa8002ef253b2a4b3ba55b2d58d2cef1b64d131e3bd3c07c1de41ed1",
+      "upstreamNotice": "// Copyright (C) 2017-2025 Smart code 203358507"
+    },
+    "src/components/Popup/Popup.js": {
+      "sourceSha256": "00bd3a8b5dd002410baf2addf5d69eb011391b89c8c697ab919e3e30886de612",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Popup/index.js": {
+      "sourceSha256": "a0c3ada8eb07521fd3b4712715633ce29210ae54297094cf3a3eda3f34bb5055",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Popup/styles.less": {
+      "sourceSha256": "7c7dc2fddb839beff32ebfdf944d5916350dfb514faf0f8ee1324aea8cf569fd",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/RadioButton/RadioButton.less": {
+      "sourceSha256": "678fb10ddf7589c5e27020557b10ea8533ff53f1acb8222a52e215dd790576b9",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/components/Scale/Scale.less": {
+      "sourceSha256": "b3b48763b31ef5b0ea5a73a37ce07b469a57f068a49b8b25b565e8c9c6de1bab",
+      "upstreamNotice": null
+    },
+    "src/components/SearchBar/SearchBar.js": {
+      "sourceSha256": "68f4a53776a35925b0ffa7f9b3ec5a3881da59ae3d1e0327e83bf9dc95671021",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SearchBar/SearchBarPlaceholder/SearchBarPlaceholder.js": {
+      "sourceSha256": "115bb1126cf972f2aa7b60cd0306387345f2533be41f95161bc1e12f4dbadd95",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SearchBar/SearchBarPlaceholder/index.js": {
+      "sourceSha256": "19f55e45649db369a5efb8efaa764b8dedd9b092dc004df9ee0e39b2a0bc453f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SearchBar/SearchBarPlaceholder/styles.less": {
+      "sourceSha256": "5ade3acfcf587f197bb0759b1daa430ce3493a33883e5c5625941e26e049622e",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SearchBar/index.js": {
+      "sourceSha256": "4e530fc68c0aab067bb4bd09f1876125988787c14d05df05818faf35c3336de4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SearchBar/styles.less": {
+      "sourceSha256": "3ec8e7486f9f1588b848b06d266c905a9fccd4f0a39682f57e3d6c111a131c58",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SharePrompt/SharePrompt.js": {
+      "sourceSha256": "8568552d0011198fb54857de663b94eefbde596d85eab9aa30f00a1531955b4c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SharePrompt/index.js": {
+      "sourceSha256": "7e040593519d3b0fc5369132f4cd7e54ff78297b63dad2b113b853c80d9f38fd",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/SharePrompt/styles.less": {
+      "sourceSha256": "1ecf52f9249c2f1e93dfecc6e35a206a42e35037b5da7bb1f83f9c12ca7b6939",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/ShortcutsGroup/Combos/Combos.less": {
+      "sourceSha256": "e2a35e1b2fe29f13fbdeed3106c2681d7d9f0396e0689a1ff5eb6cf8421b161c",
+      "upstreamNotice": null
+    },
+    "src/components/ShortcutsGroup/Combos/Keys/Keys.less": {
+      "sourceSha256": "ce24e29c8cfdf65039ccc2b234f56a161ff128ea3175fe5ef945bf6db4b63208",
+      "upstreamNotice": null
+    },
+    "src/components/ShortcutsGroup/ShortcutsGroup.less": {
+      "sourceSha256": "46f1c328ca3e06847f78c80c0247893f943454531ea7df3cc4ebf77b2a64aa7e",
+      "upstreamNotice": null
+    },
+    "src/components/Slider/Slider.js": {
+      "sourceSha256": "445e3ccb8c30c3f66aa512e62f5e370e23e48f5d2e67c50a374759826485f2ea",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Slider/index.js": {
+      "sourceSha256": "b1dfe280579b79dfe06a347c8e266302c60fc7207f8e2e41b900a758106bc8de",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Slider/styles.less": {
+      "sourceSha256": "29b05344ba64a6b281f9453776f68f8216f992e1e70c10e22722cf415cac9dad",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/TextInput/styles.less": {
+      "sourceSha256": "18abf27b88293231073df9c74225fc7fb516e97f249f388c17f97c23a7efdc0b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Toggle/Toggle.less": {
+      "sourceSha256": "50de5a43cb5b3c0c59569f3fad2b79ff978b19d40487f19c24626c401270f757",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/UpdateBanner/UpdateBanner.less": {
+      "sourceSha256": "163271e95bd4310f4831e14e0070a58d9dac8f272d2102acd80335a096082c42",
+      "upstreamNotice": null
+    },
+    "src/components/Video/Video.js": {
+      "sourceSha256": "af082ae0c42db0641aae67e0bfe7eaad694c8f90a90132b2ff41779b783f7c77",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Video/VideoPlaceholder/VideoPlaceholder.js": {
+      "sourceSha256": "997300b8f6ef053234fb262ed638b5ea4dad79ec08068d32649fc93189749fa0",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Video/VideoPlaceholder/index.js": {
+      "sourceSha256": "922061b94fb482fe5e85e618607b7bda44ba2748247c58c7edc628b430880647",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Video/VideoPlaceholder/styles.less": {
+      "sourceSha256": "b513be49a109a12fa35354180ff3b96e4f8fff58e91af7a135b7cecb8fe2770c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Video/index.js": {
+      "sourceSha256": "680ee9cbf1b2571c3a02f90cd9c3a551cd792aa199447e9da4ebb852e68c4e66",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/components/Video/styles.less": {
+      "sourceSha256": "c43058ff955a88e9d6374a461caac41b8938f12367df358593efcef620830daf",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/core/Error/styles.less": {
+      "sourceSha256": "1ea9b0fdcbd800814c69483ec15606d4cc1cc902c82ad0b34977d56b84b11e6f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/core/accountStorage.js": {
+      "sourceSha256": "73f5aa8cf428e92fe6f09afae5d318bb57ecb7e5ab7242154749dbcd790831ac",
+      "upstreamNotice": null
+    },
+    "src/core/addonDispatch.js": {
+      "sourceSha256": "f47c54ff638c8fcf70e257d75bc313a0d288bc36e49e44eda0553a28dbbccd67",
+      "upstreamNotice": null
+    },
+    "src/core/siteDefaults.js": {
+      "sourceSha256": "d7511b1a4b89364bec853f1f5dd424f05d1f36861c3a3f915ec548f1a0a6afee",
+      "upstreamNotice": null
+    },
+    "src/index.js": {
+      "sourceSha256": "1a08e6f2d0439ede5367dd93aa238496aabd4142e61f17a4009a21addb60c2b8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/Modal/Modal.js": {
+      "sourceSha256": "e54062870ae00917d232799a2186e245ff70a590fab777b46dc678620ceb91a6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/Modal/index.js": {
+      "sourceSha256": "8dddb25b93bc537e72c2fd67ff95dc2fb16c2ebc026c99d5a50b46c342f8656f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/ModalsContainerContext/ModalsContainerContext.js": {
+      "sourceSha256": "2cb511bb5f63c14d5d0fa343caedd2409cf803bb6db5472ee895051eab6f2804",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/ModalsContainerContext/ModalsContainerProvider.js": {
+      "sourceSha256": "9c3c656ac5016262083a86cfa9ce5fc85d11eb1586e4f7571e93d28809e26be2",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/ModalsContainerContext/index.js": {
+      "sourceSha256": "1ca39b3d22c27f0572c6d483003d42f9cbe621946dc4c9dcf0efb15b341b1104",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/ModalsContainerContext/useModalsContainer.js": {
+      "sourceSha256": "752da0f9afa7b7fa8a794b56d188bb1118fdec604c3fe8efcc498b6845647f9c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/Route/Route.js": {
+      "sourceSha256": "5ede0b2f363601b2e35acfbff728ae57a32ca1a731b2f61addd3d100f16a8da8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/router/Route/index.js": {
+      "sourceSha256": "aa0d6de537d5756529cfc18e92885363ae750d7fe5af06f36a2a83093d857ec5",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/Addon/Addon.js": {
+      "sourceSha256": "f55b7c790986388133a36ca72ffb3d1515e8e50884d5b0c7e48b9c056b353bf6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/Addon/index.js": {
+      "sourceSha256": "94e35be47b0cae6c4f3937cc5245db430d495618029d845dbf9f97bfc393943e",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/Addon/styles.less": {
+      "sourceSha256": "e54275ac2f71e116790cbb8c36cecee46cbcd6e6248678511fb35c4a880bd016",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/AddonPlaceholder/AddonPlaceholder.less": {
+      "sourceSha256": "c8a57daf73336920b37942112308855b82553484fa154965cc3a1b289300dbee",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Addons/Addons.js": {
+      "sourceSha256": "3367171b2a9d7aa22cf37c26588fc645a30af546c093d94c943433529345ff75",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/index.js": {
+      "sourceSha256": "7c4fdd49c3e87a7a2e879c8b08a3d34f0106ff427b8c859c6815b32d36da2364",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/styles.less": {
+      "sourceSha256": "49fa7a6b795ea904300f4de849ec8311341ccf77bb665b1766ffe0ffc934f8fc",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Addons/useAddonDetailsTransportUrl.js": {
+      "sourceSha256": "e265d952acde4de2d783338829bbe5188724aff0f91ba9314eb1fcc1d0222baa",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/useInstalledAddons.js": {
+      "sourceSha256": "231d2cbe506a228b77807ae2da987b7fc62590995205635508104640ff81377e",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/useRemoteAddons.js": {
+      "sourceSha256": "673dbc0e3cef17810423f50538be96b339b5e5214cdcbc9cfedb9aff10cc7368",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Addons/useSelectableInputs.js": {
+      "sourceSha256": "43726c15c4f7141b1090cc203e8f9f9bb302e5795d0a5e62be46b8a2bebe4d1f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Board/Board.js": {
+      "sourceSha256": "fe66d16bbf3ef5e49fa4ed89af6c48604ab7f5b396356cbbe650f5a6f357a1bd",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Board/BoardHero.js": {
+      "sourceSha256": "1363266f27b92a70dfa9c6fbcc8a52780638c707a9fc57e2a7218e42a72a607f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Board/BoardHero.less": {
+      "sourceSha256": "3506e1758558f6c5aa62cf99608e381d3ba68902737682e2ecf4e98ef49a8294",
+      "upstreamNotice": null
+    },
+    "src/routes/Board/DiscoveryShelves.js": {
+      "sourceSha256": "cc344fb5dc7b0370ad4150e2984e5451d7e9fc704c38d7eb73577b10f0698c1d",
+      "upstreamNotice": null
+    },
+    "src/routes/Board/DiscoveryShelves.less": {
+      "sourceSha256": "2098b413a3e343afba1263466c972959ea8090e6295eab71d64daedc73fd7776",
+      "upstreamNotice": null
+    },
+    "src/routes/Board/StreamingServerWarning/StreamingServerWarning.less": {
+      "sourceSha256": "62e618e78d0b5d00148e826e44696c5356f4a68f7c6f3c29bd3aa1fc68af523e",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Board/discoveryClient.js": {
+      "sourceSha256": "b183f73a6bfb6565cf82c87a1b77280c659018234cd711dfc5dc1893c1395849",
+      "upstreamNotice": null
+    },
+    "src/routes/Board/discoveryCopy.js": {
+      "sourceSha256": "f58406a6df2ecf4e323846e6f80a6839bd0968ca5b71c89f090d62457bc186b1",
+      "upstreamNotice": null
+    },
+    "src/routes/Board/discoveryPolicy.js": {
+      "sourceSha256": "286e49d30278c3e6be726a655e71f0909559c5cfcb82861978a156adf89d8ea2",
+      "upstreamNotice": null
+    },
+    "src/routes/Board/index.js": {
+      "sourceSha256": "2aee7c0a5a0258063ce234fd8fd0e4c84164538803fee2297e96011b87c2b2a1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Board/styles.less": {
+      "sourceSha256": "11a578ef0b5a71c70f13d2e1f61911bc100be30b70ac48ab4f7a09eba4eafca7",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Board/useBoard.js": {
+      "sourceSha256": "e3d624c370aa8eeaa6adbf50089e40979b10c958c994d6372ba54a3074af5553",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Board/useContinueWatchingPreview.js": {
+      "sourceSha256": "cd05c9f4a4e141bcf2992e6240c0cadfb84f7d5525802639ae9850602ffe1363",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Board/useDiscovery.js": {
+      "sourceSha256": "7c922c1a558e4d22ba8fbfadaf1dcb48dcbb4643f8db8329e9a75aca76dcce64",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/Books.js": {
+      "sourceSha256": "10d9821c63821a110f477381577172db2c169d081a30a4dc2841f4eaf0caf9ab",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/Books.less": {
+      "sourceSha256": "243251535272c675d2c795a93065fca84f6b21672f764baeab41acf11681c896",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/Loading.js": {
+      "sourceSha256": "4c981ebb164d8d693a5d30a39721602c63f1707cd22623ff6a522987fec09738",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/PdfReader.js": {
+      "sourceSha256": "b851cfc78683b33e8acf8bd60609ea2c667e228f137088dd6a49ea604c1c87ce",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/booksAsync.js": {
+      "sourceSha256": "b4f0d1188b02fafd45ec9e74e9e497c842d5cfe979e6d315605572b085d60ae3",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/booksCopy.js": {
+      "sourceSha256": "c1f5e1aef09c3d90d492bb1e239aea64de6955a33b3a3c77359c8ae9d9132c5b",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/booksDownload.js": {
+      "sourceSha256": "2b52741d81994286f0caf3718852e713530578e13d4c431647a2579f8e4978ac",
+      "upstreamNotice": null
+    },
+    "src/routes/Books/booksPolicy.js": {
+      "sourceSha256": "3a539a575a619f2c7611f6de0d3fa910c5f6e7081e918beafd5e3b1efecf2a56",
+      "upstreamNotice": null
+    },
+    "src/routes/Calendar/Calendar.less": {
+      "sourceSha256": "3ee4fcc7b3169708cb512b45cf563ab9da63850a06f0c2d8839e18e710ebd014",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/Details/Details.less": {
+      "sourceSha256": "3efb3ccfa1bd79fae8bdbd7a11b5b361903f6ea58eb46603cba9a9357c529793",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/Episode/Episode.less": {
+      "sourceSha256": "b85879b3ad230622ef0ec2823fad171b8455a33243ad6dfa028af69e6ef87da8",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Calendar/List/Item/Item.less": {
+      "sourceSha256": "98bb6e04f7b907e9863384d783477b52a822b5ce7e17ea8a3712af5dd7ae757e",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/List/List.less": {
+      "sourceSha256": "78a6f03e968a56fa959bec84941aa78f6e242ddf8fce51a25e0322b4fef775d0",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/ReleasesCalendar.js": {
+      "sourceSha256": "18de489d7bd1d9cf7a9d6aa18df7fea3119fbf1915b855e4caa0fff1ee7cdecb",
+      "upstreamNotice": null
+    },
+    "src/routes/Calendar/ReleasesCalendar.less": {
+      "sourceSha256": "51231f6325ec24274b8c4f7ae97578b7cf5846e0d559ee111a287788b2cf0c0d",
+      "upstreamNotice": null
+    },
+    "src/routes/Calendar/Selector/Selector.less": {
+      "sourceSha256": "fc87a9c068b8a43d448b126cd253a332a77ac41dbfd8fb5c2a2eb3d69f25dbe8",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/Table/Cell/Cell.less": {
+      "sourceSha256": "ded95e809654bfe0359d0bb5aac412b7414a49772d7aa5c705151d4e241425cc",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/Table/Table.less": {
+      "sourceSha256": "3e715576c6b0c8248c46b75f7c70e7523be103a7f9a61dd83fe83c00ce3ac109",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Calendar/releaseClient.js": {
+      "sourceSha256": "8a271212fb2622dff612b35433d370ef74fe598e81947dbc0f0309b1c24465d3",
+      "upstreamNotice": null
+    },
+    "src/routes/Calendar/releaseCopy.js": {
+      "sourceSha256": "c14973fc00849782fa9737488e352591f57a220f37793cad0f23c7f24e82d22d",
+      "upstreamNotice": null
+    },
+    "src/routes/Calendar/releasePolicy.js": {
+      "sourceSha256": "9e36b63b46ae6e7fca278524d65eb64f7acedf6c3528036ba102cd40160d9ae7",
+      "upstreamNotice": null
+    },
+    "src/routes/Discover/Discover.js": {
+      "sourceSha256": "51c0cab29010f952002f1bfa7c08e1b4e04022d263cde4c8fc7aa86958a09043",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Discover/FiltersSheet/FiltersSheet.less": {
+      "sourceSha256": "30982faad1d403aea9baff1d2f90a2c660d54a61653dab578b129aa984d4372a",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/FiltersSheet/Selection/Choices/Choices.less": {
+      "sourceSha256": "7cefb0f97d062bcce04733cb1b55bf9d0cb7a096d1ffb464aeced3d53dfc0e7f",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/FiltersSheet/Selection/Overview/Overview.less": {
+      "sourceSha256": "288013d34c7746741e6225c2e09780ddef767e14fcba919417fc2af6c9873280",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/FiltersSheet/Selection/Selection.less": {
+      "sourceSha256": "6eb943bd1e69606fc197801afc5fc14d17dc0cc5704d26ae0963dbf6c01f97aa",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/ChannelColumn/ChannelColumn.less": {
+      "sourceSha256": "b207b2c378d28f6000befc9ed54a9e6d6e7786833417cc3e687b0c32c0bbe2f4",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/ChannelColumn/Logo/Logo.less": {
+      "sourceSha256": "169929330b905767a0d094fac00cfee4ca94554181e9b2f9413260fa1e82999f",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/DaySelector/DaySelector.less": {
+      "sourceSha256": "c1b367c0c611fc180827bef65d25c60cc9deaa3d9f2ac973f2ebe09019c139b1",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/Guide.less": {
+      "sourceSha256": "91d833888618ac876090aaad754924589e1bb0d9013546f9bb9e001349a93187",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/Header/Header.less": {
+      "sourceSha256": "93ffaa156e3b953daff0f6d296bd8fd5ed2471191705230d0217a8edb35e8dbb",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/Row/Row.less": {
+      "sourceSha256": "0da0b95800aec92c2eeca35950988d3398dcd3ebf52e65d62bfc5cdb8d8066dd",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/Guide/Skeleton/Skeleton.less": {
+      "sourceSha256": "fd066cb77e3b56aa1e636af7e1fbbbf545b5d5ce2f1b0e714573a6258f4b0b72",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Discover/index.js": {
+      "sourceSha256": "b359504cc2a1d8d460eacee961f845f0ac2bbff0467755285e9673b976ea9ba5",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Discover/styles.less": {
+      "sourceSha256": "59d9506a58855338ac69b2c9c09110eef94660300774f009f0217d3c93bc8d32",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Discover/useDiscover.js": {
+      "sourceSha256": "22270afebf76a5d31a1f35917c1283cadfd7e3886c1effb9c881cf303c701885",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Discover/useSelectableInputs.js": {
+      "sourceSha256": "9ad853c291bf6d163fc23ec10cb8812761db52b051f240cfe9f4887f768df543",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/CredentialsTextInput/CredentialsTextInput.js": {
+      "sourceSha256": "68b3efb33baf6665b43798727c43af25f240838a5d22dacf90f858b63ac11b43",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/CredentialsTextInput/index.js": {
+      "sourceSha256": "3d6097a003bbd6a6f01d2dd6478f8a6c5379a34bfe366234b6440526284fc8de",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/Intro.js": {
+      "sourceSha256": "3c4ae8e45a154343a5ceb1d98b04776d689ea6ceacf1ac63ecdeaa3d7a163f7f",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/PasswordResetModal/PasswordResetModal.js": {
+      "sourceSha256": "759e5462f943bdb28108393f974aaa565ae65a569aaaa22c08bcd139aedf6c9b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/PasswordResetModal/index.js": {
+      "sourceSha256": "f39e5ec85a968516e28da6540064eacf1794356e9eefb8cff41696ce64b61022",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/PasswordResetModal/styles.less": {
+      "sourceSha256": "f37ce66721bb3a457e5fd9745b3a96915ab69eea0aa89e982ec3331ce5771fa8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/index.js": {
+      "sourceSha256": "6e374dc3ec1e40516aeee3cd9721c47eda9d3173308dac08c9cf3395588bb1fc",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Intro/styles.less": {
+      "sourceSha256": "247d54bc88f3e5561f067aa45f06cbb00f3c42889259eea6aa83073cdecf53ac",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Library/Library.js": {
+      "sourceSha256": "a78f56d8f7e105264f5a83cd8b88a07fe9b2ecc913ea297f2c3e039eb13bbba7",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Library/Placeholder/Placeholder.less": {
+      "sourceSha256": "072299cfa46c572e283c31eb7098b66f598d17674ac65df540846db7e905e7ab",
+      "upstreamNotice": "// Copyright (C) 2017-2025 Smart code 203358507"
+    },
+    "src/routes/Library/index.js": {
+      "sourceSha256": "11f8260a13f9b5a87e339d576a1222578515e85dfce82d33ab342932400d01f3",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Library/styles.less": {
+      "sourceSha256": "2e13f4e3f9a068605397c11e78212fa517dc560ef00d0cfe3bf1640854f97f0d",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Library/useLibrary.js": {
+      "sourceSha256": "6a3a5c51c477e8bf0eb6ad114295f1c74fab42051c93791f05693aab30c9a8b8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Library/useSelectableInputs.js": {
+      "sourceSha256": "586474f0e3e3f36b207d1dcca7b99d10b130ad02876ce041d28ad58b55ed9532",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Manga/Loading.js": {
+      "sourceSha256": "7d3fb36dadf627257631338130d36bbb9ca76e38d2b5321dadfe14e9030d0653",
+      "upstreamNotice": null
+    },
+    "src/routes/Manga/Manga.js": {
+      "sourceSha256": "127936179b0b541d9ce5e3f5724ff9aebfd119d74d5512ec57f206fc66dc097f",
+      "upstreamNotice": null
+    },
+    "src/routes/Manga/Manga.less": {
+      "sourceSha256": "91827c9f7bccf1717136d4e0bde2062a4957992d1ec472a0bd9997482f856208",
+      "upstreamNotice": null
+    },
+    "src/routes/Manga/frameBridge.js": {
+      "sourceSha256": "7bcc06ce229cc6051cb5fffc92d48efccf013685bc67dadffa48dbe5d2c1da1e",
+      "upstreamNotice": null
+    },
+    "src/routes/Manga/sessionBoundary.js": {
+      "sourceSha256": "8ef02f00b0bb6e2333358a2ba6d6b4cf7b4e948ee3b3ab2ee791fa774e1724cd",
+      "upstreamNotice": null
+    },
+    "src/routes/MetaDetails/EpisodePicker/EpisodePicker.less": {
+      "sourceSha256": "585590b47d6cecdc7ed9bbecdea3ae6e94cd9efd649c7230e64d1c890046e719",
+      "upstreamNotice": "// Copyright (C) 2017-2025 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Actions/Actions.less": {
+      "sourceSha256": "4b3c1b93ae12b16db2d46dd6aa1590e862340a62a30ae2236586ac6f6d5a322b",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Hero/Hero.less": {
+      "sourceSha256": "c0b6cb75a49010b4b68a3bf78c66f1bee112fd8171ec2fe31081383b6490b12b",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/LiveTvDetails.less": {
+      "sourceSha256": "4604a5fe403daf9f643320f1dd345d1142e8654e81f65325e8c3a8f2ab1a3dd0",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Placeholder/Placeholder.less": {
+      "sourceSha256": "9ef42bf01c346b58201814e34621aecb097f78bd952d48eefe238669fec41686",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Playback/Playback.less": {
+      "sourceSha256": "7fed7a76a0139d26cc9f24aafd5750e29bb5bf08fe5442e5a1e272d15d0c3922",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Schedule/Agenda/Agenda.less": {
+      "sourceSha256": "681a5b6a37404cab8d2add977dfcaed130f816d7d7667ab9a1a0c8f9abd94ba4",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Schedule/Schedule.less": {
+      "sourceSha256": "55f9e8ca1b872206c611b91347101b9b4c04e5b2825a15a9b94d772301c4cdf9",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/LiveTvDetails/Schedule/Timeline/Timeline.less": {
+      "sourceSha256": "10c8e5827402fd840e5c4f9de58b10c14492cb3ee012c384d26a8b017446fa13",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/MetaDetails.js": {
+      "sourceSha256": "a8b3acfcd60480a4fb857e92000b8656457ed19952e6d72494f0826b6f26d408",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/Stream.js": {
+      "sourceSha256": "8055fc9e8b1c56bcbd3dff017beb2813acdd79d4c15d44e0bcd86faf3449b652",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/StreamPlaceholder/PlayIconCircleCentered/PlayIconCircleCentered.js": {
+      "sourceSha256": "0cd32b88550804e540bf495e09fb939e1e7a3e75744bb0f1e2f3d9d754fb7273",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/StreamPlaceholder/PlayIconCircleCentered/index.js": {
+      "sourceSha256": "9f226fdcbb4f970c25ee78ea0f4cd8ac553e2c110096e8a224cd5a28345ece24",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/StreamPlaceholder/PlayIconCircleCentered/styles.less": {
+      "sourceSha256": "a409d629b16b8837a5159907e3b0e1dec6af05a9aa07fac506234056bac20df0",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/StreamPlaceholder/StreamPlaceholder.js": {
+      "sourceSha256": "f492aa607b9c57bbb42b18945044da29af17453cc5ee4bcf4443c0bc1c6e6d84",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/StreamPlaceholder/index.js": {
+      "sourceSha256": "083abeccb00e0692e641f43fd8d8e39be665a48777b130fb0199d6f22f11e9d2",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/StreamPlaceholder/styles.less": {
+      "sourceSha256": "aa1d4019325a9c53dc224a004bd6e675101af7d0eb012dd72618921b156f81dc",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/index.js": {
+      "sourceSha256": "bc778f30e3ef279c442aa3951b1b1ad5d637b6b8664ab106549db0c8e742694e",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/Stream/styles.less": {
+      "sourceSha256": "fa7771048617a5cec8606463ed0b83b9c2780fbe0bd9543ce3a32b257d590257",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/StreamsList.js": {
+      "sourceSha256": "3cc3610cffa53f30e08185b593e8e2f5f066fc1089970ceab45e884e55ff6db6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/index.js": {
+      "sourceSha256": "7e8c57caa52b766761098f3523ed8515e6beeae2f3fdffe59072b9e6cfca90df",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/StreamsList/streamListState.js": {
+      "sourceSha256": "02c25344c7c24e5cbc0a400a8a8efc739756cfdc537934b84d027a81f40e566e",
+      "upstreamNotice": null
+    },
+    "src/routes/MetaDetails/StreamsList/styles.less": {
+      "sourceSha256": "0db318183252ac65c4db7a54587ba6606a3e79b0157ddd9fe86455f5f68591af",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/SeasonsBar/SeasonsBar.js": {
+      "sourceSha256": "014120a28e5fa75217c230bfbde4adb0e4b3f8326a06b9c00ee0d5377d4be6bb",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/SeasonsBar/SeasonsBarPlaceholder/SeasonsBarPlaceholder.js": {
+      "sourceSha256": "2a95ac458b51e8db48dd282e86b11a2a9452fe74502416e7c3ec0a8db08877e0",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/SeasonsBar/SeasonsBarPlaceholder/index.js": {
+      "sourceSha256": "3e9de0368d9b719171a1ec3b9f02a14ef1298c0c4e64d8bb27184c03a027b69c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/SeasonsBar/SeasonsBarPlaceholder/styles.less": {
+      "sourceSha256": "cc800ccba6f8b90933f87b8133e121c0bb48de5fc99123ed92f7e7193833fca8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/SeasonsBar/index.js": {
+      "sourceSha256": "22df12596641a580e9702e2e9bc2e17b0f45483d249312d59be418e38a5b0195",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/SeasonsBar/styles.less": {
+      "sourceSha256": "9add40dfa37e6e910f556d364e65b41996a10de0b357b7ba43444fbad18abc28",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/VideosList.js": {
+      "sourceSha256": "eb6fbc2ff6ec63d2953b2459dc637792c5b26b74025c25369e4ecbfffc7c953b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/index.js": {
+      "sourceSha256": "880834a04594ec72f9560eb04533d53d6d825a810575cc9096bc3fd555a9dbb6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/VideosList/styles.less": {
+      "sourceSha256": "153764f4c7cbd56eee02135c5e09e0df0ec1891e2d52c6f2f8b11b135fbdca44",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/index.js": {
+      "sourceSha256": "24f9cd90108a536fdeb5386d81416fdcb6421920569159bb943af5ac3e883754",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/styles.less": {
+      "sourceSha256": "91bf0c8d911c90b435cf45c92c5ab82788d0adadc0529584393c05bb1ee0694e",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/useMetaDetails.js": {
+      "sourceSha256": "0484d45d6c775706bab40553202a704256849146ff43659e20da6625a7550da1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/MetaDetails/useSeason.js": {
+      "sourceSha256": "dc9f363d76fc09e7bab8fd34136e2a8ff458ed295af0de94c6c814668d205069",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/NotFound/NotFound.js": {
+      "sourceSha256": "aa82c8d182271abb928f144a3f2c6dac9b2b8219e9b13b4b1c62a928dc96d2b4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/NotFound/index.js": {
+      "sourceSha256": "69d9410fc4505840500eaedb2c48a987b0c28a5e94781261a04ed3c267655f50",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/NotFound/styles.less": {
+      "sourceSha256": "e52025ab0bb078df2868404a9bc6a20938dd4342fdd3d720cef7a60b04f13b3a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/AudioMenu/AudioMenu.less": {
+      "sourceSha256": "a8a7ec3c84bf79821a156fc3d6e2805e2fd117949794ebeee892876317c31fd8",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/Buffering/Buffering.less": {
+      "sourceSha256": "7c7ff18e9975037443af60e895584217e09578d6ed1e7edbc8f142614b96e256",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/CastDevicesMenu/styles.less": {
+      "sourceSha256": "aae2ad0965a28e6257d12ffd929de32b5489920ff542a01a3e2a531362b0c41d",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/ControlBar.js": {
+      "sourceSha256": "ffc21f5c2986c68ebb2133759a8c1490ecb026ef21421979dcbf9c55f35bb376",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/SeekBar/SeekBar.js": {
+      "sourceSha256": "addb00d88b88a353ecacd95ac32228d6681281bbcaf4a20eeed3f2b401d54d60",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/SeekBar/formatTime.js": {
+      "sourceSha256": "95dd01bccdc2b97009a416c9be59abbc1b2a552cb3a76ab365b28bf12d8dd8a1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/SeekBar/index.js": {
+      "sourceSha256": "c7120f9dfa238fee33060f2866485d31caad32c057d16feced6df548165cc9ba",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/SeekBar/styles.less": {
+      "sourceSha256": "3f9d66e1363a9da4247321e5bf335dc1b9aebfd0ff8bd614f8af57041d3c04b7",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/VolumeSlider/VolumeSlider.js": {
+      "sourceSha256": "1722eb8922e93c329631bde250ff6122ae4f1e929d9e1a5549386e72b5472ba4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/VolumeSlider/index.js": {
+      "sourceSha256": "cbc98dcb0e31d7705c2b4d35883c419c1ab254f4e00970d74d3fa18991a13053",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/VolumeSlider/styles.less": {
+      "sourceSha256": "e64adad5c99733aa4b11de35ee2430995148169fa0db304e1e36c34e557db397",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/index.js": {
+      "sourceSha256": "7d9f0d10faada51f151cf00694377c94093df9ccb499cad9b9484072e18db1ea",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/ControlBar/styles.less": {
+      "sourceSha256": "30e387a3234e307d3a6bd5d11ba7474db3787d901bbe3ca5d81f7c4c21b30f2b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Error/Error.js": {
+      "sourceSha256": "f0b20538277bd04ae81d62992ce672cb4f35fd91a1761f1050c1d88257742aba",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Error/index.js": {
+      "sourceSha256": "48a8ddf63dfd6b7d45975cc436121d0e62f8cdae2f5f412af96857d694cc6aff",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Error/styles.less": {
+      "sourceSha256": "0616fe2727996f632bfe693cb106abb63a06b1d1c9ffedcf85c58039dad1b215",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Indicator/Indicator.less": {
+      "sourceSha256": "a692cb27303e4b55a288c5a23c090e7b8ff3b9b2fef57f73542aaaae5c0afb3a",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/NextVideoPopup/NextVideoPopup.js": {
+      "sourceSha256": "3382ce57926cc5c3586a573414ef66456916f2763bc17363d0ccac72bc80f039",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/NextVideoPopup/index.js": {
+      "sourceSha256": "ad08f1a5b15af2ab6e74855c4029b6616583171ecaf6f7cc6f0b764b235c8e81",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/NextVideoPopup/styles.less": {
+      "sourceSha256": "daf160dcaba2f4bdeaa752e430f66a9b42a35e19002764cfeb90e7edada3e45a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/OptionsMenu/Option/Option.js": {
+      "sourceSha256": "bad058b7f0583f05b1d3581ad960ec84b87690b4cdce0fb129714b748c7284a5",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/OptionsMenu/Option/index.js": {
+      "sourceSha256": "a5c17418cf71ba363b4826926de9588b182e23d2c2d7ae555aa0b4a634c3bb01",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/OptionsMenu/Option/styles.less": {
+      "sourceSha256": "8bf3cfc8cbc273abfc0c66f55406d7040706a64d1b151bc03973758847a85be3",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/OptionsMenu/OptionsMenu.js": {
+      "sourceSha256": "4a64ed88b82cf0156a967aa9efbbaaa42039bac560fdfb7fc0352d06db7639c6",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/OptionsMenu/index.js": {
+      "sourceSha256": "07ec6e013305e3b1c47009cc77f4975c0928490c380bd2df96faf33c08a20f70",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/OptionsMenu/styles.less": {
+      "sourceSha256": "7f120769920c5d2c9b160b994622000eab2d76e2189648949c2d00138d2587f7",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Player.js": {
+      "sourceSha256": "1ea07d994bbc974faf2c39ec4ff332fea3fb0f6db0d7048060d793693685f5b8",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/SideDrawer/SideDrawer.less": {
+      "sourceSha256": "2940e0bdb4de6dfa6448621023a597b96ce4fb76ddef6b6a7b8fa00072706576",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Player/SideDrawerButton/SideDrawerButton.less": {
+      "sourceSha256": "951d80f578d505e823135d944ec4e0ea6cefcbeb675f77d5e9b63207b506e283",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Player/SpeedMenu/SpeedMenu.js": {
+      "sourceSha256": "db7184c8e966442519e7154b5a75b1629cacd6a491be1d0ed0d68985dc80dc82",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/SpeedMenu/index.js": {
+      "sourceSha256": "c0eaabffa15404ef170f1df8151fe417661d0625c2df45bb4a941cfd8e1a7b7b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/SpeedMenu/styles.less": {
+      "sourceSha256": "b9c3ab58af66b4af622da269614510c4af6810f85bd596ce98c73f6fbcd562dd",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Player/StatisticsMenu/StatisticsMenu.js": {
+      "sourceSha256": "ee7becb75385465757b65078bfe4873d3b634a4370b42db965523a092a6169ad",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/StatisticsMenu/index.js": {
+      "sourceSha256": "0d7dfdc8be2999a3e4a2418e8176d4fc5dc4c6c020d628318582e2d87513e635",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/StatisticsMenu/styles.less": {
+      "sourceSha256": "ccde7110b927ff91ff0a426fef0f10e1d69e290d215ef9645dcdff92e8a4f07a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/StreamGuide.js": {
+      "sourceSha256": "237c6ffa4a0e61831f21653c8a1a526109b2718a6e5169e909d7455ce20be0ca",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/StreamGuide.less": {
+      "sourceSha256": "a896e1a2276d7f3bad38cf67c1a90c2803d363f5f713dc1960edea97d8da43d7",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/SubtitlesMenu/Stepper/Stepper.less": {
+      "sourceSha256": "2a406f29b8dff0039e4b5956c904eb5b64ff7434ae3595b7fad0917371d72808",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/SubtitlesMenu/SubtitleVariant/SubtitleVariant.less": {
+      "sourceSha256": "8edfd5e43bb2378ffa3111061c2c3d4f914eee41521b917d5c9def9242afbec5",
+      "upstreamNotice": "// Copyright (C) 2017-2026 Smart code 203358507"
+    },
+    "src/routes/Player/SubtitlesMenu/SubtitlesMenu.js": {
+      "sourceSha256": "7674400f2d5eab6a9b98b9cb66650f6326a258f6a04d5e1ca47b751199eee45b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/SubtitlesMenu/index.js": {
+      "sourceSha256": "8c366f5e82eedd6a0f65c1f475d303c75a9f293b8b02dc6bb9d4b1ce00c722f9",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/SubtitlesMenu/styles.less": {
+      "sourceSha256": "984ec9d1a3e649ae82e633235862f73e18be6cccb83a9109349879e4fb108415",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Video/Video.js": {
+      "sourceSha256": "793f39056caa7526d710e9fd36d9b6d0abce05fad32b1356ef2a94ceee6a87c5",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Video/index.js": {
+      "sourceSha256": "680ee9cbf1b2571c3a02f90cd9c3a551cd792aa199447e9da4ebb852e68c4e66",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/Video/styles.less": {
+      "sourceSha256": "53463c3697378b0483406781c100ee92a2b37d5c8e978731ff726d6f05d78dde",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/VideosMenu/VideosMenu.js": {
+      "sourceSha256": "94500faffcad08b2471b29f7d3ac93b9a1e7701c07f15adc0ca11c243b4e56f1",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/VolumeChangeIndicator/VolumeChangeIndicator.js": {
+      "sourceSha256": "91f6893168e1d98c236fde7205035de19473ec7c863c4dddcbea03ffc8140700",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/VolumeChangeIndicator/index.js": {
+      "sourceSha256": "2217319e7fced0685eed6f4e065864c3aaa626baa961e1df6fc81ac7657833ce",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/VolumeChangeIndicator/styles.less": {
+      "sourceSha256": "28f43739e78714508755b09911902d63ae781648c278b124ce1e6ad6475efa3c",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/index.js": {
+      "sourceSha256": "93051a2fcf8aaaa1ffce20b049bc78abb816170ea86e8d9c865b19838ca107ae",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/localSubtitleEncoding.js": {
+      "sourceSha256": "647d53070563db476816bf7d921d60b9cff4a1862092f64aaa51efd0a1cafc24",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/playbackPolicy.js": {
+      "sourceSha256": "34db33caae201694acc21742e7658c2aebfe4b3eb9fda7302691167e16be1b0b",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/playbackRecovery.js": {
+      "sourceSha256": "199b83e3966a32467aef07d0f06d3f08856ce41c915fbf9f31a3e0d705a235b5",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/playbackTelemetry.js": {
+      "sourceSha256": "93634095494640bb33260fae1846cc83422f84036c6007ce92aae52d843ec200",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/soundRecovery.js": {
+      "sourceSha256": "e88731ef31ff4b5d817967e51bd7ab707399fb78b394fa51059ecc1eba9197d2",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/styles.less": {
+      "sourceSha256": "1b3b606ab44ae482b2b2e8c89c5f6416fe44eb8e22c150edf1fdebdcc150fa90",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/subtitleCueStyle.js": {
+      "sourceSha256": "69a373b44725cbe7e7938620e4166b310fe13db6344aaa82337e6c9f089d5d88",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/subtitleLanguage.js": {
+      "sourceSha256": "7817aa5df8e849477dc10dcfcf4091f932dd62bccf29b145fecf9308adb07431",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/subtitleRenderer.js": {
+      "sourceSha256": "99057dd5a9569371b0db580d28cfa0cae9dff23dfccd814bc5be9740f0d122ab",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/usePlaybackMonitor.js": {
+      "sourceSha256": "fb9cca22e85f6f0dabc52e4c9a9535c987b7c3ea5a026c4e498ed5dda97b9266",
+      "upstreamNotice": null
+    },
+    "src/routes/Player/usePlayer.js": {
+      "sourceSha256": "a0603cbf8f1194f1d1956a254c041f85642a8d43d6bfd5766a73c60ee423c9a4",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Player/useVideo.js": {
+      "sourceSha256": "48a2be4398cccb45f229f183bb931c41294f721ee9d3195d10f90d1cce5b7dc0",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Search/Search.js": {
+      "sourceSha256": "a55a3bd5de3c50954902211ea74b3022ea8a6bd6d44e6184ea4a67b51e2568aa",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Search/index.js": {
+      "sourceSha256": "5dd9ddfdff523d252ef962878ed32ad1b38e0bce94eaa705226e7608242b2802",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Search/styles.less": {
+      "sourceSha256": "cdea639daeb6f0bd8e243eebc75ab3d6cc64362d3ed80e068f734822a34e9e3e",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Search/useSearch.js": {
+      "sourceSha256": "81bdf13e76a6b6357bed1aa11c4678e07cb3cb0ae46970f19dd6d0c90f473b6a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Settings/General/General.less": {
+      "sourceSha256": "f99f11c3181642fdc82b304097e1af99dd56c1d709bb99e540d6fbc25679d5b3",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/General/User/User.less": {
+      "sourceSha256": "e3430ec1ba4a32271afac481a49dde4f2cacc86bb8cfa3de237291a9d34b19dd",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/General/useDataExport.js": {
+      "sourceSha256": "0296be22029be22c1cfa99ba0040e1716b13c2353bf11789525f03246e33fd0a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/routes/Settings/Info/Info.less": {
+      "sourceSha256": "57d3854f23c42c58a501adf53ff6ae59669b2392d866eee51621bd302d4f3b23",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/Menu/Menu.less": {
+      "sourceSha256": "f1f9ccbcbacab8bc47625982553ce8401d0c8b8483924f5d509c4a5f82570561",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/Settings.less": {
+      "sourceSha256": "02f7b77bf9c6ecffc46400305651592b65716e6213e0304172904ac7b0226eba",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Settings/Shortcuts/Shortcuts.less": {
+      "sourceSha256": "d16dff001b2b3408e7956d0d92bb97d352cefdfde4e9f0bb4cffb4094b230e5e",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/Streaming/Streaming.less": {
+      "sourceSha256": "95eac49e66e9615609ab08fe64c5516a0fa22127c36b3bcc28717c9899a18184",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/Streaming/URLsManager/AddItem/AddItem.less": {
+      "sourceSha256": "8ae35def74fd404f977aabb3f16e4e5890f3a47bcc9e13999a64b746eebd1500",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Settings/Streaming/URLsManager/Item/Item.less": {
+      "sourceSha256": "5159a3b0642c13a3359173f2a6012bcdf51530dada8bc56c134faac9bfbfe366",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Settings/Streaming/URLsManager/URLsManager.less": {
+      "sourceSha256": "a4c89535d3623cc6f734e4dacd58058f90e77dab9c9e004787b53049d35ad7b1",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Settings/Streaming/URLsManager/useStreamingServerUrls.js": {
+      "sourceSha256": "6a84e2a0d3ac0ab378fe625b441d48a19dd98cece96fb51b554d5b3c946c8715",
+      "upstreamNotice": "// Copyright (C) 2017-2024 Smart code 203358507"
+    },
+    "src/routes/Settings/components/Category/Category.less": {
+      "sourceSha256": "521a76101527af6686eb1e3be3f06ff2ec6ca4902100ebd75f169137a0fc4d39",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/components/Link/Link.less": {
+      "sourceSha256": "85b73b6bb75f0f466574d3fa90d7b48bd2b124d828cff9eb0dc4cd07918c3b48",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/components/Option/Option.less": {
+      "sourceSha256": "faf58844a19c1774fe3243c07908f0cd2e026b402c18bfc4c7a244d80bbff462",
+      "upstreamNotice": null
+    },
+    "src/routes/Settings/components/Section/Section.less": {
+      "sourceSha256": "cbb1f813ffb3aae030f438ad66d85008cdad2e1aca95faab609641dbbf49d079",
+      "upstreamNotice": null
+    },
+    "src/routes/index.js": {
+      "sourceSha256": "ab0aa28c78f867a3bbee68d4c1b1b67bc4ff4ef84fbfc0d8138b3d0b9cb6c7cb",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/Chromecast/Chromecast.js": {
+      "sourceSha256": "dd96eba4f90d495353cc23d18611e74d78b1f4c315a8bb1de96262d84b67e84e",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/Chromecast/ChromecastTransport.js": {
+      "sourceSha256": "5986796b6de0ffea3b8e1bd8f1f446d9aa5d2fcc326d5871d053e61969384d6d",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/Chromecast/index.js": {
+      "sourceSha256": "302ca2f4cdbf1a2cafd651d35c83b6bc8d75226bfafdfb6244b1707c66a93806",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/ServicesContext/ServicesContext.js": {
+      "sourceSha256": "f9050d6d96a18cf333402063a42f550a804b045366760f29d4c18c1038e20a42",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/ServicesContext/ServicesProvider.js": {
+      "sourceSha256": "b5234df56412162ef0821ce601a4916aeda73418bb620336507f753987ba5799",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/ServicesContext/index.js": {
+      "sourceSha256": "a49af449a27ecc83650cbec9bd4b36bf5dc064cca3b7df5dbee6f26b0cbd151b",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/ServicesContext/useServices.js": {
+      "sourceSha256": "4ddbfb9e3e9c8a4b5a38a3c57855d7defc93b93c8752a5a8e60e232eb1c395fa",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/services/index.js": {
+      "sourceSha256": "b265fb7193f11f324e64b63c481aa14f653401ac86e58e858610355a82bf4b8a",
+      "upstreamNotice": "// Copyright (C) 2017-2023 Smart code 203358507"
+    },
+    "src/translations/sourceLanguage.js": {
+      "sourceSha256": "17c028176c6c53843416b0489563a5892da6c71b7a4d45beac693b74ff2d5eee",
+      "upstreamNotice": null
+    }
+  }
+}

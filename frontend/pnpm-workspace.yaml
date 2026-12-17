@@ -1,0 +1,20 @@
+minimumReleaseAgeExclude:
+  - '@stremio/*'
+
+blockExoticSubdeps: false
+
+patchedDependencies:
+  '@stremio/stremio-video@0.0.103': patches/@stremio__stremio-video@0.0.103.patch
+
+# Script commands must never repair/install dependencies implicitly.
+verifyDepsBeforeRun: error
+
+# Keep explicit installs and later script checks on the same safe policy.
+ignoreScripts: true
+ignorePnpmfile: true
+# pnpm 11.8.0 status checks require an explicit empty list when hooks are ignored.
+pnpmfile: []
+
+# The scoped native rebuild keeps the existing video patch and dependency graph.
+overrides:
+  '@stremio/stremio-video@0.0.103>@stremio/libass-wasm': file:./.local/vendor/stremio-libass-wasm-4.2.7-streamio.1.tgz

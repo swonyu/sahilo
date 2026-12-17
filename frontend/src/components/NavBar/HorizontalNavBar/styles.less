@@ -1,0 +1,326 @@
+// Copyright (C) 2017-2024 Smart code 203358507
+
+@import (reference) '~@stremio/stremio-colors/less/stremio-colors.less';
+@import (reference) '~stremio/common/screen-sizes.less';
+
+.horizontal-nav-bar-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--horizontal-nav-bar-size);
+    padding-inline-end: 1rem;
+    overflow: visible;
+    padding-top: var(--safe-area-inset-top);
+    box-sizing: content-box;
+
+    .logo-container {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--vertical-nav-bar-size);
+        height: var(--horizontal-nav-bar-size);
+
+        .logo {
+            flex: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            object-position: center;
+            object-fit: contain;
+            opacity: 0.9;
+        }
+    }
+
+    .back-button-container {
+        margin-inline-start: max(0rem, calc(1rem - var(--safe-area-inset-left)));
+    }
+
+    &[dir='rtl'] .back-button-container {
+        margin-inline-start: max(0rem, calc(1rem - var(--safe-area-inset-right)));
+        .icon { transform: scaleX(-1); }
+    }
+
+    .release-badge {
+        flex: none;
+        margin-inline-end: 0.75rem;
+        padding: 0.3rem 0.55rem;
+        border: 1px solid #625079;
+        border-radius: 0.5rem;
+        color: #ddc9ff;
+        background: #292234;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    @media only screen and (max-width: 800px) {
+        .release-badge { display: none; }
+    }
+
+    .title {
+        flex: 4 0 0;
+        padding: 0 1rem;
+        font-size: 1.2rem;
+        font-style: normal;
+        font-weight: 500;
+        letter-spacing: 0.01rem;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: @color-secondaryvariant2-light1-90;
+    }
+
+    .search-bar {
+        height: 3.25rem;
+        width: 30rem;
+    }
+
+    .buttons-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        overflow: visible;
+    }
+
+    .atlas-link {
+        background: transparent;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0 0.8rem;
+        border: 1px solid #9b82d4;
+        border-radius: 0.6rem;
+        color: #e4d7ff;
+        font-size: 0.9rem;
+        text-decoration: none;
+        &:focus-visible { outline: 2px solid #c6afff; outline-offset: 3px; }
+    }
+
+    .hdr-indicator {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        height: 3.5rem;
+        padding: 0 0.5rem;
+        opacity: 1;
+        user-select: none;
+
+        .icon {
+            flex: none;
+            width: 3rem;
+            height: 1.5rem;
+            color: var(--primary-foreground-color);
+            opacity: 1;
+        }
+    }
+
+    .button-container {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 0.75rem;
+        opacity: 1;
+
+        .icon {
+            flex: none;
+            width: 2rem;
+            height: 2rem;
+            opacity: 1;
+        }
+
+        .active() {
+            background-color: var(--overlay-color);
+            opacity: 1;
+
+            .icon {
+                color: var(--primary-foreground-color);
+                opacity: 1;
+            }
+        }
+
+        &:global(.active) {
+            .active();
+        }
+
+        @media (pointer: fine) {
+            &:hover {
+                .active();
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: @minimum) {
+    .horizontal-nav-bar-container {
+        justify-content: space-between;
+        padding-inline-end: 0;
+
+        .logo-container {
+            width: var(--horizontal-nav-bar-size);
+        }
+
+        .button-container {
+            margin: 0 1rem;
+
+            &:not(.back-button-container):not(.menu-button-container) {
+                display: none;
+            }
+        }
+    }
+}
+
+// Streamio Atlas: glass top bar, pill actions, ember brand mark
+.horizontal-nav-bar-container {
+    .logo-container {
+        .logo {
+            width: 2.3rem;
+            height: 2.3rem;
+            opacity: 1;
+            border-radius: 0.5rem;
+        }
+    }
+
+    .release-badge {
+        padding: 0.25rem 0.7rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        color: #c9c9d3;
+        background-color: rgba(255, 255, 255, 0.05);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .search-bar {
+        height: 3rem;
+        min-height: ~"max(44px, calc(44px / var(--interface-scale, 1)))";
+        width: min(34rem, 42vw);
+    }
+
+    .atlas-link {
+        min-height: 2.5rem;
+        padding: 0 1.05rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: #ececf1;
+        background-color: rgba(255, 255, 255, 0.06);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: background-color 150ms ease, border-color 150ms ease;
+
+        &:hover {
+            border-color: rgba(255, 255, 255, 0.24);
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-outline-size, 2px) solid var(--focus-ring-color);
+            outline-offset: 2px;
+        }
+    }
+
+    .button-container {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 999px;
+
+        .icon {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+    }
+}
+
+// Streamio Atlas: compact phone header (Account and Atlas live in the profile menu; the mic button opens the assistant)
+.horizontal-nav-bar-container {
+    .atlas-link {
+        white-space: nowrap;
+    }
+}
+
+@media only screen and (max-width: @minimum) {
+    .horizontal-nav-bar-container {
+        gap: 0.25rem;
+
+        .atlas-link, .release-badge {
+            display: none;
+        }
+
+        .search-bar {
+            flex: 1 1 auto;
+            width: auto;
+            min-width: 0;
+            height: 2.75rem;
+        }
+    }
+}
+
+// One search field and one account menu keep the shared header consistent.
+.horizontal-nav-bar-container {
+    gap: 0.75rem;
+    .logo-container:focus-visible, .button-container:focus-visible {
+        outline: var(--focus-outline-size, 2px) solid var(--focus-ring-color);
+        outline-offset: 3px;
+    }
+    .search-bar { flex: 0 1 38rem; min-width: 0; }
+    .buttons-container { flex: none; gap: 0.5rem; }
+    .button-container {
+        min-width: 44px; min-height: 44px;
+        padding: 0; border: 0; color: var(--primary-foreground-color); background: transparent;
+        font: inherit; cursor: pointer; opacity: 1;
+        .icon { opacity: 1; color: var(--primary-foreground-color); }
+    }
+    .menu-button-container {
+        width: auto; gap: 0.5rem; padding: 0 1rem;
+        border: 1px solid #ffffff24; background: #ffffff0a;
+    }
+    .account-label { font-size: 0.85rem; font-weight: 600; }
+    @media only screen and (max-width: @minimum) {
+        gap: 0.25rem;
+        .logo-container { width: max(44px, 2.75rem); min-width: 44px; min-height: 44px; }
+        .search-bar { flex: 1 1 auto; height: max(44px, 2.75rem); }
+        .button-container { margin: 0 0.35rem; }
+        .menu-button-container { margin: 0; padding: 0; width: 44px; border-color: transparent; background: transparent; }
+        .account-label { display: none; }
+    }
+}
+
+// Give the active query a complete row without shrinking its native controls.
+@media only screen and (max-width: 400px) and (orientation: portrait) {
+    .horizontal-nav-bar-container:has(> .search-bar:global(.active)) {
+        display: grid;
+        grid-template-columns: minmax(44px, 1fr) auto;
+        grid-template-rows: max(44px, 3rem) max(44px, 2.75rem);
+        gap: 0.5rem;
+        padding-inline: 0.5rem;
+
+        .logo-container {
+            grid-column: 1;
+            grid-row: 1;
+            height: 100%;
+        }
+
+        .buttons-container {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: end;
+        }
+
+        .search-bar {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}

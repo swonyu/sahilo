@@ -1,0 +1,17 @@
+.local/
+.env
+.env.*
+node_modules/
+.DS_Store
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.p12
+*.tgz
+*.tar.gz
+__pycache__/
+coverage/
+frontend/build/
+frontend/assets/books/pdfjs/

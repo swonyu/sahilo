@@ -1,0 +1,12 @@
+/node_modules
+/build
+/yarn.lock
+/npm-debug.log
+.DS_Store
+.prettierignore
+
+# Verified native dependency artifacts are prepared explicitly.
+/.local/
+/assets/books/pdfjs/
+/coverage/
+__pycache__/

@@ -1,0 +1,170 @@
+// Copyright (C) 2017-2024 Smart code 203358507
+
+@import (reference) '~stremio/common/screen-sizes.less';
+
+.main-nav-bars-container {
+    position: relative;
+    z-index: 0;
+    overflow: clip;
+    margin-left: var(--safe-area-inset-left);
+    margin-right: var(--safe-area-inset-right);
+    width: calc(100% - var(--safe-area-inset-left) - var(--safe-area-inset-right));
+    height: calc(100% - var(--safe-area-inset-bottom));
+    --search-menu-bottom-inset: 0px;
+    --search-menu-left-inset: 0px;
+
+    .horizontal-nav-bar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+    .vertical-nav-bar {
+        position: absolute;
+        top: calc(var(--horizontal-nav-bar-size) + var(--safe-area-inset-top));
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+    .nav-content-container {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: calc(var(--horizontal-nav-bar-size) + var(--safe-area-inset-top));
+        right: 0;
+        bottom: 0;
+        left: var(--vertical-nav-bar-size);
+        z-index: 0;
+    }
+
+    .page-heading {
+        flex: none;
+        padding: 1.25rem 1.5rem 0.25rem;
+
+        &.page-heading-compact {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            column-gap: 1rem;
+            padding: 0.5rem 1.5rem 0;
+
+            .page-heading-link { margin-top: 0; }
+        }
+
+        h1 { margin: 0; font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 750; line-height: 1.3; letter-spacing: -0.035em; }
+        p { margin: 0.4rem 0 0; max-width: 54rem; color: var(--workspace-muted-color); font-size: 0.92rem; line-height: 1.5; }
+
+        .page-heading-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin-top: 0.5rem;
+            color: #ffaaa1;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+
+            &:focus-visible { outline: 2px solid #ffb0a9; outline-offset: 3px; border-radius: 2px; }
+        }
+    }
+
+    .page-body {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+    }
+}
+
+@media only screen and (max-width: @minimum) {
+    .main-nav-bars-container {
+        --search-menu-bottom-inset: var(--vertical-nav-bar-size);
+
+        .page-heading {
+            padding: 0.85rem 1.25rem 0.25rem;
+            &.page-heading-compact { padding: 0.5rem 1.25rem 0; }
+        }
+        .nav-content-container {
+            left: 0;
+            bottom: var(--vertical-nav-bar-size);
+        }
+
+        .vertical-nav-bar {
+            top: initial;
+        }
+    }
+}
+
+.main-nav-bars-container {
+    .skip-content {
+        position: absolute; top: 0.5rem; left: 0.5rem; z-index: 10;
+        transform: translateY(-150%); min-height: 44px; padding: 0.65rem 1rem;
+        border: 2px solid #ffb4ac; border-radius: 0.75rem;
+        background: #17151d; color: #fff; font: inherit;
+        &:focus-visible { transform: none; outline: 2px solid #fff; outline-offset: 2px; }
+    }
+    .page-body:focus-visible { outline: 2px solid #ffb4ac; outline-offset: -3px; }
+    .page-heading { padding-block: 0.85rem 0.5rem; }
+    .page-heading p { max-width: 58ch; }
+}
+
+@media (max-height: 500px) {
+    .main-nav-bars-container {
+        .page-heading, .page-heading.page-heading-compact { padding: 0.25rem 1rem; }
+        .page-heading h1 { font-size: 1.1rem; }
+        .page-heading p, .page-heading .page-heading-link { display: none; }
+    }
+}
+
+
+// A bottom rail and tall header leave no route space in enlarged short windows.
+// Keep the existing destinations in a scrolling side rail for this layout only.
+@media (max-width: @minimum) and (max-height: 350px) and (orientation: landscape) {
+    .main-nav-bars-container {
+        --horizontal-nav-bar-size: 44px;
+        --vertical-nav-bar-size: 4.5rem;
+        --search-menu-bottom-inset: 0px;
+        --search-menu-left-inset: var(--vertical-nav-bar-size);
+
+        .nav-content-container {
+            top: calc(var(--horizontal-nav-bar-size) + var(--safe-area-inset-top));
+            bottom: 0;
+            left: var(--vertical-nav-bar-size);
+        }
+
+        .vertical-nav-bar {
+            top: calc(var(--horizontal-nav-bar-size) + var(--safe-area-inset-top));
+            bottom: 0;
+        }
+
+        .horizontal-nav-bar :focus-visible { outline-offset: -3px; }
+    }
+}
+
+// Browsing controls must leave room for complete posters in short phone viewports.
+@media only screen and (max-width: @minimum) {
+    .main-nav-bars-container .page-heading.page-heading-discover {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding: 0.35rem 1.25rem;
+
+        p { display: none; }
+        .page-heading-link { margin-top: 0; }
+    }
+}
+
+// Reserve both control rows only while editing in a narrow portrait header.
+// The shared size also bounds route content, suggestions and the account menu.
+@media only screen and (max-width: 400px) and (orientation: portrait) {
+    .main-nav-bars-container:has(> .horizontal-nav-bar > :global(.active)) {
+        --horizontal-nav-bar-size: calc(max(44px, 3rem) + max(44px, 2.75rem) + 0.5rem);
+    }
+}
