@@ -25,7 +25,7 @@ Cinema serves the [fixed movie and TV preset](../README.md#cinema-settings) to s
 
 ## Local data and features
 
-All account and activity data stays under **.local/**. Keep that directory out of version control and shared archives. People with access to the local OS account can read it.
+The gateway stores viewer accounts and libraries under **.local/**. Keep that directory out of version control and shared archives. People with access to the local OS account can read it. The [browser also stores library records and playback preferences](../docs/development.md#trace-a-missing-title).
 
 - The default profile needs no add-ons. Original geometric samples exercise the avatar picker and reader. The catalog contains bibliographic records. [Optional reading files and credits](integrations/data/README.md) explain how to add matching editions.
 - Remote providers are disabled by default. **SAHILO_ALLOW_REMOTE=1** opts in to external provider requests and relaxes the browser’s local-only policy. Integrations still require their own configuration and rights to the material. Queries and requests can reach third parties when enabled.

@@ -2,7 +2,7 @@
 
 Sahilo is a self-hosted web app for **movies and TV series**. Browse film collections, pick an episode and adjust Arabic subtitles. A React client handles discovery and playback. A Node.js gateway manages sign-in, libraries and the titles that qualify for the community shelf.
 
-[Movie and TV settings](#cinema-settings) · [Movie collections](frontend/src/routes/StreamingServices/movieCollections.js) · [Episode selection](frontend/src/routes/Details/useEpisodeNavigation.ts) · [Subtitle renderer](frontend/scripts/libass/README.md)
+[From a community pick to playback](docs/development.md) · [Movie and TV settings](#cinema-settings) · [Movie collections](frontend/src/routes/StreamingServices/movieCollections.js) · [Episode selection](frontend/src/routes/Details/useEpisodeNavigation.ts) · [Subtitle renderer](frontend/scripts/libass/README.md)
 
 ![Sahilo Home shows a featured movie above six TV series with illustrative artwork](docs/movie-discovery.jpg)
 
