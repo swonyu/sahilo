@@ -1,6 +1,6 @@
 # Sahilo gateway
 
-The Node gateway serves an authenticated web app, a searchable book catalog, reading progress, account settings and optional media integrations. The local edition has no accounts, private configuration or publisher files in the repository.
+The Node.js gateway serves Sahilo’s movie and TV client. It handles sign-in, viewer libraries, community picks and optional integrations. [Run the movie and TV check](../README.md#check-movie-and-tv-picks) with synthetic viewing histories. The public repository contains no account database or media subscription.
 
 ## Run locally
 
@@ -31,3 +31,21 @@ All account and activity data stays under **.local/**. Keep that directory out o
 Run **npm test** in this directory with the sibling frontend source present. Tests use loopback servers, generated data and mocked transports. The mail adapter tests use the OpenSSL command-line tool to create a temporary certificate. The filesystem tests exercise POSIX permissions and symbolic links. Run them on macOS or Linux.
 
 The assistant widget is optional. Its [version, checksums and MIT notice](assistant-assets/PROVENANCE.md) are included separately. The geometric account images keep older API identifiers for compatibility and contain no character art, photos or logos.
+
+## Check the optional reading catalog
+
+[Preview of the optional shelf](../docs/arabic-shelf.png)
+
+From the repository root, run this check with Node.js 22.15 or later. It needs no package install, renderer build or media files.
+
+```sh
+node gateway/books-lookup.test.mjs
+```
+
+The [test](books-lookup.test.mjs) searches for **Before Computers** using the [gateway's catalog search](integrations/books-catalogue.mjs#L72-L107). It finds two records for the same title, one from Open Book Publishers and one from the Directory of Open Access Books.
+
+The [discovery tests](integrations/books-discovery.test.mjs) cover a separate title, **What Works in Conservation**. If the local PDF is missing, search still returns the title. Read and download links appear once the file passes verification.
+
+```sh
+node gateway/integrations/books-discovery.test.mjs
+```

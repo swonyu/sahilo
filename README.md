@@ -1,26 +1,26 @@
 # Sahilo
 
-Sahilo is a media library and reading app with a React frontend and a Node.js gateway. Search more than 19,000 catalog records, browse Arabic titles, open a local PDF and pick up where you left off. The interface is in English and supports right-to-left reading.
+Sahilo is a self-hosted web app for **movies and TV series**. Browse film collections, pick an episode and adjust Arabic subtitles. A React client handles discovery and playback. A Node.js gateway manages sign-in, libraries and the titles that qualify for the community shelf.
 
-![Sahilo showing the Arabic Collections Online shelf with illustrated placeholders](docs/arabic-shelf.png)
+[Movie collections](frontend/src/routes/StreamingServices/movieCollections.js) · [Episode selection](frontend/src/routes/Details/useEpisodeNavigation.ts) · [Subtitle renderer](frontend/scripts/libass/README.md)
 
-The shelf shows catalog descriptions. Books, scans, recordings, account data and provider subscriptions are separate. You can explore the catalog and read your own documents without connecting a media provider.
+## Check movie and TV picks
 
-## Search the catalog offline
+**Should one person watching three episodes make a series trend?** Sahilo counts each qualifying viewer once per title. A movie or series needs three distinct participating accounts with qualifying activity in the past 30 days.
 
-From the repository root, run this check with Node.js 22.15 or later. It needs no package install, renderer build or media files.
-
-```sh
-node gateway/books-lookup.test.mjs
-```
-
-The [test](gateway/books-lookup.test.mjs) searches for **Before Computers** using the [gateway's catalog search](gateway/integrations/books-catalogue.mjs#L72-L107). It finds two records for the same title, one from Open Book Publishers and one from the Directory of Open Access Books.
-
-The [discovery tests](gateway/integrations/books-discovery.test.mjs) cover a separate title, **What Works in Conservation**. If the local PDF is missing, search still returns the title. Read and download links appear once the file passes verification.
+From the repository root, run this with Node.js 22.15 or newer. No installation, accounts, media files or network access are needed.
 
 ```sh
-node gateway/integrations/books-discovery.test.mjs
+node tools/movie-series.test.mjs
 ```
+
+The [test](tools/movie-series.test.mjs) uses fictional viewing histories and in-memory metadata responses. It runs the [gateway ranking](gateway/community-popularity.mjs#L39-L65) and the [Home client](frontend/src/routes/Board/communityClient.js#L20-L33) together.
+
+- A movie and a series qualify. Three episodes from one viewer still count once. A second film watched by only two people stays off the shelf.
+- The TV details arrive first. The [client restores the original ranking](frontend/src/routes/Board/discoveryClient.js) and builds the correct movie and series links.
+- If the third viewer opts out, neither title qualifies. The client requests no title details.
+
+For the 30-day boundary, removal rules and malformed records, run `node gateway/community-popularity.test.mjs`. The [gateway route](gateway/account-library.mjs#L86-L101) returns only the qualifying title IDs and types with the window and threshold. The [React shelf](frontend/src/routes/Board/CommunityShelf.js) renders their metadata.
 
 ## Build both parts
 
@@ -48,16 +48,18 @@ The [renderer guide](frontend/scripts/libass/README.md) explains the source chec
 ## Try it
 
 1. Open [Sahilo on this computer](http://127.0.0.1:8080). Use the **viewer** account and the random password in `gateway/.local/credentials/viewer.json`. Change it under **Account** and remove the initial password file when you no longer need it.
-2. Open **Books** and search for **Before Computers**. Expand **Details & download** on each result to compare the two sources. For Arabic scans, browse **Arabic books** and open **Details & source**. Some editions need a separately installed file.
-3. Open a PDF you have permission to use. Return to the shelf with **Back to books**.
+2. In **Services**, choose **Collections**. Select a collection to inspect its films in release order. The list uses bundled title data.
+3. For an episode, choose a series and a season from a configured source. The public repository includes no streaming subscription or media library. Only use sources you have permission to access.
 4. Sign out and stop the server with Control+C.
+
+The community shelf needs at least three participating viewers and access to title metadata. A new installation with one viewer and remote sources disabled starts without those picks.
 
 The gateway and its internal web server use loopback ports 8080 and 8081. Always enter through the gateway. Remote providers, email, account administration and streaming services are off or unconfigured by default. Keep `.local` private. This setup is for a single computer.
 
 ## Test and extend
 
 - [Gateway setup and tests](gateway/README.md) cover sign-in, port selection, local storage, optional integrations and the account tools.
-- [Frontend build and tests](frontend/README.md) cover playback, subtitles, reading, static delivery and the browser client.
-- [Catalog sources and optional files](gateway/integrations/data/README.md) explain the rights and checksums for each collection.
+- [Frontend build and tests](frontend/README.md) cover playback, subtitles, episode selection and static delivery.
+- [Data sources and credits](gateway/integrations/data/README.md) document the optional catalog files.
 
 The frontend adapts Stremio Web under the [GNU GPL version 2](frontend/LICENSE.md). The [client credits](frontend/README.md#source-and-credits) identify the upstream source, modified components and asset notices. Third-party software and catalog entries retain their own terms.

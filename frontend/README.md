@@ -1,6 +1,6 @@
 # Sahilo web client
 
-Sahilo combines a media library, reading tools and optional media sources in one React app. The interface is in English. Arabic titles, right-to-left reading and subtitle shaping are supported. The local gateway serves the compiled app and handles sign-in. No account data, provider credentials, full books or streaming service are included.
+The React client lets viewers browse movie collections, select TV episodes and adjust playback and subtitles. The interface is in English and supports Arabic subtitle shaping. The local gateway serves the compiled app and handles sign-in. The [movie and TV check](../README.md#check-movie-and-tv-picks) runs without a frontend build.
 
 ## Build
 
