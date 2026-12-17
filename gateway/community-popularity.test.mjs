@@ -66,6 +66,43 @@ test('series episodes and duplicate records contribute one title vote per accoun
   assert.deepEqual(run(libraries), [{ id: 'tt456', type: 'series' }]);
 });
 
+test('tied episodes count one qualifying watch in either order, even beside an incomplete update', () => {
+  const full = watched('tt456:1:1', { type: 'series' });
+  const other = watched('tt456:1:2', { type: 'series' });
+  const movie = watched('tt456');
+  const expected = [{ id: 'tt456', type: 'movie' }, { id: 'tt456', type: 'series' }];
+  const base = library([full, movie]);
+  for (const change of [{ timeWatched: 119999 }, { duration: 1500001 }, { lastWatched: null }]) {
+    const partial = { ...other, state: { ...other.state, ...change } };
+    for (const items of [[full, partial], [partial, full]]) {
+      const libraries = { [A]: base, [B]: base, [C]: library([movie, ...items]) };
+      assert.deepEqual(run(libraries), expected);
+      assert.deepEqual(run(libraries, [C, B, A, C]), expected);
+      assert.deepEqual(run(libraries, [A, C, C]), []);
+    }
+  }
+});
+
+test('episode ties respect removals and never revive a vote superseded by a newer update', () => {
+  const full = watched('tt456:1:1', { type: 'series' });
+  const other = watched('tt456:1:2', { type: 'series' });
+  const old = new Date(NOW - 1).toISOString();
+  const removed = { ...other, removed: true };
+  const partial = { ...other, state: { ...other.state, timeWatched: 1 } };
+  const vote = [{ id: 'tt456', type: 'series' }];
+  for (const [a, b, expected] of [
+    [full, removed, []],
+    [{ ...full, _mtime: old }, partial, []],
+    [full, { ...removed, _mtime: old }, vote],
+    [full, { ...partial, _mtime: null }, vote],
+    [{ ...full, _mtime: null }, partial, []],
+  ]) {
+    for (const items of [[a, b], [b, a]]) {
+      assert.deepEqual(run({ ...shared(full), [C]: library(items) }), expected);
+    }
+  }
+});
+
 test('latest title state and removal tombstones win, including equal-time records in either order', () => {
   const old = watched('tt123', { _mtime: new Date(NOW - 1000).toISOString() });
   const removed = watched('tt123', { removed: true });

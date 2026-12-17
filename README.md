@@ -21,13 +21,15 @@ node tools/movie-series.test.mjs
 node tools/cinema.test.mjs
 ```
 
-The [test](tools/movie-series.test.mjs) uses fictional viewing histories and in-memory metadata responses. It runs the [gateway ranking](gateway/community-popularity.mjs#L39-L65) and the [Home client](frontend/src/routes/Board/communityClient.js#L20-L33) together.
+The [test](tools/movie-series.test.mjs) uses fictional viewing histories and in-memory metadata responses. It runs the [gateway ranking](gateway/community-popularity.mjs#L39-L73) and the [Home client](frontend/src/routes/Board/communityClient.js#L20-L33) together.
 
 - A movie and a series qualify. Three episodes from one viewer still count once. A second film watched by only two people stays off the shelf.
 - The TV details arrive first. The [client restores the original ranking](frontend/src/routes/Board/discoveryClient.js) and builds the correct movie and series links.
 - If the third viewer opts out, neither title qualifies. The client requests no title details.
 
-For the 30-day boundary, removal rules and malformed records, run `node gateway/community-popularity.test.mjs`. The [gateway route](gateway/account-library.mjs#L86-L101) returns only the qualifying title IDs and types with the window and threshold. The [React shelf](frontend/src/routes/Board/CommunityShelf.js) renders their metadata.
+For each viewer and title, only the latest valid update time counts. If episodes tie at that time, one qualifying watch is enough. A removal at the same time takes priority.
+
+For the 30-day boundary, tied updates and malformed records, run `node gateway/community-popularity.test.mjs`. The [gateway route](gateway/account-library.mjs#L86-L101) returns only the qualifying title IDs and types with the window and threshold. The [React shelf](frontend/src/routes/Board/CommunityShelf.js) renders their metadata.
 
 The [Cinema check](tools/cinema.test.mjs) exercises the preset without contacting providers. It checks the source list, rejects a changed endpoint, and follows movie and TV cover data into the detail links.
 

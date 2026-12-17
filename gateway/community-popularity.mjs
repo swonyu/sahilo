@@ -43,19 +43,16 @@ export function aggregateCommunityPopularity(libraries, eligibleAccountIds, now 
       const mtime = time(item._mtime);
       if (!id || !Number.isFinite(mtime) || mtime <= 0 || mtime > now) continue;
       const title = `${item.type}:${id}`, previous = latest.get(title);
-      // Equal-time removal wins regardless of record order; an older entry cannot resurrect it.
-      if (previous && (previous.mtime > mtime || (previous.mtime === mtime && previous.item.removed === true))) continue;
+      if (previous && previous.mtime > mtime) continue;
+      // Only the newest title state counts. On ties, removal wins, then any qualifying episode.
+      if (previous?.mtime === mtime) {
+        if (previous.item.removed === true) continue;
+        if (item.removed !== true && qualifies(previous.item, now)) continue;
+      }
       latest.set(title, { id, item, mtime });
     }
     for (const [title, { id, item }] of latest) {
-      if (item.removed === true || !object(item.state)) continue;
-      const { timeWatched = 0, duration = 0, flaggedWatched = 0, lastWatched } = item.state;
-      const watchedAt = time(lastWatched);
-      if (!Number.isFinite(watchedAt) || watchedAt <= 0 || watchedAt < now - WINDOW_MS || watchedAt > now ||
-          ![timeWatched, duration, flaggedWatched].every(validNumber)) continue;
-      // Same meaningful-viewing rule as Home: explicit watched, or >=2 minutes
-      // and >=8% when duration is known. A save, seek or timestamp alone is not a vote.
-      if (!flaggedWatched && (timeWatched < 120000 || (duration > 0 && timeWatched / duration < 0.08))) continue;
+      if (!qualifies(item, now)) continue;
       const counted = counts.get(title);
       counts.set(title, { id, type: item.type, count: (counted?.count || 0) + 1 });
     }
@@ -63,4 +60,14 @@ export function aggregateCommunityPopularity(libraries, eligibleAccountIds, now 
   return [...counts.values()].filter(item => item.count >= COMMUNITY_MIN_ACCOUNTS)
     .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type) || a.id.localeCompare(b.id))
     .slice(0, COMMUNITY_MAX_TITLES).map(({ id, type }) => ({ id, type }));
+}
+
+function qualifies(item, now) {
+  if (item.removed === true || !object(item.state)) return false;
+  const { timeWatched = 0, duration = 0, flaggedWatched = 0, lastWatched } = item.state;
+  const watchedAt = time(lastWatched);
+  if (!Number.isFinite(watchedAt) || watchedAt <= 0 || watchedAt < now - WINDOW_MS || watchedAt > now ||
+      ![timeWatched, duration, flaggedWatched].every(validNumber)) return false;
+  // A watch flag qualifies directly. Otherwise require two minutes and 8% of a known duration.
+  return flaggedWatched > 0 || (timeWatched >= 120000 && (duration === 0 || timeWatched / duration >= 0.08));
 }
