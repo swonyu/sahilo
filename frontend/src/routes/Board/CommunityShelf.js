@@ -1,5 +1,7 @@
 // Streamio additions, 2026. GPL-2.0; see frontend/LICENSE.md.
 const React = require('react');
+const { useTranslation } = require('react-i18next');
+const { discoveryCopy } = require('./discoveryCopy');
 const { useNavigateWithOrigin } = require('stremio-router');
 const { default: Image } = require('stremio/components/Image');
 const { getActiveAccountId } = require('stremio/core/accountStorage');
@@ -7,7 +9,7 @@ const { loadCommunity } = require('./communityClient');
 const { ratingOf, yearOf, keyOf, detailsHref, isAnime } = require('./discoveryPolicy');
 const cards = require('./DiscoveryShelves.less');
 const styles = require('./CommunityShelf.less');
-const { illustrationFor, artworkCopy } = require('../../common/artworkFallback');
+const { illustrationFor } = require('../../common/artworkFallback');
 
 const currentAccount = () => {
     try {
@@ -18,6 +20,8 @@ const currentAccount = () => {
 const empty = (owner, loading = false) => ({ owner, items: [], loading, failures: 0, total: 0, error: false });
 
 const CommunityShelf = () => {
+    const { i18n } = useTranslation();
+    const copy = discoveryCopy(i18n.language);
     const { navigateWithOrigin } = useNavigateWithOrigin();
     const [state, setState] = React.useState(() => empty(currentAccount(), true));
     const retry = React.useRef(() => undefined);
@@ -63,27 +67,28 @@ const CommunityShelf = () => {
         event.preventDefault();
         navigateWithOrigin(href);
     };
-    const problem = visible.error ? 'Community picks could not be loaded.' : visible.failures > 0
-        ? (visible.items.length ? 'Some title details could not be loaded.' : 'Titles qualified, but their details could not be loaded.') : null;
-    return <section className={`${cards['discovery']} ${styles['community']}`} aria-labelledby={'community-heading'} dir={'ltr'}>
+    const problem = visible.error ? copy.communityError : visible.failures > 0
+        ? (visible.items.length ? copy.communityPartial : copy.communityUnavailable) : null;
+    const status = !owner ? copy.communitySignIn : visible.loading ? copy.communityLoading
+        : !visible.total ? copy.communityEmpty : !visible.items.length ? copy.communityOffline : null;
+    return <section className={`${cards['discovery']} ${styles['community']}`} aria-labelledby={'community-heading'} dir={copy.direction}>
         <div className={styles['header']}>
-            <div className={cards['heading']}><h2 id={'community-heading'}>Popular with the community</h2></div>
-            <a className={styles['sharing']} href={'#/settings/account'} tabIndex={0} onClick={(event) => navigate(event, '#/settings/account')}>Manage sharing</a>
+            <div className={cards['heading']}><h2 id={'community-heading'}>{copy.communityTitle}</h2></div>
+            <a className={styles['sharing']} href={'#/settings/account'} tabIndex={0} onClick={(event) => navigate(event, '#/settings/account')}>{copy.communitySharing}</a>
         </div>
-        <p className={styles['provenance']}>Opted-in activity from the last 30 days. Each title qualifies from at least 3 accounts; names and exact counts stay private.</p>
-        {!owner ? <p className={styles['status']} role={'status'}>Sign in to your website account to see community picks.</p>
-            : visible.loading ? <p className={styles['status']} role={'status'}>Loading community picks…</p>
-                : problem ? <div className={cards['notice']} role={'status'}><span>{problem}</span><button type={'button'} tabIndex={0} onClick={() => retry.current()}>Try again</button></div>
-                    : !visible.total ? <p className={styles['status']} role={'status'}>Not enough recent shared activity yet.</p> : null}
+        <p className={styles['provenance']}>{copy.communityInfo}</p>
+        {problem ? <div className={cards['notice']} role={'status'}>
+            <span>{problem}</span><button type={'button'} tabIndex={0} onClick={() => retry.current()}>{copy.retry}</button>
+        </div> : status ? <p className={styles['status']} role={'status'}>{status}</p> : null}
         {visible.items.length ? <div className={cards['cards']}>
             {visible.items.map((item) => {
-                const rating = ratingOf(item), kind = isAnime(item) ? 'Anime' : item.type === 'series' ? 'Series' : 'Movie';
+                const rating = ratingOf(item), kind = isAnime(item) ? copy.anime : item.type === 'series' ? copy.communitySeries : copy.movie;
                 return <a key={keyOf(item)} href={detailsHref(item)} className={cards['card']} tabIndex={0}
                     aria-label={`${item.name}, ${kind}${rating !== null ? `, IMDb ${rating.toFixed(1)}` : ''}`}
                     onClick={(event) => navigate(event, detailsHref(item))}>
                     <div className={cards['artwork']}>
                         <Image src={item.poster} fallbackSrc={item.background} alt={''} loading={'lazy'} decoding={'async'}
-                            renderFallback={() => <div className={cards['illustrated-cover']} aria-hidden={'true'} style={{ backgroundImage: `linear-gradient(0deg, #12121ce6, transparent 65%), url("${illustrationFor(item.name, isAnime(item) ? 'anime' : item.type)}")` }}><span>{artworkCopy.illustratedPlaceholder}</span></div>} />
+                            renderFallback={() => <div className={cards['illustrated-cover']} aria-hidden={'true'} style={{ backgroundImage: `linear-gradient(0deg, #12121ce6, transparent 65%), url("${illustrationFor(item.name, isAnime(item) ? 'anime' : item.type)}")` }}><span>{copy.communityPlaceholder}</span></div>} />
                         {rating !== null ? <span className={cards['rating']}>IMDb {rating.toFixed(1)}</span> : null}
                     </div>
                     <h3 dir={'auto'}>{item.name}</h3>
@@ -91,7 +96,7 @@ const CommunityShelf = () => {
                 </a>;
             })}
         </div> : null}
-        {visible.items.length ? <p className={styles['metadata']}>Title details and any IMDb ratings are supplied by Cinemeta.</p> : null}
+        {visible.items.length ? <p className={styles['metadata']}>{copy.communitySource}</p> : null}
     </section>;
 };
 module.exports = CommunityShelf;

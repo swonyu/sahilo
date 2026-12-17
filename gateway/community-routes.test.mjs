@@ -68,6 +68,23 @@ test('community routes require consent, current identity and origin; opt-out and
   assert.deepEqual(result, { items: [{ id: 'tt0111161', type: 'movie' }], windowDays: 30, minimumAccounts: 3 });
   assert.doesNotMatch(JSON.stringify(result), /private|alice|bravo|charlie|"count"|lastWatched|poster/i);
   for (const account of accounts) assert.ok(!JSON.stringify(result).includes(account.id));
+  // A retried library update can arrive after another tab removed that same episode.
+  const episode = { _id: 'tt202:1:2', type: 'series', _mtime: new Date(Date.parse(now) - 1).toISOString(),
+    state: { lastWatched: now, timeWatched: 300000, duration: 600000 } };
+  const removal = { ...episode, removed: true };
+  const save = async (account, ...items) => assert.equal((await post('/account/library', { items }, account)).status, 204);
+  for (const account of accounts) await save(account, episode);
+  const withSeries = [...result.items, { id: 'tt202', type: 'series' }];
+  assert.deepEqual((await popular()).items, withSeries);
+  await save(charlie, removal);
+  await save(charlie, episode);
+  assert.deepEqual((await popular()).items, result.items);
+  assert.equal((await (await get('/account/library', charlie.cookie)).json()).items[episode._id].removed, true);
+  await save(charlie, { ...episode, _mtime: now });
+  assert.deepEqual((await popular()).items, withSeries);
+  const laterRemoval = { ...removal, _mtime: now };
+  await save(charlie, laterRemoval, { ...episode, _mtime: now });
+  assert.deepEqual((await popular()).items, result.items);
   assert.equal((await post('/account/community-sharing', { enabled: false }, charlie)).status, 200);
   assert.deepEqual((await popular()).items, []);
   assert.equal((await post('/account/community-sharing', { enabled: true }, charlie)).status, 200);

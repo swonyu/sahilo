@@ -48,6 +48,8 @@ function fixture(initialItems) {
         vm.runInNewContext(result.outputText, { module, exports: module.exports, window, require(name) {
             if (name.endsWith('/artworkFallback')) return require('../src/common/artworkFallback');
             if (name === 'react') return React;
+            if (name === 'react-i18next') return { useTranslation: () => ({ i18n: { language: 'en' } }) };
+            if (name === './discoveryCopy') return require('../src/routes/Board/discoveryCopy');
             if (name === 'stremio-router') return { useNavigateWithOrigin: () => ({ navigateWithOrigin() {} }) };
             if (name === 'stremio/core/accountStorage') return { getActiveAccountId: () => 'fixture-account' };
             if (name === './communityClient') return { loadCommunity() { assert.fail('No metadata requests in artwork tests'); } };

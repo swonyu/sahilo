@@ -115,57 +115,9 @@
   },
   {
     "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Popular with the community",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community-picks heading."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Manage sharing",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community-sharing settings action."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Opted-in activity from the last 30 days. Each title qualifies from at least 3 accounts; names and exact counts stay private.",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community activity window, participation threshold and privacy explanation."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Sign in to your website account to see community picks.",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community-picks authentication state."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Loading community picks…",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community-picks loading state."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Try again",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community-picks retry action."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Not enough recent shared activity yet.",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community-picks empty state."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
     "string": "IMDb",
     "maxOccurrences": 1,
     "reason": "Owner requires an English-only website; reviewed Streamio rating-provider attribution."
-  },
-  {
-    "file": "src/routes/Board/CommunityShelf.js",
-    "string": "Title details and any IMDb ratings are supplied by Cinemeta.",
-    "maxOccurrences": 1,
-    "reason": "Owner requires an English-only website; reviewed Streamio community title-metadata attribution."
   },
   {
     "file": "src/routes/Library/Library.js",

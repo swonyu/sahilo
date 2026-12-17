@@ -21,7 +21,7 @@ const createElement = (type, attrs, ...children) => ({ type, attrs: attrs || {},
 const title = (name = 'Title') => ({ id: 'tt123', type: 'movie', name, poster: null, imdbRating: null });
 const result = (items = []) => ({ items, total: items.length, failures: 0 });
 
-function harness() {
+function harness(language = 'en') {
     const slots = [], requests = [], navigations = []; let cursor = 0, effects = [], owner = 'alice', marker = 'alice', tree;
     const window = { ...listen(), localStorage: { getItem: () => marker } }, document = { ...listen(), hidden: false };
     const react = {
@@ -34,6 +34,8 @@ function harness() {
     vm.runInNewContext(source, { module, window, document, AbortController, require(name) {
         if (name.endsWith('/artworkFallback')) return require('../src/common/artworkFallback');
         if (name === 'react') return react;
+        if (name === 'react-i18next') return { useTranslation: () => ({ i18n: { language } }) };
+        if (name === './discoveryCopy') return require('../src/routes/Board/discoveryCopy');
         if (name === 'stremio/components/Image') return { default: 'Image' };
         if (name === 'stremio-router') return { useNavigateWithOrigin: () => ({ navigateWithOrigin: href => navigations.push(href) }) };
         if (name === 'stremio/core/accountStorage') return { getActiveAccountId: () => owner };
@@ -66,6 +68,36 @@ test('compact loading and empty states retain honest provenance and the actual s
     assert.match(h.message, /Not enough recent shared activity/);
     assert.equal(h.buttons.length, 0);
     assert.equal(nodes(h.tree).some(node => node.attrs.className === 'cards'), false);
+    h.dispose();
+});
+
+test('an offline shelf explains why qualified titles have no metadata or retry action', async () => {
+    const h = harness();
+    const client = require('../src/routes/Board/communityClient');
+    const picks = await client.loadCommunity({ fetchImpl: async url => {
+        assert.equal(url, '/account/community-popular');
+        return Response.json({ items: [{ type: 'series', id: 'tt123' }], windowDays: 30, minimumAccounts: 3 });
+    } });
+    await h.settle(0, picks);
+    assert.match(h.message, /remote sources are off/i);
+    assert.equal(h.buttons.length, 0);
+    assert.equal(h.links.length, 1);
+    h.dispose();
+});
+
+test('Arabic Home localizes status, retry and series labels while preserving artwork and title', async () => {
+    const h = harness('ar-SA');
+    assert.equal(h.tree.attrs.dir, 'rtl');
+    assert.match(h.message, /التحميل|تحميل|الاختيارات/);
+    await h.settle(0, Error('fixture'), true);
+    assert.equal(text(h.buttons[0]), 'حاول مجدداً');
+    h.buttons[0].attrs.onClick();
+    const series = { ...title('Fixture TV'), type: 'series', poster: 'https://images.invalid/tv.jpg' };
+    await h.settle(1, result([series]));
+    assert.equal(h.links[1].attrs.href, '#/detail/series/tt123');
+    assert.match(h.links[1].attrs['aria-label'], /Fixture TV.*مسلسل/);
+    assert.equal(nodes(h.tree).find(node => node.type === 'Image').attrs.src, series.poster);
+    assert.equal(nodes(h.tree).find(node => node.type === 'h3').attrs.dir, 'auto');
     h.dispose();
 });
 

@@ -1,6 +1,15 @@
 // UI copy follows the selected app language; provider title metadata keeps its original language.
 const en = {
     direction: 'ltr',
+    communityTitle: 'Popular with the community', communitySharing: 'Manage sharing',
+    communityInfo: 'Opted-in activity from the last 30 days. Each title qualifies from at least 3 accounts. Viewer names and exact counts stay private.',
+    communitySignIn: 'Sign in to your website account to see community picks.', communityLoading: 'Loading community picks…',
+    communityError: 'Community picks could not be loaded.', communityPartial: 'Some title details could not be loaded.',
+    communityUnavailable: 'Titles qualified, but their details could not be loaded.',
+    communityEmpty: 'Not enough recent shared activity yet.',
+    communityOffline: 'Remote sources are off, so details for qualifying titles are unavailable.',
+    communitySource: 'Title details and any IMDb ratings are supplied by Cinemeta.',
+    communitySeries: 'Series', communityPlaceholder: 'Illustrated placeholder',
     cataloguesLeft: (count) => count === 1 ? '1 catalogue left to try' : `${count} catalogues left to try`,
     moreCatalogues: 'More catalogues', catalogueCount: (shown, total) => `Showing ${shown} of ${total} catalogues`,
     animeSpotlight: 'Anime spotlight', animeIntro: 'Featured anime.',
@@ -23,6 +32,15 @@ const en = {
 };
 const ar = {
     direction: 'rtl',
+    communityTitle: 'رائج بين المشاهدين', communitySharing: 'إدارة المشاركة',
+    communityInfo: 'تظهر الأعمال التي شاهدها أصحاب 3 حسابات على الأقل ممن وافقوا على المشاركة خلال آخر 30 يومًا. تبقى الأسماء والأعداد الدقيقة خاصة.',
+    communitySignIn: 'سجّل الدخول لعرض اختيارات المشاهدين.', communityLoading: 'جارٍ تحميل اختيارات المشاهدين…',
+    communityError: 'تعذّر تحميل اختيارات المشاهدين.', communityPartial: 'تعذّر تحميل تفاصيل بعض الأعمال.',
+    communityUnavailable: 'تأهلت أعمال للعرض، لكن تعذّر تحميل تفاصيلها.',
+    communityEmpty: 'لا توجد مشاركات حديثة كافية حتى الآن.',
+    communityOffline: 'تعذّر عرض تفاصيل الأعمال المؤهلة لأن المصادر الخارجية معطّلة.',
+    communitySource: 'يوفّر Cinemeta تفاصيل الأعمال وتقييمات IMDb عند توفّرها.',
+    communitySeries: 'مسلسل', communityPlaceholder: 'صورة توضيحية',
     cataloguesLeft: (count) => {
         if (count === 1) return 'بقي فهرس واحد للتجربة';
         if (count === 2) return 'بقي فهرسان للتجربة';

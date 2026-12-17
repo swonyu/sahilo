@@ -122,7 +122,9 @@ export function mountAccountLibrary(app, { requireAuth, originCheck, filename, r
         const items = { ...(previous?.items || {}) };
         for (const item of incoming) {
           const existing = items[item._id];
-          if (!existing || Date.parse(item._mtime) >= Date.parse(existing._mtime))
+          // A retry of the same update must not restore a removed title.
+          const delta = existing ? Date.parse(item._mtime) - Date.parse(existing._mtime) : 1;
+          if (delta > 0 || (delta === 0 && (!existing.removed || item.removed)))
             items[item._id] = item;
         }
         if (

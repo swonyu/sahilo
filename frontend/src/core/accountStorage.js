@@ -18,26 +18,39 @@ const request = async (url, options = {}) => {
 const itemsFrom = (raw) => {
     try { return JSON.parse(raw)?.items || {}; } catch { return {}; }
 };
+// Keep the gateway's tie rule when an old tab replays a saved episode.
+const latest = (previous, item) => {
+    if (!previous || !item) return item || previous;
+    const delta = Date.parse(item._mtime) - Date.parse(previous._mtime);
+    return delta > 0 || (delta === 0 && (previous.removed !== true || item.removed === true)) ? item : previous;
+};
 const mergeItems = (...collections) => {
     const merged = {};
     for (const items of collections) for (const item of Object.values(items)) {
         if (!item?._id) continue;
-        const previous = merged[item._id];
-        if (!previous || Date.parse(item._mtime) >= Date.parse(previous._mtime)) merged[item._id] = item;
+        merged[item._id] = latest(merged[item._id], item);
     }
     return merged;
 };
+const storedItems = (key) => itemsFrom(localStorage.getItem(key));
+const localLibrary = () => mergeItems(...[...LIBRARY_KEYS].map(storedItems));
+const accountChanged = () => enabled && localStorage.getItem('streamio-account') !== accountId;
 async function flushAccountLibrary() {
     if (saving) return saving;
     clearTimeout(retryTimer);
     saving = (async () => {
+        // A second tab may have updated an episode while this tab was offline.
+        let local;
         while (pending.size) {
-            const batch = [...pending.values()].slice(0, 30);
+            if (accountChanged()) throw Error('Your account changed. Reload to continue.');
+            local ??= localLibrary();
+            const queued = [...pending.values()].slice(0, 30);
+            const batch = queued.map((item) => latest(local[item._id], item));
             const response = await request('/account/library', { method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Streamio-Account': accountId },
                 body: JSON.stringify({ items: batch }) });
             if (!response.ok) throw Error('Your library has not synced yet. Please retry before signing out.');
-            for (const item of batch) if (pending.get(item._id) === item) pending.delete(item._id);
+            for (const item of queued) if (pending.get(item._id) === item) pending.delete(item._id);
         }
     })().finally(() => { saving = null; });
     return saving;
@@ -69,6 +82,8 @@ async function prepareAccountStorage() {
     }
 }
 async function prepareLibrary(access) {
+    const previousAccount = localStorage.getItem('streamio-account');
+    if (enabled && (accountChanged() || access.accountId !== accountId)) throw Error('Your account changed. Reload to continue.');
     const savedProfile = cinema ? readCinemaProfile(localStorage, location.origin) : null;
     if (cinema) {
         const setup = await request('/site-config.json', { headers: { Accept: 'application/json' } });
@@ -86,12 +101,13 @@ async function prepareLibrary(access) {
     if (remoteLibrary.accountId !== accountId) throw Error('Your account changed. Reload to continue.');
     if (cinema && readCinemaProfile(localStorage, location.origin) !== savedProfile) throw new CinemaProfileError();
     const saved = remoteLibrary.items || {};
-    const previousAccount = localStorage.getItem('streamio-account');
-    const local = previousAccount && previousAccount !== accountId ? {}
-        : mergeItems(...[...LIBRARY_KEYS].map((key) => itemsFrom(localStorage.getItem(key))));
+    if (localStorage.getItem('streamio-account') !== previousAccount) throw Error('Your account changed. Reload to continue.');
+    const local = previousAccount && previousAccount !== accountId ? {} : localLibrary();
     const merged = mergeItems(saved, local);
     for (const item of Object.values(merged)) {
-        if (!saved[item._id] || Date.parse(item._mtime) > Date.parse(saved[item._id]._mtime)) pending.set(item._id, item);
+        const previous = saved[item._id];
+        if (!previous || Date.parse(item._mtime) > Date.parse(previous._mtime)
+            || (item.removed === true && previous.removed !== true)) pending.set(item._id, item);
     }
     const sorted = Object.values(merged).sort((a, b) => Date.parse(b._mtime) - Date.parse(a._mtime));
     localStorage.setItem('library_recent', JSON.stringify({ uid: null, items: Object.fromEntries(sorted.slice(0, 200).map((item) => [item._id, item])) }));
@@ -122,21 +138,36 @@ async function prepareLibrary(access) {
 const accountStorage = {
     getItem: (key) => cinema && key === 'profile' ? readCinemaProfile(localStorage, location.origin) : localStorage.getItem(key),
     setItem: (key, value) => {
-        if (enabled && localStorage.getItem('streamio-account') !== accountId) {
+        if (accountChanged()) {
             window.location.reload();
             return;
         }
-        const previous = enabled && LIBRARY_KEYS.has(key) ? itemsFrom(localStorage.getItem(key)) : null;
-        localStorage.setItem(key, value);
-        if (LIBRARY_KEYS.has(key)) window.dispatchEvent(new Event('streamio:library-updated'));
-        if (!previous) return;
-        for (const item of Object.values(itemsFrom(value))) {
-            if (JSON.stringify(previous[item._id]) !== JSON.stringify(item)) pending.set(item._id, item);
+        const changes = [];
+        if (enabled && LIBRARY_KEYS.has(key)) {
+            const previous = storedItems(key);
+            const other = storedItems(key === 'library' ? 'library_recent' : 'library');
+            const incoming = itemsFrom(value);
+            let corrected = false;
+            // Compare both partitions but only write IDs supplied by the core.
+            // It moves records between library and library_recent in separate writes.
+            for (const [id, item] of Object.entries(incoming)) {
+                const current = latest(latest(other[id], previous[id]), pending.get(id));
+                if (current && latest(current, item) === current) {
+                    incoming[id] = current;
+                    corrected = true;
+                } else if (JSON.stringify(current) !== JSON.stringify(item)) {
+                    changes.push(item);
+                }
+            }
+            if (corrected) value = JSON.stringify({ ...JSON.parse(value), items: incoming });
         }
-        if (pending.size) scheduleSave();
+        localStorage.setItem(key, value);
+        for (const item of changes) pending.set(item._id, item);
+        if (LIBRARY_KEYS.has(key)) window.dispatchEvent(new Event('streamio:library-updated'));
+        if (changes.length) scheduleSave();
     },
     removeItem: (key) => {
-        if (enabled && localStorage.getItem('streamio-account') !== accountId) {
+        if (accountChanged()) {
             window.location.reload();
             return;
         }
