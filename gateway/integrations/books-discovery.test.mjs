@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { pdfFixture } from '../test-support/pdf-fixture.mjs';
 import { createBooksDiscovery, rankBooks, safeProviderUrl, normalizeSearchWeights, mountBooksDiscovery, parseBooksSearchWeights } from './books-discovery.mjs';
 import { BOOKS } from './books-catalog.mjs';
 const json = value => new Response(JSON.stringify(value), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -22,19 +24,31 @@ test('curated discovery preserves reviewed archive attribution without exposing 
   }
   assert.equal(requests, 0);
 });
-test('recovered historical edition exposes its verified local PDF without an upstream search', async () => {
-  let requests = 0;
-  const service = createBooksDiscovery({ fetchImpl: async () => { requests++; throw new Error('unexpected request'); } });
-  const result = await service.search({ query: 'What Works in Conservation', source: 'obp' });
-  const book = result.results.find(item => item.id === 'obp-0109');
-  assert.ok(book);
-  assert.equal(book.accessType, 'verified_pdf'); assert.equal(book.availability, 'verified_pdf');
-  assert.equal(book.readUrl, '/books/api/pdf/obp-0109');
-  assert.equal(book.downloadUrl, '/books/api/pdf/obp-0109?download=1');
-  assert.equal(Object.hasOwn(book, 'pdfSource'), false);
-  assert.equal(book.sourceUrl, 'https://www.openbookpublishers.com/books/10.11647/obp.0109');
-  assert.equal(requests, 0);
-});
+for (const install of [false, true]) {
+  test(`discovery and browsing agree when the local edition is ${install ? 'verified' : 'missing'}`, async t => {
+    const original = BOOKS.find(book => book.id === 'obp-0109');
+    const fixture = await pdfFixture(t, original, { install });
+    // Use the same isolated module tree and synthetic digest as the catalogue.
+    const discovery = await import(new URL('../../books-discovery.mjs', pathToFileURL(fixture.path)));
+    let requests = 0;
+    const service = discovery.createBooksDiscovery({ fetchImpl: async () => { requests++; throw new Error('unexpected request'); } });
+    const query = 'What Works in Conservation';
+    const result = await service.search({ query, source: 'obp' });
+    const book = result.results.find(item => item.id === original.id);
+    const listed = fixture.createBookCatalogue().browse({ q: query, source: 'obp' }).books.find(item => item.id === original.id);
+    assert.ok(book && listed);
+    assert.equal(book.accessType, install ? 'verified_pdf' : 'metadata_only');
+    assert.equal(book.availability, install ? 'verified_pdf' : 'source_unverified');
+    assert.equal(book.availabilityScore, install ? 1 : 0.1);
+    assert.equal(book.readUrl, install ? '/books/api/pdf/obp-0109' : null);
+    assert.equal(book.downloadUrl, install ? '/books/api/pdf/obp-0109?download=1' : null);
+    for (const field of ['title', 'authors', 'license', 'rightsNote', 'sourceUrl', 'accessType', 'availability', 'availabilityScore', 'readUrl', 'downloadUrl'])
+      assert.deepEqual(book[field], listed[field], field);
+    for (const field of ['pdfSource', 'pdfUrl', 'pdfBytes', 'pdfSha256']) assert.equal(Object.hasOwn(book, field), false);
+    assert.equal(book.sourceUrl, 'https://www.openbookpublishers.com/books/10.11647/obp.0109');
+    assert.equal(requests, 0);
+  });
+}
 function fakeFetch(url, init) {
   assert.equal(init.redirect, 'error');
   assert.equal(init.method, 'GET');

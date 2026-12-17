@@ -1,5 +1,6 @@
 import { providerFetch } from '../provider-policy.mjs';
 import { BOOKS } from './books-catalog.mjs';
+import { hasLocalPdf, isLocalPdfReady } from './books-local-pdfs.mjs';
 import { createOpenLibrary } from './books-openlibrary.mjs';
 import { normalizeBookSearch as normal } from './books-normalize.mjs';
 
@@ -117,16 +118,21 @@ function fixedSeedBooks(query, options) {
   return BOOKS.filter(book => {
     const tokens = new Set(words(fieldValue(book, options.field)));
     return terms.every(term => tokens.has(term));
-  }).map(book => ({
-    id: book.id, providerId: 'obp', provider: book.provider, providerRecordId: book.id,
-    title: book.title, authors: book.authors, description: book.description, language: book.language,
-    languageCode: 'en', format: 'PDF', accessType: book.accessType || 'verified_pdf',
-    availability: book.availability || 'verified_pdf', availabilityScore: book.accessType === 'metadata_only' ? 0.1 : 1,
-    sourceUrl: book.sourceUrl, license: book.license, rightsNote: book.rightsNote,
-    ...(book.pdfSource ? { pdfSource: book.pdfSource } : {}),
-    readUrl: book.accessType === 'metadata_only' ? null : `/books/api/pdf/${encodeURIComponent(book.id)}`,
-    downloadUrl: book.accessType === 'metadata_only' ? null : `/books/api/pdf/${encodeURIComponent(book.id)}?download=1`,
-  }));
+  }).map(book => {
+    const missingLocalPdf = hasLocalPdf(book.id) && !isLocalPdfReady(book.id);
+    const accessType = missingLocalPdf ? 'metadata_only' : book.accessType || 'verified_pdf';
+    const readUrl = accessType === 'metadata_only' ? null : `/books/api/pdf/${encodeURIComponent(book.id)}`;
+    return {
+      id: book.id, providerId: 'obp', provider: book.provider, providerRecordId: book.id,
+      title: book.title, authors: book.authors, description: book.description, language: book.language,
+      languageCode: 'en', format: 'PDF', accessType,
+      availability: missingLocalPdf ? 'source_unverified' : book.availability || 'verified_pdf',
+      availabilityScore: accessType === 'metadata_only' ? 0.1 : 1,
+      sourceUrl: book.sourceUrl, license: book.license, rightsNote: book.rightsNote,
+      ...(book.pdfSource && !missingLocalPdf ? { pdfSource: book.pdfSource } : {}),
+      readUrl, downloadUrl: readUrl ? `${readUrl}?download=1` : null,
+    };
+  });
 }
 
 async function readJsonBounded(response, maximum = MAX_RESPONSE_BYTES) {

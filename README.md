@@ -6,6 +6,16 @@ Sahilo is a media library and reading app with a React frontend and a Node.js ga
 
 The shelf shows catalog descriptions. Books, scans, recordings, account data and provider subscriptions are separate. You can explore the catalog and read your own documents without connecting a media provider.
 
+## Search the catalog offline
+
+From the repository root, run this check with Node.js 22.15 or later. It needs no package install, renderer build or media files.
+
+```sh
+node gateway/books-lookup.test.mjs
+```
+
+The [test](gateway/books-lookup.test.mjs) searches for **Before Computers** using the [gateway's catalog search](gateway/integrations/books-catalogue.mjs#L72-L107). It finds two records for the same title, one from Open Book Publishers and one from the Directory of Open Access Books.
+
 ## Build both parts
 
 Use Node.js 22.15 or later, npm, pnpm 11.8.0, Python 3.10 or later, Git and Docker with Linux amd64 support. Reserve at least 4 GB of memory for Docker. The first build downloads public dependencies and compiles the patched subtitle renderer. On an ARM computer this step can take a while.
