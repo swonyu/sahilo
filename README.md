@@ -4,6 +4,12 @@ Sahilo is a self-hosted web app for **movies and TV series**. Browse film collec
 
 [Movie collections](frontend/src/routes/StreamingServices/movieCollections.js) · [Episode selection](frontend/src/routes/Details/useEpisodeNavigation.ts) · [Subtitle renderer](frontend/scripts/libass/README.md)
 
+![Sahilo Home shows a featured movie above six TV series with illustrative artwork](docs/movie-discovery.jpg)
+
+[TV series on mobile](docs/series-on-mobile.jpg) · [Home carousel](frontend/src/routes/Board/BoardHero.js) · [Discovery shelves](frontend/src/routes/Board/DiscoveryShelves.js)
+
+These screenshots show the Home components running locally with fictional titles and ratings, including the scores beside the IMDb label. The artwork comes from the [bundled illustrations](frontend/assets/books/illustrations/CREDITS.md).
+
 ## Check movie and TV picks
 
 **Should one person watching three episodes make a series trend?** Sahilo counts each qualifying viewer once per title. A movie or series needs three distinct participating accounts with qualifying activity in the past 30 days.
