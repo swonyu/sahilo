@@ -1,4 +1,5 @@
 const test = require('node:test');
+const { getEventListeners } = require('node:events');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,6 +21,13 @@ function harness(initial, { cinema = false, language = 'en' } = {}) {
     let routeActive = true;
     const slots = [], requests = [], reveals = [], focusCalls = [];
     const window = Object.assign(new EventTarget(), { innerWidth: 1440, innerHeight: 900 });
+    let cleanups = [];
+    function disposeEffects() {
+        for (const cleanup of cleanups) cleanup();
+        cleanups = [];
+        assert.equal(getEventListeners(window, 'resize').length, 0, 'layout cleanup removes the resize listener');
+    }
+    test.after(disposeEffects);
     let documentFocused = true;
     const document = { body: { id: 'body', isConnected: true, closest: () => null }, activeElement: null, hasFocus: () => documentFocused };
     document.activeElement = document.body;
@@ -120,7 +128,12 @@ function harness(initial, { cinema = false, language = 'en' } = {}) {
         }
         previousRows = currentRows;
         root.attrs.ref.current = host;
-        effects.forEach(effect => effect());
+        disposeEffects();
+        for (const effect of effects) {
+            const cleanup = effect();
+            if (typeof cleanup === 'function') cleanups.push(cleanup);
+        }
+        assert.equal(getEventListeners(window, 'resize').length, 1, 'only the current resize handler remains');
         return tree;
     }
     render();

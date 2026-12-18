@@ -4,7 +4,7 @@
   "upstreamGitHead": "1b04d4bb4cc49d8b62955c152fd3449ea6a6db63",
   "integrity": "sha512-6Y/IfP8UgiPINTdJae8MaNiqCrE/oC1vtPbDr4cwBbLp32Oi6ud/+GrWstuEc4NezhWQ/0YspouzvMRCk3R5Vg==",
   "patch": "patches/@stremio__stremio-video@0.0.103.patch",
-  "patchSha256": "d9f7bfcd879bf04ccd615e9ff1120a1b0e357d9c8696a0a0d86e18ae0b5d022c",
+  "patchSha256": "aa623e76a254202e93ec487a3e4c806f65b94722c1cc6e20833ec33cdb150b39",
   "files": {
     "src/withHTMLSubtitles/withHTMLSubtitles.js": "3b38b6b67385b4bc3d9b129efb9c8653bb9a60945c6d99efa334e82938e812d0",
     "src/withHTMLSubtitles/boundedSubtitleTransport.js": "11e6a8c7c2b7c530b0de6d55d894f919b8a5377f8f333f109256da468faf530c",
@@ -12,7 +12,7 @@
     "STREAMIO-PATCH-NOTICE.md": "8ad1be42d2588e5714c7a21fbdca4d57ab89a69a0da8fa7aab93a37b0334e580",
     "src/HTMLVideo/HTMLVideo.js": "0a179d3b15bbd7a81318ece8bec39e9d8c0bdc2eaae3ec41522927f5644cea40",
     "src/HTMLVideo/nativeAudioTracks.js": "cd1254a04fb1dc412c2a40d5ed182a248356fc70e25b249c60d150e1b08b9ce1",
-    "src/withStreamingServer/withStreamingServer.js": "4ec471c407952c7868f2ac6ab003174cd45dbef94f8a504a957ff964d9fef5f0",
+    "src/withStreamingServer/withStreamingServer.js": "25babf6ceca63317a5f6239fad2a583c889e65161eb14d724e1d0b9b0de2c770",
     "src/withHTMLSubtitles/assRenderer.js": "96e71ea75900260be85f67008c16511801c4daeeb968518f8b20b6b5bab698c7"
   }
 }

@@ -1059,7 +1059,7 @@ index 4b023ea..291ab4f 100644
 +        var primaryURL = typeof track.url === 'string' ?
 +            (subtitleTypes.isASSSubtitleTrack(track) ?
 +                buildProxyUrl(streamingServerURL, track.url, {}, {}) :
-+                url.resolve(streamingServerURL, '/subtitles.vtt?' + new URLSearchParams([['from', track.url]]).toString())) :
++                new URL('/subtitles.vtt?' + new URLSearchParams([['from', track.url]]).toString(), streamingServerURL).href) :
 +            track.url;
 +        var fallbackURL = track.url;
 +        var proxyInsecure = false;

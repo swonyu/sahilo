@@ -8,7 +8,7 @@ overrides:
   '@stremio/stremio-video@0.0.103>@stremio/libass-wasm': file:./.local/vendor/stremio-libass-wasm-4.2.7-streamio.1.tgz
 
 patchedDependencies:
-  '@stremio/stremio-video@0.0.103': d9f7bfcd879bf04ccd615e9ff1120a1b0e357d9c8696a0a0d86e18ae0b5d022c
+  '@stremio/stremio-video@0.0.103': aa623e76a254202e93ec487a3e4c806f65b94722c1cc6e20833ec33cdb150b39
 
 importers:
 
@@ -31,7 +31,7 @@ importers:
         version: 5.18.0
       '@stremio/stremio-video':
         specifier: 0.0.103
-        version: 0.0.103(patch_hash=d9f7bfcd879bf04ccd615e9ff1120a1b0e357d9c8696a0a0d86e18ae0b5d022c)
+        version: 0.0.103(patch_hash=aa623e76a254202e93ec487a3e4c806f65b94722c1cc6e20833ec33cdb150b39)
       '@zip.js/zip.js':
         specifier: 2.25.0
         version: 2.25.0
@@ -6605,7 +6605,7 @@ snapshots:
 
   '@stremio/stremio-icons@5.18.0': {}
 
-  '@stremio/stremio-video@0.0.103(patch_hash=d9f7bfcd879bf04ccd615e9ff1120a1b0e357d9c8696a0a0d86e18ae0b5d022c)':
+  '@stremio/stremio-video@0.0.103(patch_hash=aa623e76a254202e93ec487a3e4c806f65b94722c1cc6e20833ec33cdb150b39)':
     dependencies:
       '@stremio/libass-wasm': file:.local/vendor/stremio-libass-wasm-4.2.7-streamio.1.tgz
       buffer: 6.0.3

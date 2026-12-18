@@ -1,4 +1,5 @@
 const test = require('node:test');
+const { format } = require('node:util');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -170,7 +171,7 @@ test('Home hides both empty encodings while preserving valid rows and recoverabl
     assert.match(html, /Refresh catalogue/);
     assert.doesNotMatch(html, /Legacy empty|Tagged empty|private\.invalid|token=secret|upstream detail/);
 });
-test('MetaRow tolerates non-array data and does not expose tagged or string provider failures', () => {
+test('MetaRow tolerates non-array data and does not expose tagged or string provider failures', (t) => {
     const h = fixture();
     for (const error of [providerError, 'https://private.invalid/token=secret']) {
         const html = renderToStaticMarkup(React.createElement(h.MetaRow, { catalog: catalog({ type: 'Err', content: error }), message: error }));
@@ -178,7 +179,20 @@ test('MetaRow tolerates non-array data and does not expose tagged or string prov
         assert.doesNotMatch(html, /private\.invalid|token=secret|upstream detail/);
     }
     assert.doesNotThrow(() => renderToStaticMarkup(React.createElement(h.MetaRow, { catalog: { name: 'Missing items' } })));
-    assert.doesNotThrow(() => renderToStaticMarkup(React.createElement(h.MetaRow, { catalog: { name: 'Bad items', items: {} }, itemComponent: MetaItem })));
+    const expected = 'Warning: Failed prop type: Invalid prop `catalog.items` of type `object` supplied to `MetaRow`, expected an array.';
+    const original = console.error;
+    const messages = [];
+    const error = t.mock.method(console, 'error', (...args) => {
+        const message = format(...args).split('\n')[0];
+        messages.push(message);
+        if (message !== expected) original(...args);
+    });
+    try {
+        assert.doesNotThrow(() => renderToStaticMarkup(React.createElement(h.MetaRow, { catalog: { name: 'Bad items', items: {} }, itemComponent: MetaItem })));
+    } finally {
+        error.mock.restore();
+    }
+    assert.deepEqual(messages, process.env.NODE_ENV === 'production' ? [] : [expected]);
 });
 test('MetaRow keeps valid content and caller messages and its refresh performs a real page reload', () => {
     const h = fixture();

@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
-const url = require('node:url');
 const { findPlayerEffect } = require('./helpers/playerSourceEffects.cjs');
 const { createPlaybackLoadGate } = require('../src/routes/Player/playbackRecovery');
 const { getPrivateHttpsPlaybackSettings } = require('../src/routes/Player/privateHttpsPlayback');
@@ -176,7 +175,7 @@ function prepare(track, args, scope) {
         && argument.expression.text === scope));
     assert.equal(calls.length, 1, 'Execute the exact ' + scope + ' subtitle call site');
     return vm.runInNewContext(prepareText + '\n' + calls[0].getText(streamingAst),
-        { track, commandArgs: args, loadArgs: args, url, URL, URLSearchParams, buildProxyUrl, subtitleTypes });
+        { track, commandArgs: args, loadArgs: args, URL, URLSearchParams, buildProxyUrl, subtitleTypes });
 }
 
 for (const scope of ['commandArgs', 'loadArgs']) {
@@ -196,6 +195,18 @@ for (const scope of ['commandArgs', 'loadArgs']) {
         assert.equal(read, track.fallbackUrl);
         assert.equal(new URL(read).protocol, 'https:');
         assert.equal(original.url, 'http://captions.example.com/movie.srt?fixture=1');
+    });
+
+    test(scope + ': subtitle conversion stays at the server root and preserves the full encoded source', () => {
+        const source = 'https://captions.example.com/اسم%20الفيلم.srt?token=a%2Bb&lang=ar+en#part';
+        const args = fixture({ serverURL: serverURL + 'nested/?previous=1#old' }).load();
+        const track = prepare({ id: 'subtitle', lang: 'ara', url: source }, args, scope);
+        const primary = new URL(track.url);
+        assert.equal(primary.origin, pageOrigin);
+        assert.equal(primary.pathname, '/subtitles.vtt');
+        assert.deepEqual([...primary.searchParams], [['from', source]]);
+        assert.equal(primary.hash, '');
+        assert.equal(track.fallbackUrl, source);
     });
 
     test(scope + ': actual HTTP ASS uses the HTTPS primary proxy without an insecure or duplicate fallback', () => {
