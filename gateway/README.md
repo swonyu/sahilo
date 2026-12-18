@@ -48,7 +48,7 @@ From the repository root, run this check with Node.js 22.15 or later. It needs n
 node gateway/books-lookup.test.mjs
 ```
 
-The [test](books-lookup.test.mjs) searches for **Before Computers** using the [gateway's catalog search](integrations/books-catalogue.mjs#L72-L107). It finds two records for the same title, one from Open Book Publishers and one from the Directory of Open Access Books.
+The [test](books-lookup.test.mjs) searches for **Before Computers** using the [gateway's catalog search](integrations/books-catalogue.mjs#L75-L110). It finds two records for the same title, one from Open Book Publishers and one from the Directory of Open Access Books.
 
 The [discovery tests](integrations/books-discovery.test.mjs) cover a separate title, **What Works in Conservation**. If the local PDF is missing, search still returns the title. Read and download links appear once the file passes verification.
 
