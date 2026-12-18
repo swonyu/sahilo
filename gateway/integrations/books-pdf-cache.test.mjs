@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import fs, { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -234,6 +235,63 @@ test('rejects HTML, bad signatures, truncated bodies and mismatched advertised l
     assert.deepEqual((await readdir(f.directory)).filter(name => name.endsWith('.pdf')), []);
     assert.deepEqual((await readdir(f.directory)).filter(name => name.endsWith('.tmp')), []);
   } finally { await f.close(); }
+});
+
+async function denyTempRemoval(t) {
+  const f = await fixture();
+  const remove = fs.rm;
+  t.after(async () => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+    await f.close();
+  });
+  let attempts = 0;
+  t.mock.method(fs, 'rm', async (path, options) => {
+    if (typeof path === 'string' && path.startsWith(f.directory) && path.endsWith('.tmp')) {
+      attempts++;
+      throw Object.assign(new Error(`cannot remove ${path}`), { code: 'EACCES', path });
+    }
+    return remove(path, options);
+  });
+  syncBuiltinESMExports();
+  return { ...f, get attempts() { return attempts; } };
+}
+
+test('failed temporary removal preserves the PDF rejection without disclosing the path', async t => {
+  const f = await denyTempRemoval(t);
+  const body = Buffer.from('invalid PDF'), record = book('doab-invalid-signature');
+  const fetchPdf = async () => ({ stream: Readable.from([body]), bytes: body.length });
+  await assert.rejects(f.cache.ensureAndAcquire(record, { fetchPdf }), error => {
+    assert.equal(error.code, 'books_cache_signature_rejected');
+    assert.equal(error.message, error.code);
+    assert.equal(error.cleanupCode, 'EACCES');
+    assert.deepEqual(JSON.parse(JSON.stringify(error)), { code: error.code });
+    return true;
+  });
+  assert.equal(f.attempts, 1);
+  assert.equal(await f.cache.acquire(record), null);
+});
+
+test('failed temporary removal preserves an upstream stream abort and its cause', async t => {
+  const f = await denyTempRemoval(t);
+  const upstream = new AbortController();
+  const stream = new Readable({ signal: upstream.signal, read() { upstream.abort(); } });
+  await assert.rejects(f.cache.ensure(book('doab-upstream-abort'), { fetchPdf: async () => ({ stream, bytes: 40 }) }), error => {
+    assert.equal(error.code, 'ABORT_ERR');
+    assert.equal(error.cause, upstream.signal.reason);
+    assert.equal(error.cleanupCode, 'EACCES');
+    return true;
+  });
+  assert.equal(f.attempts, 1);
+});
+
+test('a successful rename needs no temporary removal', async t => {
+  const f = await denyTempRemoval(t);
+  const body = pdf(), record = book('doab-committed');
+  const fetchPdf = async () => ({ stream: Readable.from([body]), bytes: body.length });
+  const entry = await f.cache.ensure(record, { fetchPdf });
+  assert.equal(f.attempts, 0);
+  assert.deepEqual(await readFile(entry.path), body);
 });
 
 test('enforces the per-file byte cap before writing', async () => {

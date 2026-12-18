@@ -302,10 +302,15 @@ export function createBooksPdfCache({ directory, maxFiles = BOOK_PDF_CACHE_COUNT
       return { path: join(cacheDirectory, `${key}.pdf`), bytes, bookId: book.id };
     } catch (error) {
       stream.destroy?.();
-      throw error;
-    } finally {
+      // Rename consumes the temporary file. On failure keep the original rejection
+      // and record only the cleanup code, since filesystem errors include paths.
       try { await rm(temporary, { force: true }); }
-      catch (error) { if (error.code !== 'ENOENT') throw error; }
+      catch (cleanupError) {
+        if (error instanceof Error && cleanupError?.code && cleanupError.code !== 'ENOENT') {
+          Reflect.defineProperty(error, 'cleanupCode', { value: cleanupError.code });
+        }
+      }
+      throw error;
     }
   }
 
