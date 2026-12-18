@@ -12,7 +12,7 @@ import { MangaReaderError } from './manga-reader.mjs';
 const ACCOUNT = /^[a-f0-9]{64}$/;
 const fail = (code = 'reader_failed') => { throw new MangaReaderError(code); };
 const plain = (value, limit = 200) => typeof value === 'string'
-  ? value.replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, limit) : '';
+  ? value.replace(/<[^>]*>/g, '').replace(/[^\x20-\x7e\x80-\uffff]/g, ' ').trim().slice(0, limit) : '';
 function numericId(value) {
   if (typeof value !== 'string' || !/^[1-9]\d{0,9}$/.test(value) || Number(value) > 2147483647)
     fail('reader_invalid_request');
@@ -367,7 +367,7 @@ export function createSuwayomiReader({ baseUrl, accountId, approvedMangaIds,
     },
     async series(who, { q = '', page = 1 } = {}) {
       checkAccount(who); page = positive(page);
-      if (typeof q !== 'string' || q.length > 100 || /[\u0000-\u001f\u007f]/.test(q)) fail('reader_invalid_request');
+      if (typeof q !== 'string' || q.length > 100 || /[^\x20-\x7e\x80-\uffff]/.test(q)) fail('reader_invalid_request');
       const filter = { id: { in: [...allowed] }, ...(q.trim() ? { title: { includesInsensitive: q.trim() } } : {}) };
       const query = `query ReaderSeries($filter:MangaFilterInput!,$offset:Int!){
         mangas(condition:{inLibrary:true},filter:$filter,first:24,offset:$offset,

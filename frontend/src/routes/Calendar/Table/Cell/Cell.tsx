@@ -23,7 +23,7 @@ const Cell = ({ selected, monthInfo, date, items, onClick }: Props) => {
     ], [selected, monthInfo, date]);
 
     const onCellClick = () => {
-        onClick && onClick(date);
+        if (onClick) onClick(date);
     };
 
     const onPosterClick = useCallback((event: MouseEvent<HTMLDivElement>, target: string) => {

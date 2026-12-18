@@ -26,7 +26,7 @@ const ContinueWatchingItem = ({ _id, notifications, ...props }) => {
                 }
             });
         }
-    }, [_id]);
+    }, [_id, core.transport]);
 
     return (
         <LibItem

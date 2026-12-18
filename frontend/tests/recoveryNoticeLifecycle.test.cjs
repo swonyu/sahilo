@@ -145,7 +145,7 @@ test('timeout and background tab never consume reminder; dismiss remains dismiss
     h.render({ accountId: 'a', inPlayer: false });
     assert.equal(h.requests.length, 0);
     h.document.hidden = false; h.dispatch('visibilitychange');
-    for (const fn of [...h.timers.values()]) fn();
+    for (const fn of Array.from(h.timers.values())) fn();
     h.reply(0, 'a'); await flush();
     assert.equal(h.claims.length, 0);
     h.dispatch('focus'); h.reply(1, 'a'); await flush();

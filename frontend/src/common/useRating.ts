@@ -14,7 +14,7 @@ const useRating = (ratingInfo?: Loadable<RatingInfo>) => {
                 args: status,
             },
         });
-    }, []);
+    }, [core.transport]);
 
     const content = ratingInfo?.type === 'Ready' ? ratingInfo.content as RatingInfo : null;
     const status = content?.status;
@@ -23,11 +23,11 @@ const useRating = (ratingInfo?: Loadable<RatingInfo>) => {
 
     const onLiked = useCallback(() => {
         setRating(status === 'liked' ? null : 'liked');
-    }, [status]);
+    }, [status, setRating]);
 
     const onLoved = useCallback(() => {
         setRating(status === 'loved' ? null : 'loved');
-    }, [status]);
+    }, [status, setRating]);
 
     return {
         onLiked,

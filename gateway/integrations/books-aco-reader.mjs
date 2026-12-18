@@ -84,7 +84,7 @@ function requestManifest(url, { signal }) {
 function plain(value, max = 240) {
   if (typeof value !== 'string') return '';
   return value.slice(0, max * 4).replace(/<[^<>]*>/g, '').replace(/[<>]/g, '')
-    .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ')
+    .replace(/[^\x20-\x7e\xa0-\uffff]|[\u202a-\u202e\u2066-\u2069]/g, ' ')
     .replace(/\s+/g, ' ').trim().slice(0, max);
 }
 

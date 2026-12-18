@@ -150,7 +150,7 @@ function harness(transport, saved) {
             return render();
         },
         advance(ms) {
-            for (const [key, timer] of [...timers]) if (timer.ms === ms) { timers.delete(key); timer.fn(); }
+            for (const [key, timer] of Array.from(timers)) if (timer.ms === ms) { timers.delete(key); timer.fn(); }
         },
         switchAccount() {
             storage.set('streamio-account', otherOwner);

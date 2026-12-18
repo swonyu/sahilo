@@ -27,7 +27,7 @@ const useLocalSearch = () => {
                 }
             },
         });
-    }, []);
+    }, [core.transport]);
 
     return {
         items,

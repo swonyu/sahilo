@@ -34,7 +34,7 @@ const { workspaceUiCopy } = require('../src/common/workspaceUiCopy');
             const m = JSON.parse(data);
             if (m.method === 'Runtime.exceptionThrown') exceptions.push(m.params.exceptionDetails);
             if (m.method === 'Network.requestWillBeSent' && /^https?:/.test(m.params.request.url) && !m.params.request.url.startsWith(`http://127.0.0.1:${server.address().port}/`)) externalRequests.push(m.params.request.url);
-            if (m.id && pending.has(m.id)) { const { resolve, reject } = pending.get(m.id); pending.delete(m.id); m.error ? reject(Error(JSON.stringify(m.error))) : resolve(m.result); }
+            if (m.id && pending.has(m.id)) { const { resolve, reject } = pending.get(m.id); pending.delete(m.id); if (m.error) reject(Error(JSON.stringify(m.error))); else resolve(m.result); }
         };
         const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => { const id = ++sequence; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params, sessionId })); });
         const version = await send('Browser.getVersion');

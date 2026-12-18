@@ -46,7 +46,7 @@ function harness(language = 'en', settings = {}) {
     });
     const render = () => { cursor = 0; tree = module.exports({ initialMonth: 'initialMonth' in settings ? settings.initialMonth : currentMonth }); while (jobs.length) jobs.shift()(); return tree; };
     render();
-    return { render, calls, timers, navigations, focused, document, listeners, advance(ms) { now += ms; }, dispatch(name) { for (const fn of [...(listeners.get(name) || [])]) fn(); },
+    return { render, calls, timers, navigations, focused, document, listeners, advance(ms) { now += ms; }, dispatch(name) { for (const fn of Array.from(listeners.get(name) || [])) fn(); },
         // Run a pending timer once, the way the browser would when it expires.
         fire(ms) { const [id, timer] = [...timers].find(([, entry]) => entry.ms === ms); timers.delete(id); timer.fn(); },
         get tree() { return tree; }, close() { for (const slot of slots) slot?.cleanup?.(); },

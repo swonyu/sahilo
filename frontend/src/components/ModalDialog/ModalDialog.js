@@ -61,7 +61,7 @@ const ModalDialog = ({ className, title, buttons, checkboxes, children, dataset,
         return () => {
             window.removeEventListener('keydown', onKeyDown);
         };
-    }, [routeFocused, dataset, onCloseRequest]);
+    }, [routeFocused, dataset, onCloseRequest, modalsContainer]);
     return (
         <Modal ref={modalContainerRef} autoFocus={true} returnFocus={true} role={'dialog'} aria-modal={true} aria-labelledby={hasTitle && !props['aria-label'] ? titleId : undefined} {...props} className={classnames(className, styles['modal-container'])} onMouseDown={onModalContainerMouseDown}>
             <div className={styles['modal-dialog-container']} onMouseDown={onModalDialogContainerMouseDown}>

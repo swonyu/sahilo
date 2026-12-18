@@ -67,6 +67,7 @@ function effectFixture({ videoRect = { top: 100, bottom: 700, height: 600 },
             removeEventListener(name, fn) { assert.equal(listeners.get(name), fn); listeners.delete(name); } },
         ...(observer ? { ResizeObserver: Observer } : {}),
     };
+    context.setSubtitlesOffsetMinimum = context.video.setSubtitlesOffsetMinimum;
     const cleanup = vm.runInNewContext('(' + nodes.effects[0] + ')', context)();
     return { offsets, observers, mutations, listeners, cleanup, videoElement, dockElement, playerElement, menuElement, headerElement, properties, writes,
         setMenuLayers(rects) { layers = rects.map(rect => ({ rect, getBoundingClientRect() { return this.rect; }, getClientRects() { return this.rect.height > 0 ? [this.rect] : []; } })); return layers; },

@@ -20,7 +20,7 @@ const WatchCategoryNav = ({ links, active = null, compact = false, className }) 
     const copy = i18n.language?.toLowerCase().startsWith('ar') ? COPY.ar : COPY.en;
     if (!links.length) return null;
     return <nav className={classnames(styles['categories'], { [styles['compact']]: compact }, className)} aria-label={links.some((item) => item.id === 'books') ? 'Browse by format' : copy.navigation}>
-        <span className={styles['label']}>{copy.explore}</span>
+        {React.createElement('span', { className: styles['label'] }, copy.explore)}
         <div className={styles['links']}>
             {links.map((item) => <a key={item.id} href={item.href} aria-label={copy.browse(copy[item.id] || item.label)}
                 aria-current={active === item.id ? 'page' : undefined}

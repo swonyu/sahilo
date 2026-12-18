@@ -119,7 +119,7 @@ export function mountAccountLibrary(app, { requireAuth, originCheck, filename, r
         return res.status(400).json({ message: 'Invalid library update.' });
       const incoming = req.body.items.map(cleanLibraryItem);
       await store.update(req.auth.accountId, (previous) => {
-        const items = { ...(previous?.items || {}) };
+        const items = { ...previous?.items };
         for (const item of incoming) {
           const existing = items[item._id];
           // A retry of the same update must not restore a removed title.

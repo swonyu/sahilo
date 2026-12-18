@@ -123,7 +123,7 @@ function fixture({ mobile = false, active = true, next = true, epg = false, obse
     const render = () => { cursor = 0; effects.length = 0; tree = Discover(); effects.splice(0).forEach(fn => fn()); return tree; };
     const resize = dimensions => {
         Object.assign(geometry, dimensions);
-        for (const fn of [...(listeners.get('resize') || [])]) fn();
+        for (const fn of Array.from(listeners.get('resize') || [])) fn();
         for (const item of observers) if (!item.disconnected) item.callback();
     };
     render(); render();

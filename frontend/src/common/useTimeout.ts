@@ -1,26 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 const useTimeout = (duration: number) => {
     const timeout = useRef<NodeJS.Timeout | null>(null);
 
-    const start = (callback: () => void) => {
-        cancel();
-        timeout.current = setTimeout(callback, duration);
-    };
-
-    const cancel = () => {
-        timeout.current && clearTimeout(timeout.current);
+    const cancel = useCallback(() => {
+        if (timeout.current !== null) clearTimeout(timeout.current);
         timeout.current = null;
-    };
-
-    useEffect(() => {
-        return () => cancel();
     }, []);
 
-    return {
-        start,
-        cancel,
-    };
+    const start = useCallback((callback: () => void) => {
+        cancel();
+        timeout.current = setTimeout(callback, duration);
+    }, [cancel, duration]);
+
+    useEffect(() => cancel, [cancel]);
+
+    return useMemo(() => ({ start, cancel }), [start, cancel]);
 };
 
 export default useTimeout;

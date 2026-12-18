@@ -15,10 +15,13 @@ export const openAccessBook = id => openAccessById.get(id);
 export const CATALOGUE_PAGE_SIZE = 24;
 const words = value => normalize(value).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const pageDto = book => {
-  const { pdfUrl, pdfBytes, pdfSha256, ...publicBook } = book;
+  const publicBook = { ...book };
+  delete publicBook.pdfUrl;
+  delete publicBook.pdfBytes;
+  delete publicBook.pdfSha256;
   if (hasLocalPdf(book.id) && !isLocalPdfReady(book.id)) {
-    const { pdfSource, ...metadata } = publicBook;
-    return { ...metadata, accessType: 'metadata_only', availability: 'source_unverified',
+    delete publicBook.pdfSource;
+    return { ...publicBook, accessType: 'metadata_only', availability: 'source_unverified',
       languageCode: book.languageCode || 'en', availabilityScore: 0.1, readUrl: null, downloadUrl: null };
   }
   if (book.accessType === 'metadata_only') return { ...publicBook, languageCode: book.languageCode || 'en',

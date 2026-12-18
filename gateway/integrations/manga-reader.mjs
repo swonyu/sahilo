@@ -54,12 +54,12 @@ function pageNumber(value, fallback) {
   return value;
 }
 function queryText(value = '') {
-  if (typeof value !== 'string' || value.length > 100 || /[\u0000-\u001f\u007f]/.test(value))
+  if (typeof value !== 'string' || value.length > 100 || /[^\x20-\x7e\x80-\uffff]/.test(value))
     fail('reader_invalid_request');
   return value.trim();
 }
 const plain = (value, limit = 200) => typeof value === 'string'
-  ? value.replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, limit)
+  ? value.replace(/<[^>]*>/g, '').replace(/[^\x20-\x7e\x80-\uffff]/g, ' ').trim().slice(0, limit)
   : '';
 
 // Fail closed for non-public IPv4 space, including cloud metadata and special-purpose ranges.
@@ -334,7 +334,7 @@ export function createKomgaReader({
       account(who); q = queryText(q); page = pageNumber(page);
       const result = await request(who, '/api/v1/series/list', {
         method: 'POST', query: { page: page - 1, size: PAGE_SIZE, sort: 'metadata.titleSort,asc' },
-        body: { ...(q ? { fullTextSearch: q } : {}) },
+        body: q ? { fullTextSearch: q } : {},
       });
       return collectionDto(result, page, (series) => {
         if (!series || typeof series.id !== 'string' || !ID.test(series.id)) fail();

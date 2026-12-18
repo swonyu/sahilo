@@ -11,8 +11,8 @@ const FreeAddons = ({ search, onReview, installedAddons = [], serverAddons = fal
     const starter = options.filter((option) => option.group === 'starter');
     const optional = options.filter((option) => option.group === 'optional');
     const more = options.filter((option) => !option.group);
-    const renderOptions = (choices) => <ul>
-        {choices.map((option) => {
+    const renderOptions = (choices) => React.createElement('ul', null,
+        choices.map((option) => {
             const installed = findInstalledAddon(option, installedAddons);
             const reviewLabel = installed ? 'Review installed' : 'Review add-on';
             return <li key={option.transportUrl || option.setupUrl}>
@@ -27,8 +27,8 @@ const FreeAddons = ({ search, onReview, installedAddons = [], serverAddons = fal
                     <button type={'button'} aria-label={`${reviewLabel}: ${option.name}`}
                         onClick={() => onReview(installed?.transportUrl || option.transportUrl)}>{reviewLabel}</button>}
             </li>;
-        })}
-    </ul>;
+        })
+    );
     return (
         <details className={styles['free-addons']} open={searching || undefined}>
             <summary>Source suggestions</summary>

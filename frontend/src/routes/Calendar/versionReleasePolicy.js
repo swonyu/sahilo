@@ -13,7 +13,7 @@ function normalizeRelease(value, now = Date.now()) {
         if (source.protocol !== 'https:' || source.username || source.password || source.hash || source.search || source.href.length > 2000 ||
             !source.hostname.includes('.') || /(^|\.)(localhost|local|internal|test|invalid)$/.test(source.hostname) ||
             /^\d/.test(source.hostname) || source.hostname.includes(':')) return fail();
-    } catch (_) { return fail(); }
+    } catch { return fail(); }
     if (value.status === 'available' && date > new Date(now).toISOString().slice(0, 10)) throw Error('A future date can be announced, but cannot be confirmed available yet.');
     return { title, language, region, provider, date, version: value.version, status: value.status,
         source: source.href, confirmed: true, checkedAt: new Date(now).toISOString() };
@@ -30,9 +30,9 @@ function readLanguageReleases(storage, owner) {
                 if (!Number.isFinite(Date.parse(record.checkedAt))) return [];
                 const clean = normalizeRelease(record, Date.parse(record.checkedAt));
                 return [{ ...clean, checkedAt: record.checkedAt }];
-            } catch (_) { return []; }
+            } catch { return []; }
         });
-    } catch (_) { return []; }
+    } catch { return []; }
 }
 function saveLanguageReleases(storage, owner, entries) {
     if (!owner || storage.getItem('streamio-account') !== owner) throw Error('Your account changed. Reload before saving.');

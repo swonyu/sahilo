@@ -25,7 +25,7 @@ const RadioButton = ({ disabled, selected, className, label, ariaLabel, onChange
     const onKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
         if ((event.key === 'Enter' || event.key === ' ') && !disabled) {
             event.preventDefault();
-            onChange && onChange(!selected);
+            if (onChange) onChange(!selected);
         }
     }, [disabled, selected, onChange]);
 

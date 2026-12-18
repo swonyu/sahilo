@@ -31,7 +31,7 @@ const usePlayOnDevice = (stream: Stream) => {
                 }
             });
         }
-    }, [streamingUrl]);
+    }, [streamingUrl, core.transport]);
     return { streamingUrl, playOnDevice };
 };
 

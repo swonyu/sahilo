@@ -73,6 +73,7 @@ function fixture({ time = 60000, duration = 120000 } = {}) {
     const hook = loadModule(path.join(__dirname, '../src/routes/Player/useKeyboardSeek.ts'), {
         react: {
             useCallback: callback => callback,
+            useMemo: factory => factory(),
             useRef: value => ({ current: value }),
             useState: initial => [initial, () => {}],
             useLayoutEffect: effect => cleanups.push(effect()),

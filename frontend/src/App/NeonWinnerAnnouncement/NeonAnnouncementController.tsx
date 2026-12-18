@@ -13,14 +13,14 @@ const copy = {
 type Props = { enabled?: boolean; blocked?: boolean; isCasting?: () => boolean };
 export default function NeonAnnouncementController({ enabled = false, blocked = false, isCasting = () => false }: Props) {
     const location = useLocation();
-    const workspace = useWorkspaceAccess();
+    const accountId = useWorkspaceAccess()?.accountId;
     const { i18n } = useTranslation();
     const [safe, setSafe] = React.useState(false);
     const [result, setResult] = React.useState<any>();
     const casting = React.useRef(isCasting); casting.current = isCasting;
     const home = location.pathname === '/' || location.pathname === '/discover' || location.pathname.startsWith('/discover/');
     React.useEffect(() => {
-        if (!enabled || !workspace || !home || blocked) { setSafe(false); setResult(undefined); return; }
+        if (!enabled || !accountId || !home || blocked) { setSafe(false); setResult(undefined); return; }
         let stopped = false;
         const eligible = () => !stopped && document.visibilityState === 'visible' && !document.fullscreenElement &&
             !casting.current() && !Array.from(document.querySelectorAll('video')).some((video) => !video.paused && !video.ended);
@@ -43,8 +43,8 @@ export default function NeonAnnouncementController({ enabled = false, blocked = 
             document.removeEventListener('visibilitychange', refresh);
             document.removeEventListener('fullscreenchange', refresh);
         };
-    }, [enabled, workspace?.accountId, home, blocked]);
-    return <NeonWinnerAnnouncement enabled={enabled && Boolean(workspace)}
+    }, [enabled, accountId, home, blocked]);
+    return <NeonWinnerAnnouncement enabled={enabled && Boolean(accountId)}
         safeToPresent={safe && home && !blocked} snapshot={result?.snapshot}
         receivedAt={result?.receivedAt} requestStartedAt={result?.requestStartedAt}
         copy={i18n.language?.startsWith('ar') ? copy.ar : copy.en} />;

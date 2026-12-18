@@ -8,12 +8,10 @@ const { useCore } = require('stremio/core');
 const { useCoreSuspender } = require('stremio/common/CoreSuspender');
 const { useRouteActive } = require('stremio/common/useRouteFocused');
 
-const useModelState = ({ action, ...args }) => {
+const useModelState = ({ action, model, ...options }) => {
+    const { timeout, map, deps } = options;
     const core = useCore();
     const routeActive = useRouteActive();
-    const [model, timeout, map, deps] = React.useMemo(() => {
-        return [args.model, args.timeout, args.map, args.deps];
-    }, []);
     const { getState } = useCoreSuspender();
     const [state, setState] = React.useReducer(
         (prevState, nextState) => {
@@ -37,12 +35,12 @@ const useModelState = ({ action, ...args }) => {
         if (action) {
             core.transport.dispatch(action, model);
         }
-    }, [action]);
+    }, [action, core.transport, model]);
     React.useEffect(() => {
         return () => {
             core.transport.dispatch({ action: 'Unload' }, model);
         };
-    }, []);
+    }, [core.transport, model]);
     React.useEffect(() => {
         let active = true;
         let request = 0;
@@ -74,7 +72,7 @@ const useModelState = ({ action, ...args }) => {
             onNewStateThrottled.cancel();
             core.off('state', onNewStateThrottled);
         };
-    }, [routeActive]);
+    }, [routeActive, core, deps, map, model, timeout]);
     return state;
 };
 

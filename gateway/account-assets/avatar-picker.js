@@ -3,7 +3,7 @@
   const commonsLicenses = new Map([['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
     ...['2.0', '2.5', '3.0', '4.0'].flatMap(version => ['BY', 'BY-SA'].map(kind =>
       [`CC ${kind} ${version}`, `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/`]))]);
-  const plainCredit = (value, maximum) => typeof value === 'string' && value.trim().length > 0 && value.length <= maximum && !/[<>\x00-\x1f\x7f]/.test(value);
+  const plainCredit = (value, maximum) => typeof value === 'string' && value.trim().length > 0 && value.length <= maximum && !/[^\x20-\x7e\x80-\uffff]|[<>]/.test(value);
   function commonsFileUrl(value) {
     if (typeof value !== 'string' || value.length > 2048) return false;
     try {

@@ -23,7 +23,7 @@ const Item = ({ url, selected, settings, deleteServerUrl, selectServerUrl }: Pro
 
     const handleDelete = useCallback(() => {
         deleteServerUrl(url);
-        selected && selectServerUrl(DEFAULT_STREAMING_SERVER_URL);
+        if (selected) selectServerUrl(DEFAULT_STREAMING_SERVER_URL);
     }, [url, selected, deleteServerUrl, selectServerUrl]);
 
     const handleSelect = useCallback(() => {

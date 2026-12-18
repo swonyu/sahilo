@@ -5,7 +5,7 @@ const HOUR = 3600000;
 const REGIONS = new Set(['SA', 'US', 'GB', 'JP', 'WW']);
 const MAX_BODY = 2 * 1024 * 1024;
 const MAX_EVENTS = 280;
-const text = (value, max = 180) => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, max) : '';
+const text = (value, max = 180) => typeof value === 'string' ? value.replace(/[^\x20-\x7e\x80-\uffff]|[\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, max) : '';
 const dateOnly = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value ? value : null;
 const plusDays = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 const validImdb = value => typeof value === 'string' && /^tt\d{5,12}$/.test(value) ? value : null;

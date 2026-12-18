@@ -78,7 +78,7 @@ i18n.use(initReactI18next).init({ lng: params.get('lang') || 'en', fallbackLng: 
         const trigger = document.createElement('button'); trigger.id = 'fixture-launcher'; trigger.textContent = 'Synthetic launcher';
         trigger.style.cssText = 'position:fixed;top:0;left:0'; document.body.appendChild(trigger); trigger.focus();
     }
-    createRoot(document.getElementById('root')).render(<MemoryRouter>{pages[screen]}</MemoryRouter>);
+    createRoot(document.getElementById('root')).render(React.createElement(MemoryRouter, null, pages[screen]));
     setTimeout(() => {
         if (screen === 'account') window.dispatchEvent(new Event('streamio:account-open'));
         window.__ready = true;

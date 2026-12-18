@@ -35,7 +35,7 @@ const DEFAULT_SOURCE = 'mangaupdates';
 
 const text = (value, min, max) =>
   typeof value === 'string' &&
-  !/[\u0000-\u001f\u007f]/.test(value) &&
+  !/[^\x20-\x7e\x80-\uffff]/.test(value) &&
   value.trim().length >= min &&
   value.length <= max
     ? value.replace(/\s+/g, ' ').trim()

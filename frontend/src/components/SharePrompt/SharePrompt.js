@@ -33,7 +33,7 @@ const SharePrompt = ({ className, url }) => {
                 timeout: 3000,
             });
         }
-    }, []);
+    }, [toast]);
     React.useEffect(() => {
         if (routeFocused && inputRef.current !== null) {
             inputRef.current.select();
@@ -46,7 +46,7 @@ const SharePrompt = ({ className, url }) => {
                 url: url
             }
         });
-    }, [url]);
+    }, [url, core.transport]);
     return (
         <div className={classnames(className, styles['share-prompt-container'])}>
             <div className={styles['buttons-container']}>

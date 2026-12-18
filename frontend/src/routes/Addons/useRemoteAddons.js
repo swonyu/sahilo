@@ -3,6 +3,8 @@
 const React = require('react');
 const { useModelState } = require('stremio/common');
 
+const modelDependencies = ['ctx'];
+
 const useRemoteAddons = (urlParams) => {
     const action = React.useMemo(() => {
         if (typeof urlParams.type === 'string' && typeof urlParams.transportUrl === 'string' && typeof urlParams.catalogId === 'string') {
@@ -29,7 +31,7 @@ const useRemoteAddons = (urlParams) => {
             };
         }
     }, [urlParams]);
-    return useModelState({ model: 'remote_addons', action, deps: ['ctx'] });
+    return useModelState({ model: 'remote_addons', action, deps: modelDependencies });
 };
 
 module.exports = useRemoteAddons;

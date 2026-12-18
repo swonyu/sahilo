@@ -10,7 +10,7 @@ function events() {
             listeners.get(name).add(fn);
         },
         removeEventListener(name, fn) { listeners.get(name)?.delete(fn); },
-        emit(name) { for (const fn of [...(listeners.get(name) || [])]) fn({ type: name }); },
+        emit(name) { for (const fn of Array.from(listeners.get(name) || [])) fn({ type: name }); },
         listenerCount() { return [...listeners.values()].reduce((sum, entries) => sum + entries.size, 0); },
     };
 }

@@ -131,6 +131,7 @@ const playerLoadEffects = vm.runInNewContext(`(environment) => {
     const introStart = { current: null };
     const { React, createPlaybackLoadGate, getPrivateHttpsPlaybackSettings, window, streamingServer, player, streamSubtitles, forceTranscoding,
         casting, cancelKeyboardSeek, playbackAllowed, setError, video, isEpg, settings, platform, services } = environment;
+    const { load: loadVideo, unload: unloadVideo } = video;
     ${playerSource.slice(effectsStart, effectsEnd)}
 }`);
 const playerFixture = (status) => {
@@ -185,6 +186,25 @@ test('actual Player dependencies resume Loading→Ready and Loading→Err withou
         assert.equal(f.calls.loads.length, 1);
         assert.equal(f.calls.unloads, 1);
     }
+});
+
+test('progress and settings updates leave playback alone until the selected source changes', () => {
+    const f = playerFixture('Ready');
+    f.render();
+    const { player, settings, platform } = f.environment;
+    player.libraryItem = { state: { video_id: 'current', timeOffset: 95000 } };
+    settings.hardwareDecoding = true;
+    platform.shell = { ...platform.shell };
+    f.render();
+    assert.equal(f.calls.loads.length, 1);
+    assert.equal(f.calls.unloads, 1);
+
+    player.selected = { ...player.selected };
+    f.render();
+    assert.equal(f.calls.unloads, 2);
+    assert.equal(f.calls.loads.length, 2);
+    assert.equal(f.calls.loads[1].time, 95000);
+    assert.equal(f.calls.loads[1].hardwareDecoding, true);
 });
 
 test('actual Player cleanup resets the gate for StrictMode recreation of the video engine', () => {

@@ -84,7 +84,7 @@ export function mountReadingSources(app, { requireAuth, originCheck, fetchImpl =
   route('search', async (req, res, signal) => {
     const query = typeof req.body?.query === 'string' ? req.body.query.trim() : '';
     const page = req.body?.page;
-    if (query.length < 2 || query.length > 100 || /[\x00-\x1f\x7f]/.test(query) || !['books', 'manga'].includes(req.body?.kind) || !Number.isInteger(page) || page < 1 || page > 3) throw fail('Enter a title between 2 and 100 characters.');
+    if (query.length < 2 || query.length > 100 || /[^\x20-\x7e\x80-\uffff]/.test(query) || !['books', 'manga'].includes(req.body?.kind) || !Number.isInteger(page) || page < 1 || page > 3) throw fail('Enter a title between 2 and 100 characters.');
     for (const [key, value] of cache) if (value.until <= now()) cache.delete(key);
     let result = cache.get(query);
     if (!result && page > 1) throw fail('These results expired. Search for the title again.', 410);

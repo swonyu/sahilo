@@ -57,9 +57,9 @@ export class CatalogError extends Error {
 }
 const badSearch = () => new CatalogError('invalid_search', 400);
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-const controls = /[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
+const controls = /[^\x20-\x7e\x80-\uffff]|[\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
 const clean = (value, max = 300) => typeof value === 'string'
-  ? value.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) || null : null;
+  ? value.replace(/[^\x20-\x7e\x80-\uffff]|[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) || null : null;
 
 export function validateSearchOptions(options = {}) {
   if (!isObject(options)) throw badSearch();
@@ -111,7 +111,7 @@ export function plainText(html, max = 2000) {
       const code = name[0] === '#' ? name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1)) : NaN;
       return Number.isInteger(code) && code > 31 && code < 0x110000 && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : match;
     })
-    .replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .replace(/[^\n\x20-\x7e\x80-\uffff]|[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
     .replace(/\n{3,}/g, '\n\n').trim();
   return text ? text.slice(0, max) : null;
 }
@@ -131,7 +131,7 @@ export const OFFICIAL_READING_HOSTS = new Map([
   ['www.lezhin.com', 'Lezhin'], ['www.tappytoon.com', 'Tappytoon'],
 ]);
 function parsedSecureUrl(value) {
-  if (typeof value !== 'string' || value.length > 1024 || /[\s\\\u0000-\u001f\u007f]/.test(value) || /%(?:00|0a|0d)/i.test(value)) return null;
+  if (typeof value !== 'string' || value.length > 1024 || /[^\x20-\x7e\x80-\uffff]|[\s\\]/.test(value) || /%(?:00|0a|0d)/i.test(value)) return null;
   try {
     const url = new URL(value);
     return url.protocol === 'https:' && !url.username && !url.password && !url.port ? url : null;

@@ -67,7 +67,7 @@ const SeekBar = ({ className, time, duration, buffered, onSeekRequested, onScrub
             ? t('PLAYER_LIVE')
             : t('PLAYER_SEEK_BEHIND_LIVE', { defaultValue: '{{time}} behind live', time: formatSpokenTime(delay) });
     };
-    const resetTimeDebounced = React.useCallback(debounce(() => {
+    const resetTimeDebounced = React.useMemo(() => debounce(() => {
         setSeekTime(null);
     }, 1500), []);
     const onSlide = React.useCallback((time) => {
@@ -75,7 +75,7 @@ const SeekBar = ({ className, time, duration, buffered, onSeekRequested, onScrub
         resetTimeDebounced.cancel();
         setHover(null);
         setSeekTime(time);
-    }, [onScrub]);
+    }, [onScrub, resetTimeDebounced]);
     const onMouseMove = React.useCallback((event) => {
         if (disabled || sliderRef.current === null) {
             return;
@@ -96,7 +96,7 @@ const SeekBar = ({ className, time, duration, buffered, onSeekRequested, onScrub
         if (typeof onSeekRequested === 'function') {
             onSeekRequested(time);
         }
-    }, [onSeekRequested]);
+    }, [onSeekRequested, resetTimeDebounced]);
     const goLive = () => {
         if (disabled) return;
         onComplete(maximum);
@@ -108,12 +108,12 @@ const SeekBar = ({ className, time, duration, buffered, onSeekRequested, onScrub
             setSeekTime(null);
             setHover(null);
         }
-    }, [routeFocused, disabled]);
+    }, [routeFocused, disabled, resetTimeDebounced]);
     React.useEffect(() => {
         return () => {
             resetTimeDebounced.cancel();
         };
-    }, []);
+    }, [resetTimeDebounced]);
     return (
         <div className={classnames(className, styles['seek-bar-container'], { 'active': seekTime !== null })}>
             <div className={styles['label']}>

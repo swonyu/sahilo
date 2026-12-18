@@ -52,7 +52,8 @@ test('in-flight subscribers retain their own size class and rejected leases do n
       return { stream: Readable.from(chunks(), { objectMode: false, highWaterMark: 64 * 1024 }), bytes };
     } });
     await entered.promise;
-    const { pdfBytes: omitted, ...unknownSize } = record;
+    const unknownSize = { ...record };
+    delete unknownSize.pdfBytes;
     const unexpectedFetch = async () => { throw new Error('subscriber must share the held fill'); };
     const subscribers = Promise.allSettled([
       cache.ensure({ ...unknownSize, doi: '10.11647/obp.0000' }, { fetchPdf: unexpectedFetch }),

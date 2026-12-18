@@ -85,8 +85,8 @@ const useSelectableInputs = (discover) => {
     const t = useTranslate();
     const navigate = useNavigate();
     const selectableInputs = React.useMemo(() => {
-        return mapSelectableInputs(discover, t, navigate);
-    }, [discover.selected, discover.selectable]);
+        return mapSelectableInputs({ selected: discover.selected, selectable: discover.selectable }, t, navigate);
+    }, [discover.selected, discover.selectable, t, navigate]);
     return selectableInputs;
 };
 

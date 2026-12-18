@@ -38,6 +38,7 @@ function harness({ time = 10000, duration = 60000, minimum = 0, maximum = durati
     const targets = [], savedSeeks = [], progress = [], cleanups = [], frames = [];
     const react = {
         useCallback: (fn) => fn,
+        useMemo: (factory) => factory(),
         useRef: (current) => ({ current }),
         useState: (value) => [value, () => {}],
         useLayoutEffect: (fn) => { const cleanup = fn(); if (cleanup) cleanups.push(cleanup); },
@@ -54,6 +55,7 @@ function harness({ time = 10000, duration = 60000, minimum = 0, maximum = durati
         shouldReportTime: (value) => Number.isFinite(value),
         timeChanged: (...args) => progress.push(args),
     };
+    env.setTime = env.video.setTime;
     Object.defineProperty(env, 'seeking', { get: () => seeking });
     const commitSeek = vm.runInNewContext(callback('commitSeek') + '\ncommitSeek;', env);
     const module = { exports: {} };

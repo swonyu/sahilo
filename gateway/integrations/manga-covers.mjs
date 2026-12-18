@@ -8,7 +8,7 @@ const ENDPOINT = 'https://openlibrary.org/search.json';
 const MAX_BODY = 1_500_000;
 const MAX_BATCH = 8;
 const names = item => [...new Set([item.title, ...(item.titles?.alternatives || [])].filter(value => typeof value === 'string' && value.length <= 200))].slice(0, 12);
-const editionTitle = value => normalizeTitle(String(value || '').replace(/(?:[,.:\s]+(?:vol(?:ume)?\.?\s*|book\s*|#)\d+(?:\s*[-–]\s*\d+)?)(?:\s*[:\-].*)?$/iu, '').replace(/[,.:\s]+\d+$/u, ''));
+const editionTitle = value => normalizeTitle(String(value || '').replace(/(?:[,.:\s]+(?:vol(?:ume)?\.?\s*|book\s*|#)\d+(?:\s*[-–]\s*\d+)?)(?:\s*[:-].*)?$/iu, '').replace(/[,.:\s]+\d+$/u, ''));
 const authors = values => new Set((values || []).map(value => normalizeTitle(value).split(' ').filter(Boolean).sort().join(' ')).filter(Boolean));
 
 export function matchCover(item, docs) {

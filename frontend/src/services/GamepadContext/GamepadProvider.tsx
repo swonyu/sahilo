@@ -142,7 +142,7 @@ const GamepadProvider = ({ enabled, onGuide, children }: GamepadProviderProps) =
         return () => {
             off('buttonX', 'guide');
         };
-    }, [onGuide]);
+    }, [onGuide, off, on]);
 
     useEffect(() => {
         if (!enabled || typeof navigator.getGamepads !== 'function') return;

@@ -18,7 +18,7 @@ const ShortcutsModal = ({ onClose }: Props) => {
 
     useEffect(() => {
         const onKeyDown = ({ key }: KeyboardEvent) => {
-            key === 'Escape' && onClose();
+            if (key === 'Escape') onClose();
         };
 
         document.addEventListener('keydown', onKeyDown);

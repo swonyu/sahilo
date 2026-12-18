@@ -67,7 +67,7 @@ const useSelectableInputs = (installedAddons, remoteAddons) => {
     const navigate = useNavigate();
     const selectableInputs = React.useMemo(() => {
         return mapSelectableInputs(installedAddons, remoteAddons, t, navigate);
-    }, [installedAddons, remoteAddons]);
+    }, [installedAddons, remoteAddons, navigate, t]);
     return selectableInputs;
 };
 

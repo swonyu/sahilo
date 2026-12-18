@@ -1,6 +1,6 @@
 // Copyright (C) 2017-2023 Smart code 203358507
 
-const { useCallback } = require('react');
+const { useCallback, useMemo } = require('react');
 const { sourceLabel } = require('./sourceLabel');
 const { useTranslation } = require('react-i18next');
 
@@ -34,11 +34,11 @@ const useTranslate = () => {
         return null;
     }, [stringWithPrefix]);
 
-    return {
+    return useMemo(() => ({
         string,
         stringWithPrefix,
         catalogTitle,
-    };
+    }), [string, stringWithPrefix, catalogTitle]);
 };
 
 module.exports = useTranslate;

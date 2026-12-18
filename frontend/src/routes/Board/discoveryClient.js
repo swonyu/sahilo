@@ -49,7 +49,7 @@ const loadDiscovery = async ({ fetchImpl = fetch, signal, seeds = SEEDS, existin
                 const item = normalizeMeta((await response.json()).meta, seed);
                 if (!item) throw new Error('Invalid metadata');
                 items.push(item);
-            } catch (_) {
+            } catch {
                 if (!signal?.aborted) failures++;
             } finally {
                 clearTimeout(timer);

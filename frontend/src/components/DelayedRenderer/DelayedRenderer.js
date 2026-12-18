@@ -12,7 +12,7 @@ const DelayedRenderer = ({ children, delay }) => {
         return () => {
             clearTimeout(timeout);
         };
-    }, []);
+    }, [delay]);
     return render ? children : null;
 };
 

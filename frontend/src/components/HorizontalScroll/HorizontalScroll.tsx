@@ -26,8 +26,9 @@ const HorizontalScroll = ({ className, children }: Props) => {
             ));
         };
 
-        ref.current?.addEventListener('scroll', onScroll);
-        return () => ref.current?.removeEventListener('scroll', onScroll);
+        const element = ref.current;
+        element?.addEventListener('scroll', onScroll);
+        return () => element?.removeEventListener('scroll', onScroll);
     }, []);
 
     return (

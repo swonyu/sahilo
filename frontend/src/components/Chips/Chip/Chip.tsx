@@ -17,11 +17,11 @@ const Chip = memo(({ label, value, active, onSelect }: Props) => {
 
     const onClick = useCallback(({ currentTarget }: MouseEvent<HTMLElement>) => {
         const value = currentTarget.dataset['value'];
-        value && onSelect(value);
-    }, [onselect]);
+        if (value) onSelect(value);
+    }, [onSelect]);
 
     useEffect(() => {
-        active && ref.current?.scrollIntoView({
+        if (active) ref.current?.scrollIntoView({
             block: 'nearest',
             inline: 'center',
             behavior: 'smooth',

@@ -15,12 +15,12 @@ const DEFAULT_PREVIEW_HOSTS = [
 ];
 const OPEN_HOSTS = new Set(['music.apple.com', 'open.spotify.com', 'deezer.com', 'www.deezer.com',
   'music.youtube.com', 'www.youtube.com', 'youtube.com', 'youtu.be', 'soundcloud.com', 'www.soundcloud.com']);
-const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value);
+const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max && !/[^\x20-\x7e\x80-\uffff]/.test(value);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const fail = (code, status = 503) => Object.assign(new Error(code), { code, status });
 
 export function httpsUrl(value, hostAllowed = () => true) {
-  if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f]/.test(value)) return null;
+  if (typeof value !== 'string' || value.length > 2048 || /[^\x21-\x7e\x80-\uffff]/.test(value)) return null;
   try {
     const url = new URL(value);
     const host = url.hostname.replace(/^\[|\]$/g, '');

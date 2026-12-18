@@ -10,6 +10,7 @@ const useMpvConfig = () => {
     const { shell } = usePlatform();
     const { t } = useTranslation();
     const toast = useToast();
+    const { on, off } = shell;
     const request = useRef<{ id: number, path: string | null } | null>(null);
     const [choosing, setChoosing] = useState(false);
     const path = shell.state.mpvConfig;
@@ -26,12 +27,12 @@ const useMpvConfig = () => {
                 toast.show({ type: 'info', title: t('RESTART_REQUIRED_MESSAGE'), timeout: 5000 });
             }
         };
-        shell.on('mpv-config-selected', onSelected);
+        on('mpv-config-selected', onSelected);
         return () => {
-            shell.off('mpv-config-selected', onSelected);
+            off('mpv-config-selected', onSelected);
             request.current = null;
         };
-    }, [shell.on, shell.off, t, toast]);
+    }, [on, off, t, toast]);
 
     const onSelect = (value: string) => {
         if (choosing) return;

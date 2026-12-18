@@ -36,7 +36,7 @@ const Account = ({ profile, account, dataExport }: Props) => {
                 action: 'Logout'
             }
         });
-    }, []);
+    }, [core.transport]);
 
     // Streamio: gateway-managed accounts are owned by the website. Never offer
     // Stremio sign up, logout, password reset, data export or deletion here.

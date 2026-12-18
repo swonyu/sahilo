@@ -12,70 +12,36 @@ const Tooltip = ({ label, position, margin = 15 }) => {
 
     const id = React.useRef(createId());
     const element = React.useRef(null);
-    const hovered = React.useRef(false);
-    const focused = React.useRef(false);
-
-    const sync = () => {
-        tooltip.update(id.current, {
-            active: hovered.current || focused.current,
-        });
-    };
-
-    const onMouseEnter = () => {
-        hovered.current = true;
-        sync();
-    };
-
-    const onMouseLeave = () => {
-        hovered.current = false;
-        sync();
-    };
-
-    const onFocusIn = () => {
-        focused.current = true;
-        sync();
-    };
-
-    const onFocusOut = () => {
-        focused.current = false;
-        sync();
-    };
-
-    React.useEffect(() => {
-        tooltip.update(id.current, {
-            label,
-        });
-    }, [label]);
-
     React.useLayoutEffect(() => {
-        if (element.current && element.current.parentElement) {
-            const parentElement = element.current.parentElement;
-            tooltip.add({
-                id: id.current,
-                label,
-                position,
-                margin,
-                parent: parentElement,
-            });
+        const parent = element.current?.parentElement;
+        if (!parent) return;
+        const tooltipId = id.current;
+        let hovered = false;
+        let focused = false;
+        const sync = () => tooltip.update(tooltipId, { active: hovered || focused });
+        const onMouseEnter = () => { hovered = true; sync(); };
+        const onMouseLeave = () => { hovered = false; sync(); };
+        const onFocusIn = () => { focused = true; sync(); };
+        const onFocusOut = () => { focused = false; sync(); };
 
-            parentElement.addEventListener('mouseenter', onMouseEnter);
-            parentElement.addEventListener('mouseleave', onMouseLeave);
-            parentElement.addEventListener('focusin', onFocusIn);
-            parentElement.addEventListener('focusout', onFocusOut);
-        }
+        tooltip.add({ id: tooltipId, parent });
+        parent.addEventListener('mouseenter', onMouseEnter);
+        parent.addEventListener('mouseleave', onMouseLeave);
+        parent.addEventListener('focusin', onFocusIn);
+        parent.addEventListener('focusout', onFocusOut);
 
         return () => {
-            if (element.current && element.current.parentElement) {
-                const parentElement = element.current.parentElement;
-                parentElement.removeEventListener('mouseenter', onMouseEnter);
-                parentElement.removeEventListener('mouseleave', onMouseLeave);
-                parentElement.removeEventListener('focusin', onFocusIn);
-                parentElement.removeEventListener('focusout', onFocusOut);
-
-                tooltip.remove(id.current);
-            }
+            parent.removeEventListener('mouseenter', onMouseEnter);
+            parent.removeEventListener('mouseleave', onMouseLeave);
+            parent.removeEventListener('focusin', onFocusIn);
+            parent.removeEventListener('focusout', onFocusOut);
+            tooltip.remove(tooltipId);
         };
-    }, []);
+    }, [tooltip]);
+
+    React.useLayoutEffect(() => {
+        tooltip.update(id.current, { label, position, margin });
+    }, [tooltip, label, position, margin]);
 
     return (
         <div ref={element} className={styles['tooltip-placeholder']} />

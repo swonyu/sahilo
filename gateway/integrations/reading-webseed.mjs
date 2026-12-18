@@ -11,7 +11,7 @@ const problem = (message, status = 502) => Object.assign(new Error(message), { s
 const unavailable = () => problem('The webseed did not return the expected file range.');
 
 function publicUrl(value, base) {
-  if (typeof value !== 'string' || !value || value.length > 4096 || /[\s\\\u0000-\u001f\u007f]/.test(value)) return null;
+  if (typeof value !== 'string' || !value || value.length > 4096 || /[^\x20-\x7e\x80-\uffff]|[\s\\]/.test(value)) return null;
   let url;
   try { url = new URL(value, base); } catch { return null; }
   const host = url.hostname.replace(/\.$/, '');

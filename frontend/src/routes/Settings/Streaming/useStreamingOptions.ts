@@ -129,7 +129,7 @@ const useStreamingOptions = (streamingServer: StreamingServer) => {
                 });
             }
         };
-    }, [settings, networkInfo]);
+    }, [settings, networkInfo, t, core.transport]);
 
     const cacheSizeSelect = useMemo(() => {
         if (!settings) {
@@ -174,7 +174,7 @@ const useStreamingOptions = (streamingServer: StreamingServer) => {
                 });
             }
         };
-    }, [settings]);
+    }, [settings, core.transport]);
 
     const torrentProfileSelect = useMemo(() => {
         if (!settings) {
@@ -221,7 +221,7 @@ const useStreamingOptions = (streamingServer: StreamingServer) => {
                 });
             }
         };
-    }, [settings]);
+    }, [settings, core.transport, t]);
 
     const transcodingProfileSelect = useMemo(() => {
         if (!settings || !deviceInfo) {
@@ -253,7 +253,7 @@ const useStreamingOptions = (streamingServer: StreamingServer) => {
                 });
             }
         };
-    }, [settings, deviceInfo]);
+    }, [settings, deviceInfo, t, core.transport]);
 
     return {
         streamingServerRemoteUrlInput,

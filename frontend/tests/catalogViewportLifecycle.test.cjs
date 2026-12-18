@@ -57,7 +57,7 @@ function harness({ observer = true, catalogs = [{}, {}, {}], leadingRows = 0, pr
         scroll(top) { container.scrollTop = top; result.onScroll(); },
         resize(height) { container.clientHeight = height; for (const item of observers) if (!item.disconnected) item.callback(); },
         windowResize(height) { container.clientHeight = height; for (const fn of listeners.get('resize') || []) fn(); },
-        flush() { for (const fn of [...timers]) fn(); },
+        flush() { for (const fn of Array.from(timers)) fn(); },
         cleanup() { slots.forEach(slot => slot?.cleanup?.()); }
     };
 }

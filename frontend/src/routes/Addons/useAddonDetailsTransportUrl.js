@@ -3,7 +3,7 @@
 const React = require('react');
 const { useSearchParams } = require('react-router-dom');
 
-const useAddonDetailsTransportUrl = (urlParams) => {
+const useAddonDetailsTransportUrl = () => {
     const [queryParams, setQueryParams] = useSearchParams();
     const transportUrl = React.useMemo(() => {
         return queryParams.get('addon');
@@ -17,7 +17,7 @@ const useAddonDetailsTransportUrl = (urlParams) => {
         }
 
         setQueryParams(nextQueryParams, { replace: true });
-    }, [urlParams, queryParams]);
+    }, [queryParams, setQueryParams]);
     return [transportUrl, setTransportUrl];
 };
 

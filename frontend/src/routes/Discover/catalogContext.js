@@ -16,7 +16,7 @@ const discoverRoute = (value) => {
         if (segments.length !== 5 || segments[1] !== 'discover') return null;
         const identity = segments.slice(2).map((segment) => decodeURIComponent(segment));
         return { identity, pathname: parsed.pathname, search: parsed.search, query: parsed.searchParams };
-    } catch (_) {
+    } catch {
         return null;
     }
 };

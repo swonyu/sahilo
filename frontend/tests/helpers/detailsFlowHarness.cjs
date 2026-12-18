@@ -31,7 +31,8 @@ module.exports = function detailsHarness(file, initial = {}, hook = false) {
             if (changed(slots[index], deps)) { const old = slots[index]; slots[index] = { deps }; effects.push(() => { old?.cleanup?.(); slots[index].cleanup = effect(); }); } },
     };
     React.useLayoutEffect = React.useEffect;
-    function Popup({ open, portal, autoFocus, menuClassName, renderLabel, renderMenu, onCloseRequest, ...rest }) {
+    function Popup({ open, portal, autoFocus, renderLabel, renderMenu, onCloseRequest, ...rest }) {
+        delete rest.menuClassName;
         env.popups.push({ open, portal, autoFocus, onCloseRequest });
         const ref = React.useRef(null);
         return React.createElement(React.Fragment, null,

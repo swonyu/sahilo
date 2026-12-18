@@ -16,7 +16,7 @@ function harness({ resizeObserver = true } = {}) {
             listeners,
             addEventListener(name, fn) { if (!listeners.has(name)) listeners.set(name, new Set()); listeners.get(name).add(fn); },
             removeEventListener(name, fn) { listeners.get(name)?.delete(fn); },
-            emit(name, event = {}) { for (const fn of [...(listeners.get(name) || [])]) fn({ type: name, target: object, ...event }); },
+            emit(name, event = {}) { for (const fn of Array.from(listeners.get(name) || [])) fn({ type: name, target: object, ...event }); },
         });
     };
     const window = eventTarget({

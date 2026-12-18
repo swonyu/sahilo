@@ -9,7 +9,7 @@ const keyOf = (item) => {
         try {
             const url = new URL(link.url);
             return /^(www\.)?imdb\.com$/.test(url.hostname) ? url.pathname.match(/^\/title\/(tt\d+)\/?$/)?.[1] : null;
-        } catch (_) { return null; }
+        } catch { return null; }
     }).find(Boolean);
     return `${item.type}:${imdb || item.id}`;
 };
@@ -17,7 +17,7 @@ const ratingOf = (item) => {
     const value = item?.imdbRating ?? (Array.isArray(item?.links) ? item.links : []).find((link) => {
         try {
             return link.category === 'imdb' && /^(www\.)?imdb\.com$/.test(new URL(link.url).hostname);
-        } catch (_) { return false; }
+        } catch { return false; }
     })?.name;
     if (typeof value !== 'string' && typeof value !== 'number') return null;
     if (typeof value === 'string' && !/^\d+(\.\d+)?$/.test(value.trim())) return null;

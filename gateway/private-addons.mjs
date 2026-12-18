@@ -91,7 +91,7 @@ function containsPrivate(value, secrets) {
   return secrets.some(secret => value.includes(secret) || decoded.includes(secret));
 }
 const text = (value, secrets, max = 4096) => typeof value === 'string' && value.length <= max &&
-  !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) && !containsPrivate(value, secrets) ? value : undefined;
+  !/[^\t\n\r\x20-\x7e\x80-\uffff]/.test(value) && !containsPrivate(value, secrets) ? value : undefined;
 const strings = (value, secrets) => Array.isArray(value) ? value.slice(0, 200).map(v => text(v, secrets, 256)).filter(v => v !== undefined) : undefined;
 function fields(source, keys, secrets) {
   const out = {};
@@ -223,11 +223,11 @@ export function createPrivateAddons({ readAddons, keyFile, transport = createPin
   function route(addon, tail) {
     if (tail === 'manifest.json') return { manifest: true };
     privateValues(addon, true);
-    if (tail.length > 4096 || /[\\?#\u0000-\u0020]/.test(tail)) invalid();
+    if (tail.length > 4096 || /[^\x21-\uffff]|[\\?#]/.test(tail)) invalid();
     const parts = tail.split('/');
     if (parts.length < 3 || parts.length > 4 || !parts.at(-1).endsWith('.json')) invalid();
     parts[parts.length - 1] = parts.at(-1).slice(0, -5);
-    const decoded = parts.map(p => { let d; try { d = decodeURIComponent(p); } catch { invalid(); } if (!d || /[\\/\u0000-\u001f\u007f]/.test(d) || d === '.' || d === '..' || /%[0-9a-f]{2}/i.test(d)) invalid(); return d; });
+    const decoded = parts.map(p => { let d; try { d = decodeURIComponent(p); } catch { invalid(); } if (!d || /[^\x20-\x7e\x80-\uffff]|[\\/]/.test(d) || d === '.' || d === '..' || /%[0-9a-f]{2}/i.test(d)) invalid(); return d; });
     const [resource, type, itemId, extra] = decoded;
     if (!resources.has(resource) || !/^[a-zA-Z0-9_-]{1,40}$/.test(type) || itemId.length > 512) invalid();
     if (resource === 'catalog') {

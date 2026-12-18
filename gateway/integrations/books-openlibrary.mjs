@@ -51,7 +51,7 @@ export function createOpenLibrary({ enabled = process.env.BOOKS_OPENLIBRARY_ENAB
   contact = process.env.BOOKS_OPENLIBRARY_CONTACT || '', fetchImpl = providerFetch, now = Date.now, timeoutMs = 5000,
   minIntervalMs = 1000, acquire = () => () => {}, trendingTtlMs = 3600_000, staleTtlMs = 86400_000, searchTtlMs = 300_000 } = {}) {
   const contactEmail = typeof contact === 'string' ? contact.trim() : '';
-  const activeProvider = enabled === true && contactEmail.length <= 254 && /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/.test(contactEmail);
+  const activeProvider = enabled === true && contactEmail.length <= 254 && /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/.test(contactEmail);
   const cache = new Map(), inflight = new Map();
   let active = false, nextRequestAt = 0;
   async function request(path, kind, extract) {

@@ -28,7 +28,7 @@ async function start(poll = POLL, options = {}) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const call = (method, url, { user = 'viewer1', identity, body, origin = ORIGIN } = {}) => fetch(base + url, { method,
     headers: { ...(user ? { 'x-test-user': user } : {}), ...(identity !== undefined ? { 'x-test-identity': identity } : {}), ...(origin ? { origin } : {}), ...(body ? { 'content-type': 'application/json' } : {}) },
-    body: body ? JSON.stringify(body) : undefined });
+    ...(body ? { body: JSON.stringify(body) } : {}) });
   return { call, pollFile, votesFile, dir, close: async () => { await new Promise(resolve => server.close(resolve)); if (!options.dir) await rm(dir, { recursive: true, force: true }); } };
 }
 

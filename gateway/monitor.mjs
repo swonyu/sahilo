@@ -64,7 +64,7 @@ const safeText = (value, length) =>
         .replace(/(?:https?:\/\/|stremio:\/\/|file:\/\/|magnet:)[^\s]+/gi, '[redacted]')
         .replace(/\b[0-9a-f]{8}-[0-9a-f-]{27,}\b/gi, '[redacted]')
         .replace(/[A-Za-z0-9_-]{40,}/g, '[redacted]')
-        .replace(/[\u0000-\u001f\u007f]/g, ' ')
+        .replace(/[^\x20-\x7e\x80-\uffff]/g, ' ')
         .slice(0, length)
     : null;
 
@@ -294,7 +294,8 @@ export function createPlaybackMonitor({
           sessions.delete(key);
       prune();
       const viewers = [...entries.values()].map((row) => {
-        const { tabId, ...data } = row.data;
+        const data = { ...row.data };
+        delete data.tabId;
         return {
           id: row.id,
           username: row.username,

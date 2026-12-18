@@ -13,7 +13,7 @@ const DiscoveryShelves = ({ sections, pool, loading, failures, onRetry }) => {
     const { i18n } = useTranslation();
     const copy = discoveryCopy(i18n.language);
     return <section className={styles['discovery']} aria-label={copy.discover} dir={copy.direction}>
-        {loading && !pool.length ? <p role={'status'}>{copy.loading}</p> : null}
+        {loading && !pool.length ? React.createElement('p', { role: 'status' }, copy.loading) : null}
         {failures > 0 && !loading ? <div className={styles['notice']} role={'status'}>
             <span>{copy.failed}</span>
             <button type={'button'} onClick={onRetry}>{copy.retry}</button>

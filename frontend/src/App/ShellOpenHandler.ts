@@ -71,7 +71,7 @@ const ShellOpenHandler = () => {
                 } else {
                     onOpenError('Unsupported media link.');
                 }
-            } catch (_) {
+            } catch {
                 onOpenError('Invalid media link.');
             }
         };
@@ -86,7 +86,7 @@ const ShellOpenHandler = () => {
                     throw new Error('Invalid torrent file size.');
                 }
                 setPendingTorrent(Array.from(data, (byte) => byte.charCodeAt(0)));
-            } catch (_) {
+            } catch {
                 onOpenError('Failed to open torrent file.');
             }
         };

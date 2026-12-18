@@ -59,7 +59,7 @@ const useSearch = (queryParams) => {
                 args: range
             }
         }, 'search');
-    }, []);
+    }, [core.transport]);
     const search = useModelState({ model: 'search', action });
     return [search, loadRange];
 };

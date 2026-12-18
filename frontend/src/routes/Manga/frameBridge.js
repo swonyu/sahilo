@@ -20,7 +20,7 @@ function canonicalizeReaderRoute(value) {
         url.hash = value;
         const route = url.hash.slice(1);
         return route.length <= MAX_ROUTE_LENGTH && route.startsWith('/') && !route.startsWith('//') ? route : null;
-    } catch (_) {
+    } catch {
         return null;
     }
 }
@@ -38,7 +38,7 @@ function parseDownload(data, origin, expectedAccountId) {
     if (typeof url !== 'string' || url.length !== prefix.length + 36 || !url.startsWith(prefix) || !BLOB_UUID.test(url.slice(prefix.length))) return null;
     try {
         if (new URL(url).origin !== origin) return null;
-    } catch (_) {
+    } catch {
         return null;
     }
     return { type: 'download', accountId, url, filename };

@@ -63,7 +63,7 @@ const usePlayUrl = () => {
         }
 
         return false;
-    }, [streamingServer.settings, createTorrentFromMagnet]);
+    }, [streamingServer.settings, createTorrentFromMagnet, toast, core.transport, navigate]);
 
     return { handlePlayUrl };
 };

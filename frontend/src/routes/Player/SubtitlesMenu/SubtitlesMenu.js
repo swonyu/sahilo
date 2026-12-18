@@ -27,6 +27,15 @@ const sortByValues = (items, values) => items.sort((a, b) => {
 });
 
 const SubtitlesMenu = React.memo(React.forwardRef((props, ref) => {
+    const {
+        onSubtitlesTrackSelected,
+        onExtraSubtitlesTrackSelected,
+        onExtraSubtitlesDelayChanged,
+        onSubtitlesSizeChanged,
+        onExtraSubtitlesSizeChanged,
+        onSubtitlesOffsetChanged,
+        onExtraSubtitlesOffsetChanged,
+    } = props;
     const fileInput = React.useRef(null);
     const openChooserSelection = React.useRef(null);
     const onChooseLocalFile = () => {
@@ -98,7 +107,7 @@ const SubtitlesMenu = React.memo(React.forwardRef((props, ref) => {
     const subtitlesLanguageOnClick = React.useCallback((event) => {
         const language = event.currentTarget.dataset.lang;
         if (!language) {
-            const disable = props.onSubtitlesTrackSelected ?? props.onExtraSubtitlesTrackSelected;
+            const disable = onSubtitlesTrackSelected ?? onExtraSubtitlesTrackSelected;
             disable?.(null);
             return;
         }
@@ -110,60 +119,60 @@ const SubtitlesMenu = React.memo(React.forwardRef((props, ref) => {
         const activeTrack = language === selectedSubtitlesLanguage && tracks.find((track) => track.embedded ?
             track.id === props.selectedSubtitlesTrackId : track.id === props.selectedExtraSubtitlesTrackId);
         const track = activeTrack || sortSubtitleVariants(tracks)[0];
-        if (track?.embedded) props.onSubtitlesTrackSelected?.(track);
-        else if (track) props.onExtraSubtitlesTrackSelected?.(track);
-    }, [allSubtitles, variantsLanguage, selectedSubtitlesLanguage, props.selectedSubtitlesTrackId, props.selectedExtraSubtitlesTrackId, props.onSubtitlesTrackSelected, props.onExtraSubtitlesTrackSelected]);
+        if (track?.embedded) onSubtitlesTrackSelected?.(track);
+        else if (track) onExtraSubtitlesTrackSelected?.(track);
+    }, [allSubtitles, variantsLanguage, selectedSubtitlesLanguage, props.selectedSubtitlesTrackId, props.selectedExtraSubtitlesTrackId, onSubtitlesTrackSelected, onExtraSubtitlesTrackSelected]);
     const subtitlesTrackOnSelect = React.useCallback((track) => {
         if (track.embedded) {
-            if (typeof props.onSubtitlesTrackSelected === 'function') {
-                props.onSubtitlesTrackSelected(track);
+            if (typeof onSubtitlesTrackSelected === 'function') {
+                onSubtitlesTrackSelected(track);
             }
         } else {
-            if (typeof props.onExtraSubtitlesTrackSelected === 'function') {
-                props.onExtraSubtitlesTrackSelected(track);
+            if (typeof onExtraSubtitlesTrackSelected === 'function') {
+                onExtraSubtitlesTrackSelected(track);
             }
         }
-    }, [props.onSubtitlesTrackSelected, props.onExtraSubtitlesTrackSelected]);
+    }, [onSubtitlesTrackSelected, onExtraSubtitlesTrackSelected]);
     const onSubtitlesDelayChanged = React.useCallback((value) => {
         if (typeof props.selectedExtraSubtitlesTrackId === 'string') {
             if (props.extraSubtitlesDelay !== null && !isNaN(props.extraSubtitlesDelay)) {
-                if (typeof props.onExtraSubtitlesDelayChanged === 'function') {
+                if (typeof onExtraSubtitlesDelayChanged === 'function') {
                     const delay = Math.round(value * 1000);
-                    props.onExtraSubtitlesDelayChanged(snapSubtitleDelay(delay, delay - props.extraSubtitlesDelay));
+                    onExtraSubtitlesDelayChanged(snapSubtitleDelay(delay, delay - props.extraSubtitlesDelay));
                 }
             }
         }
-    }, [props.selectedExtraSubtitlesTrackId, props.extraSubtitlesDelay, props.onExtraSubtitlesDelayChanged]);
-    const onSubtitlesSizeChanged = React.useCallback((value) => {
+    }, [props.selectedExtraSubtitlesTrackId, props.extraSubtitlesDelay, onExtraSubtitlesDelayChanged]);
+    const changeSubtitlesSize = React.useCallback((value) => {
         if (typeof props.selectedSubtitlesTrackId === 'string') {
             if (props.subtitlesSize !== null && !isNaN(props.subtitlesSize)) {
-                if (typeof props.onSubtitlesSizeChanged === 'function') {
-                    props.onSubtitlesSizeChanged(value);
+                if (typeof onSubtitlesSizeChanged === 'function') {
+                    onSubtitlesSizeChanged(value);
                 }
             }
         } else if (typeof props.selectedExtraSubtitlesTrackId === 'string') {
             if (props.extraSubtitlesSize !== null && !isNaN(props.extraSubtitlesSize)) {
-                if (typeof props.onExtraSubtitlesSizeChanged === 'function') {
-                    props.onExtraSubtitlesSizeChanged(value);
+                if (typeof onExtraSubtitlesSizeChanged === 'function') {
+                    onExtraSubtitlesSizeChanged(value);
                 }
             }
         }
-    }, [props.selectedSubtitlesTrackId, props.selectedExtraSubtitlesTrackId, props.subtitlesSize, props.extraSubtitlesSize, props.onSubtitlesSizeChanged, props.onExtraSubtitlesSizeChanged]);
-    const onSubtitlesOffsetChanged = React.useCallback((value) => {
+    }, [props.selectedSubtitlesTrackId, props.selectedExtraSubtitlesTrackId, props.subtitlesSize, props.extraSubtitlesSize, onSubtitlesSizeChanged, onExtraSubtitlesSizeChanged]);
+    const changeSubtitlesOffset = React.useCallback((value) => {
         if (typeof props.selectedSubtitlesTrackId === 'string') {
             if (props.subtitlesOffset !== null && !isNaN(props.subtitlesOffset)) {
-                if (typeof props.onSubtitlesOffsetChanged === 'function') {
-                    props.onSubtitlesOffsetChanged(value);
+                if (typeof onSubtitlesOffsetChanged === 'function') {
+                    onSubtitlesOffsetChanged(value);
                 }
             }
         } else if (typeof props.selectedExtraSubtitlesTrackId === 'string') {
             if (props.extraSubtitlesOffset !== null && !isNaN(props.extraSubtitlesOffset)) {
-                if (typeof props.onExtraSubtitlesOffsetChanged === 'function') {
-                    props.onExtraSubtitlesOffsetChanged(value);
+                if (typeof onExtraSubtitlesOffsetChanged === 'function') {
+                    onExtraSubtitlesOffsetChanged(value);
                 }
             }
         }
-    }, [props.selectedSubtitlesTrackId, props.selectedExtraSubtitlesTrackId, props.subtitlesOffset, props.extraSubtitlesOffset, props.onSubtitlesOffsetChanged, props.onExtraSubtitlesOffsetChanged]);
+    }, [props.selectedSubtitlesTrackId, props.selectedExtraSubtitlesTrackId, props.subtitlesOffset, props.extraSubtitlesOffset, onSubtitlesOffsetChanged, onExtraSubtitlesOffsetChanged]);
     const reason = loadState?.reason;
     const loadMessage = loadState?.status === 'loading' ?
         ('Loading subtitles…') :
@@ -240,7 +249,7 @@ const SubtitlesMenu = React.memo(React.forwardRef((props, ref) => {
             </div>
             <div className={styles['subtitles-settings-container']}>
                 <div className={styles['settings-header']}>{t('PLAYER_SUBTITLES_SETTINGS')}</div>
-                <SubtitlePreview session={props.playbackSession} time={props.playbackTime} trackId={props.selectedExtraSubtitlesTrackId} delay={props.extraSubtitlesDelay} onDelay={props.onExtraSubtitlesDelayChanged || (() => undefined)} />
+                <SubtitlePreview session={props.playbackSession} time={props.playbackTime} trackId={props.selectedExtraSubtitlesTrackId} delay={props.extraSubtitlesDelay} onDelay={onExtraSubtitlesDelayChanged || (() => undefined)} />
                 <div className={styles['settings-list']}>
                     <Stepper
                         accelerate
@@ -261,7 +270,7 @@ const SubtitlesMenu = React.memo(React.forwardRef((props, ref) => {
                         min={SUBTITLES_SIZES[0]}
                         max={SUBTITLES_SIZES[SUBTITLES_SIZES.length - 1]}
                         disabled={props.assSubtitlesStylingActive || (props.selectedSubtitlesTrackId && props.subtitlesSize === null) || (props.selectedExtraSubtitlesTrackId && props.extraSubtitlesSize === null)}
-                        onChange={onSubtitlesSizeChanged}
+                        onChange={changeSubtitlesSize}
                     />
                     <Stepper
                         className={styles['stepper']}
@@ -272,7 +281,7 @@ const SubtitlesMenu = React.memo(React.forwardRef((props, ref) => {
                         min={0}
                         max={100}
                         disabled={props.assSubtitlesStylingActive || (props.selectedSubtitlesTrackId && props.subtitlesOffset === null) || (props.selectedExtraSubtitlesTrackId && props.extraSubtitlesOffset === null)}
-                        onChange={onSubtitlesOffsetChanged}
+                        onChange={changeSubtitlesOffset}
                     />
                 </div>
             </div>

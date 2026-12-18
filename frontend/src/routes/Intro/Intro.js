@@ -107,7 +107,7 @@ const Intro = () => {
                 closeLoaderModal();
                 dispatch({ type: 'error', error: error.message });
             });
-    }, [startFacebookLogin, openLoaderModal, closeLoaderModal]);
+    }, [startFacebookLogin, openLoaderModal, closeLoaderModal, core.transport]);
     const loginWithApple = React.useCallback(() => {
         openLoaderModal();
         startAppleLogin()
@@ -130,7 +130,7 @@ const Intro = () => {
                 closeLoaderModal();
                 dispatch({ type: 'error', error: error.message });
             });
-    }, [startAppleLogin, openLoaderModal, closeLoaderModal]);
+    }, [startAppleLogin, openLoaderModal, closeLoaderModal, core.transport]);
     const cancelSocialLogin = React.useCallback(() => {
         stopFacebookLogin();
         stopAppleLogin();
@@ -157,14 +157,14 @@ const Intro = () => {
                 }
             }
         });
-    }, [state.email, state.password]);
+    }, [state.email, state.password, core.transport, openLoaderModal, t]);
     const loginAsGuest = React.useCallback(() => {
         if (!state.termsAccepted) {
             dispatch({ type: 'error', error: t('MUST_ACCEPT_TERMS') });
             return;
         }
         navigate('/');
-    }, [state.termsAccepted]);
+    }, [state.termsAccepted, navigate, t]);
     const signup = React.useCallback(() => {
         if (typeof state.email !== 'string' || state.email.length === 0 || !emailRef.current.validity.valid) {
             dispatch({ type: 'error', error: t('INVALID_EMAIL') });
@@ -204,7 +204,7 @@ const Intro = () => {
                 }
             }
         });
-    }, [state.email, state.password, state.confirmPassword, state.termsAccepted, state.privacyPolicyAccepted, state.marketingAccepted]);
+    }, [state.email, state.password, state.confirmPassword, state.termsAccepted, state.privacyPolicyAccepted, state.marketingAccepted, openLoaderModal, core.transport, t]);
     const emailOnChange = React.useCallback((event) => {
         dispatch({
             type: 'change-credentials',
@@ -252,7 +252,7 @@ const Intro = () => {
         const nextQuery = new URLSearchParams(queryParams);
         nextQuery.set('form', state.form === SIGNUP_FORM ? LOGIN_FORM : SIGNUP_FORM);
         setQueryParams(nextQuery);
-    }, [state.form, queryParams]);
+    }, [state.form, queryParams, setQueryParams]);
     React.useEffect(() => {
         if ([LOGIN_FORM, SIGNUP_FORM].includes(queryParams.get('form'))) {
             dispatch({ type: 'set-form', form: queryParams.get('form') });
@@ -262,7 +262,7 @@ const Intro = () => {
         if (routeFocused && typeof state.error === 'string' && state.error.length > 0) {
             errorRef.current.scrollIntoView();
         }
-    }, [state.error]);
+    }, [state.error, routeFocused]);
     React.useEffect(() => {
         if (routeFocused) {
             emailRef.current.focus();
@@ -288,7 +288,7 @@ const Intro = () => {
             core.off('event', onCoreEvent);
             core.off('error', onCoreError);
         };
-    }, [routeFocused]);
+    }, [routeFocused, closeLoaderModal, core, navigate]);
     return (
         <div className={styles['intro-container']}>
             <div className={styles['background-container']} />

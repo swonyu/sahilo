@@ -18,7 +18,7 @@ const MetaRow = ({ className, title, catalog, message, itemComponent, notificati
 
     const catalogTitle = React.useMemo(() => {
         return title ?? t.catalogTitle(catalog);
-    }, [title, catalog, t.catalogTitle]);
+    }, [title, catalog, t]);
 
     const items = React.useMemo(() => {
         return Array.isArray(catalog?.items) ? catalog.items

@@ -1,5 +1,6 @@
 // Copyright (C) 2017-2023 Smart code 203358507
 
+const React = require('react');
 const { useCore } = require('stremio/core');
 const useModelState = require('stremio/common/useModelState');
 
@@ -10,16 +11,16 @@ const map = (ctx) => ({
 const useEvents = () => {
     const core = useCore();
 
-    const pullEvents = () => {
+    const pullEvents = React.useCallback(() => {
         core.transport.dispatch({
             action: 'Ctx',
             args: {
                 action: 'GetEvents',
             },
         });
-    };
+    }, [core.transport]);
 
-    const dismissEvent = (id) => {
+    const dismissEvent = React.useCallback((id) => {
         core.transport.dispatch({
             action: 'Ctx',
             args: {
@@ -27,7 +28,7 @@ const useEvents = () => {
                 args: id,
             },
         });
-    };
+    }, [core.transport]);
 
     const events = useModelState({ model: 'ctx', map });
     return { events, pullEvents, dismissEvent };

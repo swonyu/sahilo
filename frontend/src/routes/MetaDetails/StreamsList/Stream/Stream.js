@@ -40,7 +40,7 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
         if (!event.nativeEvent.togglePopupPrevented && !event.nativeEvent.ctrlKey && !event.nativeEvent.shiftKey) {
             event.preventDefault();
         }
-    }, [toggleMenu]);
+    }, []);
     const popupLabelOnLongPress = React.useCallback((event) => {
         if (event.nativeEvent.pointerType !== 'mouse' && !event.nativeEvent.togglePopupPrevented) {
             toggleMenu();
@@ -79,7 +79,7 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                 deepLinks.player
             :
             null;
-    }, [deepLinks]);
+    }, [deepLinks, platform.name]);
 
     const download = React.useMemo(() => {
         return href === deepLinks?.externalPlayer?.playlist ?
@@ -117,8 +117,9 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                 }
             });
         }
-    }, [videoId, videoReleased]);
+    }, [videoId, videoReleased, core.transport]);
 
+    const { onClick: onStreamClick } = props;
     const onClick = React.useCallback((event) => {
         if (event.nativeEvent.togglePopupPrevented) {
             return;
@@ -137,10 +138,10 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
             });
         }
 
-        if (typeof props.onClick === 'function') {
-            props.onClick(event);
+        if (typeof onStreamClick === 'function') {
+            onStreamClick(event);
         }
-    }, [props.onClick, profile.settings.playerType, platform.shell.active, externalPlayerCallbackCanMarkWatched, markVideoAsWatched, isEpg, closeMenu]);
+    }, [onStreamClick, profile.settings.playerType, platform.shell.active, externalPlayerCallbackCanMarkWatched, markVideoAsWatched, isEpg, closeMenu, toast]);
 
     const copyMagnetLink = React.useCallback((event) => {
         event.preventDefault();
@@ -162,7 +163,7 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                     });
                 });
         }
-    }, [magnetLink]);
+    }, [magnetLink, closeMenu, toast]);
 
     const copyDownloadLink = React.useCallback((event) => {
         event.preventDefault();
@@ -184,7 +185,7 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                     });
                 });
         }
-    }, [downloadLink]);
+    }, [downloadLink, closeMenu, toast]);
 
     const copyStreamLink = React.useCallback((event) => {
         event.preventDefault();
@@ -206,7 +207,7 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                     });
                 });
         }
-    }, [streamLink]);
+    }, [streamLink, closeMenu, toast]);
 
     const renderThumbnailFallback = React.useCallback(() => (
         <Icon className={styles['placeholder-icon']} name={'ic_broken_link'} />
@@ -256,7 +257,7 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                 {children}
             </Button>
         );
-    }, [compact, thumbnail, progress, displayAddonName, displayName, displayDescription, href, target, download, onClick, menuOpen, sourceResolution, sourceCodec, playerLinkState]);
+    }, [compact, thumbnail, progress, displayAddonName, displayName, displayDescription, href, target, download, onClick, menuOpen, sourceResolution, sourceCodec, playerLinkState, renderThumbnailFallback]);
 
     const renderMenu = React.useMemo(() => function renderMenu() {
         return (
@@ -291,13 +292,13 @@ const Stream = ({ className = '', compact = false, isEpg = false, videoId = unde
                 }
             </div>
         );
-    }, [copyStreamLink, onClick, isEpg, href, target, download]);
+    }, [copyStreamLink, onClick, isEpg, href, target, download, popupMenuOnPointerDown, popupMenuOnContextMenu, popupMenuOnClick, popupMenuOnKeyDown, description, streamLink, magnetLink, copyMagnetLink, downloadLink, copyDownloadLink]);
 
     React.useEffect(() => {
         if (!routeFocused) {
             closeMenu();
         }
-    }, [routeFocused]);
+    }, [routeFocused, closeMenu]);
 
     return (
         <Popup

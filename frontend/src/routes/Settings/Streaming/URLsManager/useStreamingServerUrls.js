@@ -16,7 +16,7 @@ const useStreamingServerUrls = () => {
             try {
                 new URL(url);
                 return true;
-            } catch (_) {
+            } catch {
                 return false;
             }
         };
@@ -44,7 +44,7 @@ const useStreamingServerUrls = () => {
                 timeout: 4000
             });
         }
-    }, []);
+    }, [core.transport, toast]);
 
     const deleteServerUrl = useCallback((url) => {
         core.transport.dispatch({
@@ -54,7 +54,7 @@ const useStreamingServerUrls = () => {
                 args: url,
             }
         });
-    }, []);
+    }, [core.transport]);
     const selectServerUrl = useCallback((url) => {
         updateSettings({ streamingServerUrl: url });
     }, [updateSettings]);
@@ -65,7 +65,7 @@ const useStreamingServerUrls = () => {
                 action: 'Reload'
             }
         });
-    }, []);
+    }, [core.transport]);
 
     return {
         streamingServerUrls,

@@ -63,7 +63,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
             if (!font && !['index.html', 'fixture.js', 'fixture.css'].includes(name)) { res.writeHead(404).end(); return; }
             res.setHeader('Content-Type', font ? font[1] : name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : 'text/html');
             try { res.end(await fs.readFile(font ? path.join(frontend, font[0]) : path.join(output, name))); }
-            catch (_) { res.writeHead(500).end(); }
+            catch { res.writeHead(500).end(); }
         });
         server.listen(0, '127.0.0.1');
         await once(server, 'listening');
@@ -99,7 +99,11 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
             if (message.id && pending.has(message.id)) {
                 const job = pending.get(message.id);
                 pending.delete(message.id); clearTimeout(job.timer);
-                message.error ? job.reject(Error(JSON.stringify(message.error))) : job.resolve(message.result);
+                if (message.error) {
+                    job.reject(Error(JSON.stringify(message.error)));
+                } else {
+                    job.resolve(message.result);
+                }
             }
             if (message.method === 'Runtime.exceptionThrown') result.exceptions.push(message.params.exceptionDetails.text);
             if (message.method === 'Fetch.requestPaused') {

@@ -16,22 +16,22 @@ type Props = {
     children: JSX.Element;
 };
 
+const openExternal = (url: string) => {
+    try {
+        const { hostname } = new URL(url);
+        const isWhitelisted = WHITELISTED_HOSTS.some((host: string) =>
+            hostname === host || hostname.endsWith('.' + host)
+        );
+        const finalUrl = !isWhitelisted ? `https://www.stremio.com/warning#${encodeURIComponent(url)}` : url;
+
+        window.open(finalUrl, '_blank');
+    } catch (e) {
+        console.error('Failed to parse external url:', e);
+    }
+};
+
 const PlatformProvider = ({ children }: Props) => {
     const shell = useShell();
-
-    const openExternal = (url: string) => {
-        try {
-            const { hostname } = new URL(url);
-            const isWhitelisted = WHITELISTED_HOSTS.some((host: string) =>
-                hostname === host || hostname.endsWith('.' + host)
-            );
-            const finalUrl = !isWhitelisted ? `https://www.stremio.com/warning#${encodeURIComponent(url)}` : url;
-
-            window.open(finalUrl, '_blank');
-        } catch (e) {
-            console.error('Failed to parse external url:', e);
-        }
-    };
 
     return (
         <PlatformContext.Provider value={{ openExternal, shell, name, isMobile }}>

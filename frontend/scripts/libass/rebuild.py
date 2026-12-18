@@ -65,14 +65,14 @@ def run(argv, *, seconds=180, cwd=None, capture=False):
         text=True, start_new_session=True)
     try:
         data, _ = proc.communicate(timeout=seconds)
-    except subprocess.TimeoutExpired:
+    except subprocess.TimeoutExpired as exc:
         os.killpg(proc.pid, signal.SIGTERM)
         try:
             proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
             os.killpg(proc.pid, signal.SIGKILL)
             proc.wait()
-        raise RuntimeError("Timed out: " + shlex.join(map(str, argv)))
+        raise RuntimeError("Timed out: " + shlex.join(map(str, argv))) from exc
     if capture and data:
         log.write(data.replace("\0", "\\0"))
         log.flush()

@@ -4,7 +4,7 @@ const { getActiveAccountId } = require('stremio/core/accountStorage');
 const { readLibrary, keyFor, loadLibraryMetadata } = require('./libraryTools');
 const snapshot = () => {
     try { return { owner: getActiveAccountId(), items: readLibrary(window.localStorage, getActiveAccountId()) }; }
-    catch (_) { return { owner: null, items: [] }; }
+    catch { return { owner: null, items: [] }; }
 };
 function usePersonalLibrary() {
     const [library, setLibrary] = React.useState(snapshot);

@@ -55,7 +55,7 @@ function harness(config = {}) {
     const makePage = id => ({ getViewport: ({ scale }) => ({ width: 600 * scale, height: 800 * scale }), render() { const pending = deferred(); const result = { ...pending, cancelled: false, cancel() { this.cancelled = true; } }; renders.push(result); return result; }, getTextContent: async () => ({ items: [{ str: 'Selectable page text', hasEOL: true }] }), cleanup() { cleanups.push(id); } });
     render();
     return { render, load, pdf, task, pageRequests, renders, cleanups, makePage, canvas, data, book, storage, workers,
-        visibility(value) { pageDocument.visibilityState = value; for (const listener of [...visibilityListeners]) listener(); },
+        visibility(value) { pageDocument.visibilityState = value; for (const listener of Array.from(visibilityListeners)) listener(); },
         advance(ms) { const until = clock + ms; for (;;) { const next = [...timers.entries()].filter(([, timer]) => timer.at <= until).sort((a, b) => a[1].at - b[1].at)[0]; if (!next) break; clock = next[1].at; timers.delete(next[0]); next[1].fn(); } clock = until; },
         get visibilityListenerCount() { return visibilityListeners.size; },
         changeAccount(value) { cachedOwner = value; data.set('streamio-account', value); listeners.get('storage')?.({ key: 'streamio-account' }); },

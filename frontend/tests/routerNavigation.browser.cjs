@@ -33,7 +33,7 @@ createRoot(document.getElementById('root')).render(React.createElement(HashRoute
                 resolve: { extensions: ['.js', '.tsx', '.ts', '.json'], modules: [path.join(root, 'node_modules'), 'node_modules'] },
                 resolveLoader: { modules: [path.join(root, 'node_modules'), 'node_modules'] },
                 module: { rules: [{ test: /\.tsx?$/, use: { loader: 'ts-loader', options: { transpileOnly: true, configFile: path.join(root, 'tsconfig.json') } } }, { test: /\.less$/, use: cssLoader }] }, performance: false },
-            (error, stats) => { compiler.close(() => {}); error || stats.hasErrors() ? reject(error || Error(stats.toString({ all: false, errors: true }))) : resolve(); });
+            (error, stats) => { compiler.close(() => {}); if (error || stats.hasErrors()) reject(error || Error(stats.toString({ all: false, errors: true }))); else resolve(); });
         });
         await fs.writeFile(path.join(temp, 'index.html'), '<!doctype html><div id="root"></div><script src="/fixture.js"></script>');
         server = http.createServer(async (req, res) => {
@@ -54,7 +54,7 @@ createRoot(document.getElementById('root')).render(React.createElement(HashRoute
         const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => { const id = ++sequence; const timer = setTimeout(() => { pending.delete(id); reject(Error(`CDP timeout: ${method}`)); }, 10000); pending.set(id, { resolve, reject, timer }); socket.send(JSON.stringify({ id, method, params, sessionId })); });
         socket.onmessage = ({ data }) => {
             const message = JSON.parse(data);
-            if (message.id && pending.has(message.id)) { const p = pending.get(message.id); pending.delete(message.id); clearTimeout(p.timer); message.error ? p.reject(Error(JSON.stringify(message.error))) : p.resolve(message.result); }
+            if (message.id && pending.has(message.id)) { const p = pending.get(message.id); pending.delete(message.id); clearTimeout(p.timer); if (message.error) p.reject(Error(JSON.stringify(message.error))); else p.resolve(message.result); }
             if (message.method === 'Target.targetCreated' && message.params.targetInfo.type === 'page' && message.params.targetInfo.targetId !== mainTarget) {
                 void send('Target.closeTarget', { targetId: message.params.targetInfo.targetId }).catch(() => {});
             }

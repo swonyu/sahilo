@@ -204,7 +204,12 @@ export function mountFeedback(app, { requireAuth, originCheck, owners, dataDirec
   }));
   app.get('/feedback/api/reports', wrap(async (req, res) => {
     const all = Object.values((await current()).reports).filter(r => live(r) && visible(r, req, new Set()));
-    res.json({ reports: all.map(({ identity: _, by: __, ...r }) => r) });
+    res.json({ reports: all.map(report => {
+      const visibleReport = { ...report };
+      delete visibleReport.identity;
+      delete visibleReport.by;
+      return visibleReport;
+    }) });
   }));
   app.get('/feedback/media/:id/:file', wrap(async (req, res) => {
     const report = reportId(req.params.id) ? (await current()).reports[req.params.id] : null;

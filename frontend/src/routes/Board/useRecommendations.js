@@ -5,7 +5,7 @@ const { HISTORY_EVENT, readWatchHistory } = require('./watchHistory');
 const { rankRecommendations } = require('./recommendationPolicy');
 const read = () => {
     try { return readWatchHistory(window.localStorage, getActiveAccountId()); }
-    catch (_) { return { owner: null, items: [], signature: 'unavailable' }; }
+    catch { return { owner: null, items: [], signature: 'unavailable' }; }
 };
 function useRecommendations(items) {
     const [history, setHistory] = React.useState(read);

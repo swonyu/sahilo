@@ -42,7 +42,7 @@ const LoginCelebration = ({ accountId }: { accountId: string }) => {
             if (request.current !== controller || controller.signal.aborted) return;
             setPreference(result); setMessage(enabled ? 'Login celebration is on.' : 'Login celebration is off.');
             window.dispatchEvent(new Event('streamio:login-celebration-updated'));
-        } catch (_) {
+        } catch {
             if (request.current === controller) { setPreference(null); setMessage('Could not confirm the change. Reload your preference before trying again.'); }
         } finally {
             clearTimeout(timer);

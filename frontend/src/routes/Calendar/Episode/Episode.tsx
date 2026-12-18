@@ -22,7 +22,7 @@ const Episode = ({ name, title, season, episode, poster, background, thumbnail, 
     const copy = workspaceUiCopy(i18n.language);
     const hidden = hideSpoilers && !watched;
     const onEpisodeClick = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
-        onClick && onClick(event, deepLinks.metaDetailsStreams);
+        if (onClick) onClick(event, deepLinks.metaDetailsStreams);
     }, [onClick, deepLinks.metaDetailsStreams]);
 
     const renderPoster = useCallback(() => (

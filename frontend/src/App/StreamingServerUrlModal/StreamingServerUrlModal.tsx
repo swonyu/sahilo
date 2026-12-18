@@ -28,7 +28,7 @@ const StreamingServerUrlModal = ({ url, onConfirm, onCancel }: Props) => {
 
     useEffect(() => {
         const onWindowKeyDown = (event: KeyboardEvent) => {
-            event.key === 'Escape' && onCancel();
+            if (event.key === 'Escape') onCancel();
         };
 
         window.addEventListener('keydown', onWindowKeyDown);

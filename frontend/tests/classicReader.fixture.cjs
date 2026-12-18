@@ -39,7 +39,7 @@ createRoot(document.getElementById('root')).render(<App/>);`);
             resolveLoader:{modules:[path.join(root,'node_modules')]}, module:{rules:[
                 {test:/\.js$/,exclude:/node_modules/,use:{loader:'babel-loader',options:{configFile:false,babelrc:false,presets:[require.resolve('@babel/preset-react')]}}},
                 {test:/\.less$/,use:[{loader:MiniCssExtractPlugin.loader,options:{esModule:false}},{loader:'css-loader',options:{esModule:false,modules:{localIdentName:'[name]__[local]'}}},{loader:'less-loader'}]},
-            ]},plugins:[new MiniCssExtractPlugin({filename:'fixture.css'})],optimization:{minimize:false},performance:false},(error,stats)=>{compiler.close(()=>{});error||stats.hasErrors()?reject(error||Error(stats.toString({all:false,errors:true}))):resolve();});
+            ]},plugins:[new MiniCssExtractPlugin({filename:'fixture.css'})],optimization:{minimize:false},performance:false},(error,stats)=>{compiler.close(()=>{});if (error||stats.hasErrors()) reject(error||Error(stats.toString({all:false,errors:true}))); else resolve();});
     });
     const server=http.createServer((req,res)=>{
         if(req.headers.host!==`127.0.0.1:${server.address().port}`||req.method!=='GET'){res.writeHead(403).end();return;}

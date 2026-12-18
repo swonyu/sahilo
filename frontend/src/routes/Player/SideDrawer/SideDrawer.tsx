@@ -120,7 +120,7 @@ const SideDrawer = memo(forwardRef<HTMLDivElement, Props>(({ seriesInfo, classNa
                 args: [video, !watched]
             }
         });
-    }, []);
+    }, [core.transport]);
 
     const onMarkSeasonAsWatched = (season: number, watched: boolean) => {
         core.transport.dispatch({

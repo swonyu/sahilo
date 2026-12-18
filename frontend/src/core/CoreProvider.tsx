@@ -26,6 +26,8 @@ type Props = {
 };
 
 const Core = (props: Props) => {
+    // The shared transport is initialized once for this provider's lifetime.
+    const initialAppInfo = useRef(props.appInfo);
     const initialized = useRef(false);
     const newGuest = useRef(false);
     const hasBeenReady = useRef(false);
@@ -103,17 +105,19 @@ const Core = (props: Props) => {
     const eventListeners = useRef<CoreEventListener[]>([]);
     const errorListeners = useRef<CoreErrorListener[]>([]);
 
-    const on = (name: CoreListenerType, listener: CoreListener) => {
+    const on = React.useCallback((name: CoreListenerType, listener: CoreListener) => {
         if (name === 'state') stateListeners.current = [...stateListeners.current, listener as CoreStateListener];
         if (name === 'event') eventListeners.current = [...eventListeners.current, listener as CoreEventListener];
         if (name === 'error') errorListeners.current = [...errorListeners.current, listener as CoreErrorListener];
-    };
+    }, []);
 
-    const off = (name: CoreListenerType, listener: CoreListener) => {
+    const off = React.useCallback((name: CoreListenerType, listener: CoreListener) => {
         if (name === 'state') stateListeners.current = stateListeners.current.filter((l) => l !== listener);
         if (name === 'event') eventListeners.current = eventListeners.current.filter((l) => l !== listener);
         if (name === 'error') errorListeners.current = errorListeners.current.filter((l) => l !== listener);
-    };
+    }, []);
+
+    const core = React.useMemo(() => ({ transport, on, off }), [on, off]);
 
     useEffect(() => {
         if (initialized.current) return;
@@ -157,7 +161,7 @@ const Core = (props: Props) => {
         };
 
         transport
-            .init(props.appInfo)
+            .init(initialAppInfo.current)
             .then(() => {
                 window.core = transport;
                 window.onCoreEvent = onCoreEvent;
@@ -178,7 +182,7 @@ const Core = (props: Props) => {
     }, []);
 
     return (
-        <CoreContext.Provider value={{ transport, on, off }}>
+        <CoreContext.Provider value={core}>
             { privateMigrationReloadRequired && <Error
                 message="Private add-on transport changed. Reload to finish the safe profile migration."
                 onRetry={() => window.location.reload()}

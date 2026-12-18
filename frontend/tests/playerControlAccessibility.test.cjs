@@ -21,6 +21,7 @@ function fixture({ shellActive = false, binaryState = false, width = 100 } = {})
         useState: (value) => [typeof value === 'function' ? value() : value, empty],
         useRef: () => ({ current: { getBoundingClientRect: () => ({ x: 20, y: 10, width }) } }),
         useCallback: (callback) => callback,
+        useMemo: (factory) => factory(),
         useLayoutEffect: empty,
         useEffect: empty,
     };

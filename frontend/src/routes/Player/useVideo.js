@@ -221,7 +221,7 @@ const useVideo = () => {
         }));
     };
 
-    const onImplementationChanged = (manifest) => {
+    const onImplementationChanged = React.useCallback((manifest) => {
         setState((state) => ({
             ...state,
             manifest,
@@ -231,7 +231,7 @@ const useVideo = () => {
         manifest.props.forEach((propName) => dispatch(({ type: 'observeProp', propName })));
 
         events.emit('implementationChanged', manifest);
-    };
+    }, [dispatch]);
 
     React.useEffect(() => {
         video.current = new Video();
@@ -254,7 +254,7 @@ const useVideo = () => {
                 }
             }
         };
-    }, []);
+    }, [onImplementationChanged]);
 
     return {
         events,

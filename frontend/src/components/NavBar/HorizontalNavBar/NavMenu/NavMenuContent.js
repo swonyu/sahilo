@@ -54,7 +54,7 @@ const NavMenuContent = ({ onClick, onAccountRequested }) => {
                 action: 'Logout'
             }
         });
-    }, []);
+    }, [core.transport]);
     const onPlayMagnetLinkClick = React.useCallback(async () => {
         try {
             const clipboardText = await navigator.clipboard.readText();

@@ -24,7 +24,7 @@ const ContextMenu = ({ children, on, autoClose, lock }: Props) => {
     const [triggerRect, setTriggerRect] = useState<DOMRect | null>(null);
 
     const ref = useCallback((element: HTMLDivElement) => {
-        element && setContainerSize([element.offsetWidth, element.offsetHeight]);
+        if (element) setContainerSize([element.offsetWidth, element.offsetHeight]);
     }, []);
 
     const style = useMemo(() => {
@@ -116,7 +116,7 @@ const ContextMenu = ({ children, on, autoClose, lock }: Props) => {
 
     const onClick = useCallback((event: React.MouseEvent) => {
         event.stopPropagation();
-        autoClose && close();
+        if (autoClose) close();
     }, [autoClose, close]);
 
     useEffect(() => {

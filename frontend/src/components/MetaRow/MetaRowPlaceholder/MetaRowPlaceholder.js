@@ -11,33 +11,31 @@ const styles = require('./styles');
 
 const MetaRowPlaceholder = ({ className, title, deepLinks, hideHeader = false }) => {
     const { t } = useTranslation();
-    return (
-        <div className={classnames(className, styles['meta-row-placeholder-container'])} data-board-row={hideHeader ? undefined : title ?? ''}>
-            {!hideHeader && <div className={styles['header-container']}>
-                <div className={styles['title-container']} title={typeof title === 'string' && title.length > 0 ? title : null}>
-                    {typeof title === 'string' && title.length > 0 ? title : null}
-                </div>
-                {
-                    deepLinks && typeof deepLinks.discover === 'string' ?
-                        <Button className={styles['see-all-container']} title={t('BUTTON_SEE_ALL')} href={deepLinks.discover} tabIndex={0}
-                            aria-label={typeof title === 'string' && title.trim() ? t('BUTTON_SEE_ALL') + ': ' + title : t('BUTTON_SEE_ALL')}>
-                            <div className={styles['label']}>{ t('BUTTON_SEE_ALL') }</div>
-                            <Icon className={styles['icon']} name={'chevron-forward'} />
-                        </Button>
-                        :
-                        null
-                }
-            </div>}
-            <div className={styles['meta-items-container']}>
-                {Array(CONSTANTS.CATALOG_PREVIEW_SIZE).fill(null).map((_, index) => (
-                    <div key={index} className={styles['meta-item']}>
-                        <div className={styles['poster-container']} />
-                        <div className={styles['title-bar-container']}>
-                            <div className={styles['title-label']} />
-                        </div>
-                    </div>
-                ))}
+    return React.createElement('div', { className: classnames(className, styles['meta-row-placeholder-container']), 'data-board-row': hideHeader ? undefined : title ?? '' },
+        !hideHeader && <div className={styles['header-container']}>
+            <div className={styles['title-container']} title={typeof title === 'string' && title.length > 0 ? title : null}>
+                {typeof title === 'string' && title.length > 0 ? title : null}
             </div>
+            {
+                deepLinks && typeof deepLinks.discover === 'string' ?
+                    <Button className={styles['see-all-container']} title={t('BUTTON_SEE_ALL')} href={deepLinks.discover} tabIndex={0}
+                        aria-label={typeof title === 'string' && title.trim() ? t('BUTTON_SEE_ALL') + ': ' + title : t('BUTTON_SEE_ALL')}>
+                        <div className={styles['label']}>{ t('BUTTON_SEE_ALL') }</div>
+                        <Icon className={styles['icon']} name={'chevron-forward'} />
+                    </Button>
+                    :
+                    null
+            }
+        </div>,
+        <div className={styles['meta-items-container']}>
+            {Array(CONSTANTS.CATALOG_PREVIEW_SIZE).fill(null).map((_, index) => (
+                <div key={index} className={styles['meta-item']}>
+                    <div className={styles['poster-container']} />
+                    <div className={styles['title-bar-container']}>
+                        <div className={styles['title-label']} />
+                    </div>
+                </div>
+            ))}
         </div>
     );
 };

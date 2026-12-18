@@ -29,7 +29,10 @@ export function installedBookResponse(query, includeOpenIntro = false) {
     const sourceCounts = { ...data.sourceCounts, gutenberg: CLASSIC_BOOKS.length };
     const books = CLASSIC_BOOKS.filter(b => b.title.toLowerCase().includes(query.toLowerCase())).map(publicClassic);
     if (includeOpenIntro) {
-        const { pdfUrl, pdfSha256, pdfBytes, ...metadata } = OPENINTRO_BOOK;
+        const metadata = { ...OPENINTRO_BOOK };
+        delete metadata.pdfUrl;
+        delete metadata.pdfSha256;
+        delete metadata.pdfBytes;
         const readUrl = '/books/api/pdf/' + metadata.id;
         books.push({ ...metadata, readUrl, downloadUrl: readUrl + '?download=1' });
         sourceCounts.openintro = 1;

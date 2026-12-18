@@ -2041,7 +2041,11 @@ for (const route of ['/account/password', '/account/password.json']) {
 test('legacy password success returns a form bound to the renewed account identity', async () => {
   const f = await fixture();
   try {
-    await f.store.update('owner', ({ profileMarker, ...account }) => account);
+    await f.store.update('owner', (account) => {
+      const legacy = { ...account };
+      delete legacy.profileMarker;
+      return legacy;
+    });
     const owner = await f.login('owner');
     const page = await (await f.request('/account', { headers: { Cookie: owner.cookie } })).text();
     const formId = (html) => /<input type="hidden" name="accountId" value="([a-f0-9]{64})">/.exec(html)?.[1];

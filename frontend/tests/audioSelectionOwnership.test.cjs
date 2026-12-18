@@ -26,11 +26,12 @@ function load(filename, dependencies) {
 const playerSource = fs.readFileSync(path.join(root, 'Player.js'), 'utf8');
 const player = ts.createSourceFile('Player.js', playerSource, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JSX);
 const start = findPlayerVariable(player, 'playbackLoadGate').getStart(player);
-const end = findPlayerEffect(player, 'video', 'load').statement.getEnd();
+const end = findPlayerEffect(player, null, 'loadVideo').statement.getEnd();
 assert.ok(start > findPlayerVariable(player, 'onAudioTrackSelected').getStart(player) && end > start);
 const playerLoadEffects = vm.runInNewContext(`(environment) => {
     const { React, createPlaybackLoadGate, getPrivateHttpsPlaybackSettings, window, streamingServer, player, streamSubtitles, forceTranscoding,
         casting, cancelKeyboardSeek, playbackAllowed, setError, video, isEpg, settings, platform, services, introStart } = environment;
+    const { load: loadVideo, unload: unloadVideo } = video;
     ${playerSource.slice(start, end)}
 }`);
 const selection = (name) => ({ stream: { url: `https://fixture.invalid/${name}` }, streamRequest: null });

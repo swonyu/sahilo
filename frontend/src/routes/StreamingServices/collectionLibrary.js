@@ -16,7 +16,7 @@ const getLibraryOwner = (storage, websiteAccount, coreAccount) => {
         const stored = storage.getItem('streamio-account');
         if (websiteAccount) return stored === websiteAccount && coreAccount === null ? `website:${websiteAccount}` : null;
         return stored === null && coreAccount ? `core:${coreAccount}` : null;
-    } catch (_) {
+    } catch {
         return null;
     }
 };
@@ -49,7 +49,7 @@ const createLibraryReader = (storage, ids) => {
                 if (newest && (newest.removed === false || newest.removed === 0)) saved.add(id);
             }
             return saved;
-        } catch (_) {
+        } catch {
             return null;
         }
     };

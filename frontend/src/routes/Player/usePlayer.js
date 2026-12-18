@@ -140,7 +140,7 @@ const usePlayer = (urlParams) => {
                 args: { videoParams }
             }
         }, 'player');
-    }, []);
+    }, [core.transport]);
     const timeChanged = React.useCallback((time, duration, device) => {
         if (committedProgressOwner.current !== progressOwner || !progressOwner.valid) return;
         // live streams have no duration - report 0 instead of skipping the
@@ -174,7 +174,7 @@ const usePlayer = (urlParams) => {
                 }
             }, 'player');
         }
-    }, []);
+    }, [core.transport]);
 
     const ended = React.useCallback(() => {
         core.transport.dispatch({
@@ -183,7 +183,7 @@ const usePlayer = (urlParams) => {
                 action: 'Ended'
             }
         }, 'player');
-    }, []);
+    }, [core.transport]);
     const pausedChanged = React.useCallback((paused) => {
         core.transport.dispatch({
             action: 'Player',
@@ -192,7 +192,7 @@ const usePlayer = (urlParams) => {
                 args: { paused }
             }
         }, 'player');
-    }, []);
+    }, [core.transport]);
     const nextVideo = React.useCallback(() => {
         core.transport.dispatch({
             action: 'Player',
@@ -200,7 +200,7 @@ const usePlayer = (urlParams) => {
                 action: 'NextVideo'
             }
         }, 'player');
-    }, []);
+    }, [core.transport]);
 
     const streamStateChanged = React.useCallback((partialStreamState) => {
         return core.transport.dispatch({
@@ -215,7 +215,7 @@ const usePlayer = (urlParams) => {
                 },
             },
         }, 'player');
-    }, [player.streamState]);
+    }, [player.streamState, core.transport]);
 
     return [player, videoParamsChanged, streamStateChanged, timeChanged, seek, pausedChanged, ended, nextVideo];
 };

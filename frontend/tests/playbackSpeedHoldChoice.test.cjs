@@ -90,7 +90,7 @@ function fixture({ initialSpeed = 1 } = {}) {
         time = deadline;
     }
     const callbackEnv = () => ({
-        React: { useCallback: callback => callback }, video,
+        React: { useCallback: callback => callback }, video, setPlaybackSpeed: video.setPlaybackSpeed,
         cancelPlaybackSpeedHold: controls.cancel,
         streamStateChanged(state) { saved.push(state.playbackSpeed); },
     });

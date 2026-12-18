@@ -22,7 +22,7 @@ const useDataExport = () => {
                 model: 'DataExport',
             }
         }, 'data_export');
-    }, []);
+    }, [core.transport]);
     const dataExport = useModelState({ model: 'data_export', map });
     return [
         dataExport,

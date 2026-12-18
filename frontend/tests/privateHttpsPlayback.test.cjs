@@ -22,7 +22,7 @@ const httpsMedia = 'https://media.example.com/movie.mp4';
 const playerFile = path.join(__dirname, '../src/routes/Player/Player.js');
 const playerText = fs.readFileSync(playerFile, 'utf8');
 const playerAst = ts.createSourceFile(playerFile, playerText, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JSX);
-const loadSource = findPlayerEffect(playerAst, 'video', 'load').callback.getText(playerAst);
+const loadSource = findPlayerEffect(playerAst, null, 'loadVideo').callback.getText(playerAst);
 
 function fixture(options = {}) {
     const loads = [];
@@ -37,6 +37,8 @@ function fixture(options = {}) {
         platform: { name: 'web', shell: { active: false, capabilities: {} } },
         services: { chromecast: { active: false } }, introStart: { current: null },
     };
+    env.loadVideo = env.video.load;
+    env.unloadVideo = env.video.unload;
     const effect = vm.runInNewContext('(' + loadSource + ')', env);
     const select = (stream, selectedServer = serverURL) => {
         const selected = { stream, streamRequest: null };

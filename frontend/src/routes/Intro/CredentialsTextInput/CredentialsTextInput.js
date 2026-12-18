@@ -5,9 +5,10 @@ const PropTypes = require('prop-types');
 const { TextInput } = require('stremio/components');
 
 const CredentialsTextInput = React.forwardRef((props, ref) => {
+    const { onKeyDown: onInputKeyDown } = props;
     const onKeyDown = React.useCallback((event) => {
-        if (typeof props.onKeyDown === 'function') {
-            props.onKeyDown(event);
+        if (typeof onInputKeyDown === 'function') {
+            onInputKeyDown(event);
         }
 
         if (!event.nativeEvent.navigationPrevented) {
@@ -23,7 +24,7 @@ const CredentialsTextInput = React.forwardRef((props, ref) => {
                 }
             }
         }
-    }, [props.onKeyDown]);
+    }, [onInputKeyDown]);
     return (
         <TextInput {...props} ref={ref} onKeyDown={onKeyDown} />
     );

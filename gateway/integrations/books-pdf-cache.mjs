@@ -361,7 +361,7 @@ export function createBooksPdfCache({ directory, maxFiles = BOOK_PDF_CACHE_COUNT
       task.promise = writeBook(book, key, { fetchPdf, signal: controller.signal })
         .then(entry => {
           task.entry = entry;
-          for (const waiter of [...task.leaseWaiters]) {
+          for (const waiter of Array.from(task.leaseWaiters)) {
             if (!waiter.active) continue;
             if (waiter.signal?.aborted) { waiter.onAbort(); continue; }
             waiter.active = false;
@@ -374,7 +374,7 @@ export function createBooksPdfCache({ directory, maxFiles = BOOK_PDF_CACHE_COUNT
         .catch(error => { if (controller.signal.reason?.code === 'books_cache_timeout') throw controller.signal.reason; throw error; })
         .finally(() => { clearTimeout(timeout); task.done = true; if (activeKey === key) activeKey = null; inFlight.delete(key); });
       task.promise.catch(error => {
-        for (const waiter of [...task.leaseWaiters]) {
+        for (const waiter of Array.from(task.leaseWaiters)) {
           if (!waiter.active) continue;
           waiter.active = false;
           waiter.signal?.removeEventListener('abort', waiter.onAbort);

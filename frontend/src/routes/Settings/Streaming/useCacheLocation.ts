@@ -37,6 +37,7 @@ const useCacheLocation = (streamingServer: StreamingServer) => {
     const platform = usePlatform();
     const { shell } = platform;
     const { t } = useTranslation();
+    const { on, off } = shell;
     const request = useRef<{ id: number, transportUrl: string } | null>(null);
     const [choosing, setChoosing] = useState(false);
     const [pickerError, setPickerError] = useState<{ transportUrl: string, message: string } | null>(null);
@@ -63,12 +64,12 @@ const useCacheLocation = (streamingServer: StreamingServer) => {
                 });
             }
         };
-        shell.on('cache-directory-selected', onSelected);
+        on('cache-directory-selected', onSelected);
         return () => {
-            shell.off('cache-directory-selected', onSelected);
+            off('cache-directory-selected', onSelected);
             request.current = null;
         };
-    }, [core, shell.on, shell.off]);
+    }, [core, on, off]);
 
     const onSelect = (value: string) => {
         if (!supported || !transportUrl || busy || choosing) return;

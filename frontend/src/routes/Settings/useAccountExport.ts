@@ -5,14 +5,14 @@ import { usePlatform } from 'stremio/common';
 import useDataExport from './useDataExport';
 
 const useAccountExport = () => {
-    const platform = usePlatform();
+    const { openExternal } = usePlatform();
     const [dataExport, loadDataExport] = useDataExport();
 
     useEffect(() => {
         if (dataExport.exportUrl) {
-            platform.openExternal(dataExport.exportUrl);
+            openExternal(dataExport.exportUrl);
         }
-    }, [dataExport.exportUrl]);
+    }, [dataExport.exportUrl, openExternal]);
 
     return { loading: dataExport.exportLoading, start: loadDataExport };
 };

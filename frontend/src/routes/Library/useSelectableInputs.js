@@ -39,7 +39,7 @@ const useSelectableInputs = (library) => {
     const navigate = useNavigate();
     const selectableInputs = React.useMemo(() => {
         return mapSelectableInputs(library, t, navigate);
-    }, [library]);
+    }, [library, navigate, t]);
     return selectableInputs;
 };
 

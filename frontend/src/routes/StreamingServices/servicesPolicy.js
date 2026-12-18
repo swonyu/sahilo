@@ -57,7 +57,7 @@ const validTransport = (value) => {
     try {
         const url = new URL(value);
         return ['https:', 'http:'].includes(url.protocol) && !!url.hostname && !url.username && !url.password && !url.hash;
-    } catch (_) { return false; }
+    } catch { return false; }
 };
 const requiresExtra = (catalog) => {
     if (Array.isArray(catalog.extraRequired) && catalog.extraRequired.length) return true;
@@ -73,7 +73,7 @@ const catalogPath = (transportUrl, type, id) => {
         // percent-encoded slash a second time. Never link to an altered resource.
         const params = matchRoutes(DISCOVER_ROUTES, path)?.[0]?.params;
         return params?.transportUrl === transportUrl && params?.type === type && params?.catalogId === id ? path : null;
-    } catch (_) { return null; }
+    } catch { return null; }
 };
 
 const getServiceCatalogIndex = (addons, selectedType = 'all', order = 'az') => {

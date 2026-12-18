@@ -13,7 +13,7 @@ async function createLocalSubtitleIdentity(buffer, cryptoImpl) {
             const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
             return `LOCAL_FILE_SHA256_${hex}`;
         }
-    } catch (_error) {
+    } catch {
         // A failed digest must not prevent importing captions or reuse an old ID.
     }
 

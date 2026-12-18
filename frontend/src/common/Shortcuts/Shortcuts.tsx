@@ -80,7 +80,7 @@ const ShortcutsProvider = ({ children, onShortcut }: Props) => {
     }, [onShortcut]);
 
     const on = useCallback((name: ShortcutName, listener: ShortcutListener) => {
-        !listeners.current.has(name) && listeners.current.set(name, new Set());
+        if (!listeners.current.has(name)) listeners.current.set(name, new Set());
         listeners.current.get(name)!.add(listener);
     }, []);
 

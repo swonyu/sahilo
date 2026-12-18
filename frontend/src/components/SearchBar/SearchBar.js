@@ -9,18 +9,16 @@ const SearchBarPlaceholder = require('./SearchBarPlaceholder');
 const styles = require('./styles');
 
 const SearchBar = ({ className, title, value, onChange }) => {
-    return (
-        <label title={title} className={classnames(className, styles['search-bar-container'])}>
-            <TextInput
-                className={styles['search-input']}
-                type={'text'}
-                placeholder={title}
-                aria-label={title}
-                value={value}
-                onChange={onChange}
-            />
-            <Icon className={styles['icon']} name={'search'} />
-        </label>
+    return React.createElement('label', { title: title, className: classnames(className, styles['search-bar-container']) },
+        <TextInput
+            className={styles['search-input']}
+            type={'text'}
+            placeholder={title}
+            aria-label={title}
+            value={value}
+            onChange={onChange}
+        />,
+        <Icon className={styles['icon']} name={'search'} />
     );
 };
 

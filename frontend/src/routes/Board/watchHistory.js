@@ -14,7 +14,7 @@ function readWatchHistory(storage, activeAccountId) {
             const raw = storage.getItem(key);
             if (!raw || raw.length > MAX_BYTES) continue;
             let items;
-            try { items = JSON.parse(raw)?.items; } catch (_) { continue; }
+            try { items = JSON.parse(raw)?.items; } catch { continue; }
             if (!items || typeof items !== 'object' || Array.isArray(items)) continue;
             for (const item of Object.values(items).slice(0, 5000)) {
                 if (!item || typeof item._id !== 'string' || !/^[\w:.-]{1,256}$/.test(item._id) || !['movie', 'series', 'anime'].includes(item.type)) continue;
@@ -33,6 +33,6 @@ function readWatchHistory(storage, activeAccountId) {
         const signature = JSON.stringify([owner, items.map((item) => [item.key, Math.floor(item.timeWatched / 30000),
             item.duration, item.flaggedWatched, Math.floor(item.lastWatched / 86400000)])]);
         return { owner, items, signature };
-    } catch (_) { return { owner: null, items: [], signature: 'storage-unavailable' }; }
+    } catch { return { owner: null, items: [], signature: 'storage-unavailable' }; }
 }
 module.exports = { HISTORY_EVENT, MAX_HISTORY, readWatchHistory };

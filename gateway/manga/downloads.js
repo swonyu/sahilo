@@ -79,7 +79,7 @@
         const cleanup = () => { signal?.removeEventListener('abort', onSignalAbort); db.close(); };
         const onSignalAbort = () => {
           failure = abortError();
-          try { tx.abort(); } catch (_) { cleanup(); reject(failure); }
+          try { tx.abort(); } catch { cleanup(); reject(failure); }
         };
         try {
           checkAbort(signal);
@@ -91,7 +91,7 @@
           const abort = error => { failure = error; tx.abort(); };
           run(tx.objectStore('books'), value => { result = value; }, abort);
         } catch (error) {
-          if (tx) { try { tx.abort(); } catch (_) { /* Already closed. */ } }
+          if (tx) { try { tx.abort(); } catch { /* Already closed. */ } }
           cleanup(); reject(storageError(error));
         }
       });
@@ -119,7 +119,7 @@
         if (!entry || typeof entry !== 'object') throw fail('downloads_invalid_entry', 'Invalid download.');
         const { bookId, title, filename, blob } = entry;
         checkId(bookId);
-        if (typeof title !== 'string' || !title.trim() || title.length > 300 || /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(title) ||
+        if (typeof title !== 'string' || !title.trim() || title.length > 300 || /[^\x20-\x7e\xa0-\uffff]|[\u202a-\u202e\u2066-\u2069]/.test(title) ||
             typeof filename !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9 _-]{0,119}\.cbz$/.test(filename) || !(blob instanceof Blob)) {
           throw fail('downloads_invalid_entry', 'A valid title, safe .cbz filename, and file are required.');
         }

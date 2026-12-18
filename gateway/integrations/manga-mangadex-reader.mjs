@@ -7,7 +7,7 @@ const REPORT = 'https://api.mangadex.network/report';
 const POLICY = 'https://api.mangadex.org/docs/';
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const fail = (code = 'reader_public_unavailable') => { throw new MangaReaderError(code); };
-const text = (value, maximum = 200) => typeof value === 'string' ? value.replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maximum) : '';
+const text = (value, maximum = 200) => typeof value === 'string' ? value.replace(/<[^>]*>/g, '').replace(/[^\x20-\x7e\x80-\uffff]/g, ' ').trim().slice(0, maximum) : '';
 const account = who => { if (typeof who !== 'string' || !/^[a-f0-9]{64}$/.test(who)) fail('reader_auth_required'); };
 const positive = (value, max = 10000) => { if (typeof value === 'string' && /^[1-9]\d*$/.test(value)) value = Number(value); if (!Number.isInteger(value) || value < 1 || value > max) fail('reader_invalid_request'); return value; };
 const MAX_PENDING_REPORTS = 8;
@@ -221,11 +221,11 @@ export function createMangaDexReader({ language = 'en', fetchImpl, isBlocked = a
   const raw = {
     source, progressScope: `public:mangadex:${language}:v1`, localProgressOnly: true,
     close() { closing = true; },
-    async settle() { while (reportJobs.size) await Promise.all([...reportJobs]); },
+    async settle() { while (reportJobs.size) await Promise.all(reportJobs); },
     async status(who) { account(who); await allowed({}); return { available: true, source, name: `MangaDex · ${language === 'ar' ? 'Arabic' : 'English'}` }; },
     async series(who, { q = '', page = 1 } = {}) {
       account(who); await allowed({}); page = positive(page, 417);
-      if (typeof q !== 'string' || q.length > 100 || /[\u0000-\u001f\u007f]/.test(q)) fail('reader_invalid_request');
+      if (typeof q !== 'string' || q.length > 100 || /[^\x20-\x7e\x80-\uffff]/.test(q)) fail('reader_invalid_request');
       const params = [['limit', String(Math.min(24, 10000 - (page - 1) * 24))], ['offset', String((page - 1) * 24)], ['availableTranslatedLanguage[]', language], ['contentRating[]', 'safe'], ['contentRating[]', 'suggestive']];
       if (q.trim()) params.push(['title', q.trim()]);
       const payload = await request(api('/manga', params)), result = collection(payload, page), items = [];

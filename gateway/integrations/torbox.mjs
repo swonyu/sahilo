@@ -83,7 +83,7 @@ function displayText(value, max = 120) {
         .replace(/\b(?:[a-z][a-z0-9+.-]*:\/\/|magnet:|www\.)\S+/gi, '[link omitted]')
         .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[\S]*)?/gi, '[link omitted]')
         .replace(/<[^>]*>/g, '')
-        .replace(/[\u0000-\u001f\u007f]/g, ' ')
+        .replace(/[^\x20-\x7e\x80-\uffff]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, max)
@@ -91,7 +91,7 @@ function displayText(value, max = 120) {
 }
 
 function titleValue(value) {
-  if (typeof value !== 'string' || value.length > 120 || /[\u0000-\u001f\u007f]/.test(value))
+  if (typeof value !== 'string' || value.length > 120 || /[^\x20-\x7e\x80-\uffff]/.test(value))
     fail('INVALID_INPUT');
   const title = value.trim().replace(/\s+/g, ' ');
   if (
@@ -232,7 +232,7 @@ function selectedUrl(value) {
     typeof value !== 'string' ||
     value.length > 2048 ||
     !/^https:\/\//i.test(value) ||
-    /[\s\u0000-\u001f\u007f]/.test(value)
+    /[^\x20-\x7e\x80-\uffff]|\s/.test(value)
   )
     fail('INVALID_INPUT');
   let url;

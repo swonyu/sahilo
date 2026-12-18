@@ -1,5 +1,4 @@
 const path=require('node:path');
-const fs=require('node:fs');
 const frontend=path.resolve(__dirname,'../../..');
 const deps=path.join(frontend,'node_modules');
 const output=process.env.ARABIC_FIXTURE_OUTPUT;

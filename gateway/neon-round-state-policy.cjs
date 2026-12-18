@@ -2,7 +2,7 @@
 const HOUR = 3600000;
 const ART_HOSTS = new Set(['i.scdn.co', 'image-cdn-ak.spotifycdn.com', 'image-cdn-fa.spotifycdn.com']);
 const timestamp = v => Number.isSafeInteger(v) && v >= 0;
-const text = (v, max) => typeof v === 'string' && v.trim() && v.length <= max && !/[\u0000-\u001f\u007f]/.test(v) ? v.trim() : null;
+const text = (v, max) => typeof v === 'string' && v.trim() && v.length <= max && !/[^\x20-\x7e\x80-\uffff]/.test(v) ? v.trim() : null;
 function safeURL(value, host, path) {
     if (typeof value !== 'string' || value.length > 2048) return null;
     try {

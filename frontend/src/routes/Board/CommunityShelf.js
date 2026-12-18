@@ -15,7 +15,7 @@ const currentAccount = () => {
     try {
         const owner = getActiveAccountId();
         return owner && window.localStorage.getItem('streamio-account') === owner ? owner : null;
-    } catch (_) { return null; }
+    } catch { return null; }
 };
 const empty = (owner, loading = false) => ({ owner, items: [], loading, failures: 0, total: 0, error: false });
 

@@ -12,7 +12,7 @@ const surface = () => {
     const listeners = new Map();
     return { listeners, addEventListener(name, fn) { if (!listeners.has(name)) listeners.set(name, new Set()); listeners.get(name).add(fn); },
         removeEventListener(name, fn) { listeners.get(name)?.delete(fn); },
-        emit(name, event = {}) { for (const fn of [...(listeners.get(name) || [])]) fn(event); },
+        emit(name, event = {}) { for (const fn of Array.from(listeners.get(name) || [])) fn(event); },
         count() { return [...listeners.values()].reduce((sum, entries) => sum + entries.size, 0); } };
 };
 function harness(settings = false, options = {}) {

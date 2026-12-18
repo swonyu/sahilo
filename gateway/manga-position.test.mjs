@@ -8,7 +8,7 @@ function fixture(options = {}) {
   let timerId = 0;
   function add(map, type, fn, capture) { if (!map.has(type)) map.set(type, new Set()); map.get(type).add(fn); if (type === 'scroll') captures.push(capture); }
   function remove(map, type, fn) { map.get(type)?.delete(fn); if (!map.get(type)?.size) map.delete(type); }
-  function dispatch(map, type) { for (const fn of [...(map.get(type) || [])]) fn(); }
+  function dispatch(map, type) { for (const fn of Array.from(map.get(type) || [])) fn(); }
   const image = {
     isConnected: true, complete: false, naturalWidth: 0,
     rect: {top: 0, bottom: 2000, left: 0, right: 600},

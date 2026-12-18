@@ -43,7 +43,7 @@ const Transition = ({ children, when, name, duration }: Props) => {
 
     useEffect(() => {
         setState(when ? 'enter' : 'exit');
-        when && setMounted(true);
+        if (when) setMounted(true);
     }, [when]);
 
     useEffect(() => {

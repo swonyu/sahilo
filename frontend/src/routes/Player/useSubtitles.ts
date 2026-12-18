@@ -424,7 +424,7 @@ const useSubtitles = ({
             const delay = hold.value + hold.direction * SUBTITLES_DELAY_STEP_MS;
             changeDelay(snapSubtitleDelay(delay, hold.direction));
         }
-    }, [changeDelay]);
+    }, [changeDelay, subtitleDelayInterval, subtitleDelayTimeout]);
 
     useLayoutEffect(() => () => finishSubtitleDelayHold(false), [finishSubtitleDelayHold]);
 
@@ -454,7 +454,7 @@ const useSubtitles = ({
             hold.value = snapSubtitleDelay(delay, hold.direction);
             changeDelay(hold.value);
         }));
-    }, [changeDelay, finishSubtitleDelayHold, isCurrentSession]);
+    }, [changeDelay, finishSubtitleDelayHold, isCurrentSession, subtitleDelayInterval, subtitleDelayTimeout]);
 
     useEffect(() => {
         const onKeyUp = (event: KeyboardEvent) => {
@@ -629,10 +629,11 @@ const useSubtitles = ({
             return;
         }
 
-        trackToApply.source === 'embedded' ?
-            setSubtitlesTrack(trackToApply.track.id)
-            :
+        if (trackToApply.source === 'embedded') {
+            setSubtitlesTrack(trackToApply.track.id);
+        } else {
             setExtraSubtitlesTrack(trackToApply.track.id);
+        }
 
         const delay = player.streamState?.subtitleDelay;
         // Selecting an external track resets its delay in stremio-video.
@@ -729,7 +730,7 @@ const useSubtitles = ({
     useShortcut('subtitlesDelay', startSubtitleDelayHold, !menusOpen);
 
     useShortcut('subtitlesSize', useCallback((combo) => {
-        combo === 1 ? updateSize(1) : updateSize(-1);
+        updateSize(combo === 1 ? 1 : -1);
     }, [updateSize]), !menusOpen);
 
     useShortcut('toggleSubtitles', useCallback(() => {
@@ -758,10 +759,11 @@ const useSubtitles = ({
             return;
         }
 
-        bestCandidate.source === 'embedded' ?
-            selectEmbeddedTrack(bestCandidate.track)
-            :
+        if (bestCandidate.source === 'embedded') {
+            selectEmbeddedTrack(bestCandidate.track);
+        } else {
             selectExtraTrack(bestCandidate.track);
+        }
     }, [
         isCurrentSession,
         disableSubtitles,

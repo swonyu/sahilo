@@ -56,7 +56,7 @@ const prime: Prime = (button) => {
         state.plate?.discard();
         try {
             state.plate = prepare(button, true);
-        } catch (_error) {
+        } catch {
             state.plate = null;
             faults++;
         }
@@ -114,7 +114,7 @@ const arm: Arm = (button, { keyboard, gamepad, onEnd, proceed }) => {
         while (disposers.length > 0) {
             try {
                 disposers.pop()?.();
-            } catch (_error) {
+            } catch {
                 continue;
             }
         }
@@ -173,7 +173,7 @@ const arm: Arm = (button, { keyboard, gamepad, onEnd, proceed }) => {
         unlock = createLock(gamepad, onInput, dispose);
         const press = button.animate({ transform: 'scale(0.97)', filter: 'brightness(0.88)' }, { duration: 90, easing: 'ease-out', fill: 'forwards' });
         dispose(() => press.cancel());
-    } catch (_error) {
+    } catch {
         clear();
         return null;
     }
@@ -205,7 +205,7 @@ const arm: Arm = (button, { keyboard, gamepad, onEnd, proceed }) => {
             });
             timeout = window.setTimeout(() => end('dropped'), ANSWER);
             advance();
-        } catch (_error) {
+        } catch {
             end('dropped');
         }
     };
@@ -230,7 +230,7 @@ const arm: Arm = (button, { keyboard, gamepad, onEnd, proceed }) => {
             timeout = window.setTimeout(() => end('revealed'), Math.max(0, DEADLINE - (performance.now() - pressed)));
             try {
                 reveal.commit();
-            } catch (_error) {
+            } catch {
                 end('revealed');
             }
         },

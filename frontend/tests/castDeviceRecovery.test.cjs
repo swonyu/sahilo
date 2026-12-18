@@ -33,7 +33,7 @@ function harness({ paused = false } = {}) {
     return { render, core, actions, pauses, notices, external, video, timers,
         session(value) { session = value; render(); return render(); },
         source(value) { source = value; render(); return render(); },
-        fire(delay) { for (const [id,t] of [...timers]) if (t.delay === delay) { timers.delete(id); t.fn(); } return render(); },
+        fire(delay) { for (const [id,t] of Array.from(timers)) if (t.delay === delay) { timers.delete(id); t.fn(); } return render(); },
         unmount() { cleanups.forEach(fn => fn?.()); },
     };
 }

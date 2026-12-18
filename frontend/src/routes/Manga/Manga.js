@@ -68,6 +68,9 @@ const EmbeddedManga = () => {
     const iframeRef = React.useRef(null);
     const probeRef = React.useRef(null);
     const workspaceAccountId = workspace?.accountId || null;
+    // Subsequent account changes are handled separately below. Never restart
+    // the initial probe when the workspace refreshes while the reader is open.
+    const initialAccountId = React.useRef(workspaceAccountId);
     const previousAccountIdRef = React.useRef(workspaceAccountId);
     const [status, setStatus] = React.useState('checking');
     const [expectedAccountId, setExpectedAccountId] = React.useState(null);
@@ -120,7 +123,7 @@ const EmbeddedManga = () => {
         const timer = window.setTimeout(() => controller.abort(), 8000);
         setStatus('checking');
         setExpectedAccountId(null);
-        probeMangaSession(window.fetch.bind(window), controller.signal, frameGeneration === 0 ? workspaceAccountId : null).then((result) => {
+        probeMangaSession(window.fetch.bind(window), controller.signal, frameGeneration === 0 ? initialAccountId.current : null).then((result) => {
             if (!active) return;
             if (result.status !== 'valid') { setStatus(result.status); return; }
             setExpectedAccountId(result.accountId);
@@ -142,7 +145,7 @@ const EmbeddedManga = () => {
             if (!frame || frame !== iframeRef.current) return;
             if (result.status !== 'valid') setStatus(result.status);
             else if (fallback && statusRef.current === 'loading') setStatus(fallback);
-        } catch (_) {
+        } catch {
             if (frame && frame === iframeRef.current) setStatus('failed');
         } finally { window.clearTimeout(timer); if (probeRef.current === controller) probeRef.current = null; }
     }, [expectedAccountId]);

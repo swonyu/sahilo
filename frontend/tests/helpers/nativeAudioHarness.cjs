@@ -47,7 +47,7 @@ class FakeAudioTrackList extends FakeEventTarget {
         if (emit) queueMicrotask(() => this.fire('removetrack', { track }));
     }
     replace(tracks, emit = true) {
-        for (const track of [...this.items]) this.remove(track, emit);
+        for (const track of Array.from(this.items)) this.remove(track, emit);
         for (const data of tracks) this.add(data, emit);
     }
     getTrackById(id) { return this.items.find(track => track.id === id) || null; }

@@ -57,7 +57,7 @@ async function start({ fake = fakeCatalog() } = {}) {
         ...(origin ? { origin } : {}),
         ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
       },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     });
     const type = response.headers.get('content-type') || '';
     return {

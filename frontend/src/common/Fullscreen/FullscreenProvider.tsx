@@ -66,7 +66,11 @@ const FullscreenProvider = ({ children }: Props) => {
     }, [shell]);
 
     const toggleFullscreen = useCallback(() => {
-        fullscreen ? exitFullscreen() : requestFullscreen();
+        if (fullscreen) {
+            exitFullscreen();
+        } else {
+            requestFullscreen();
+        }
     }, [fullscreen, exitFullscreen, requestFullscreen]);
 
     useShortcut('fullscreen', toggleFullscreen);

@@ -55,7 +55,7 @@ const CommunitySharing = ({ accountId }: { accountId: string }) => {
             setEnabled(result.communitySharing);
             setMessage(result.communitySharing ? 'Sharing is on.' : 'Sharing is off. Your activity no longer contributes.');
             window.dispatchEvent(new Event('streamio:community-sharing-updated'));
-        } catch (_) {
+        } catch {
             if (request.current === controller) {
                 setEnabled(null);
                 setMessage('Could not confirm the change. Reload your preference before trying again.');

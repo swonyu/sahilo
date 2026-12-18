@@ -13,7 +13,7 @@ function fixture(automatic = true, options = {}, beforeStart = () => {}) {
     removeAttribute(k) { delete this[k]; }
     addEventListener(k, fn) { (this.events[k] ||= []).push(fn); }
     removeEventListener(k, fn) { this.events[k] = (this.events[k] || []).filter(listener => listener !== fn); }
-    dispatch(k) { for (const fn of [...(this.events[k] || [])]) fn(); }
+    dispatch(k) { for (const fn of Array.from(this.events[k] || [])) fn(); }
     getBoundingClientRect() { return this.rect; }
     scrollIntoView() {}
   }
@@ -21,7 +21,7 @@ function fixture(automatic = true, options = {}, beforeStart = () => {}) {
   let timerId = 0;
   const add = (map, type, fn) => { if (!map.has(type)) map.set(type, new Set()); map.get(type).add(fn); };
   const remove = (map, type, fn) => { map.get(type)?.delete(fn); if (!map.get(type)?.size) map.delete(type); };
-  const dispatch = (map, type) => { for (const fn of [...(map.get(type) || [])]) fn(); };
+  const dispatch = (map, type) => { for (const fn of Array.from(map.get(type) || [])) fn(); };
   class Observer {
     constructor(callback, settings) { this.callback = callback; this.settings = settings; this.nodes = []; observers.push(this); }
     observe(node) { this.nodes.push(node); }

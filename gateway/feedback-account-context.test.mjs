@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import {mkdtemp,writeFile,rm,readFile} from 'node:fs/promises';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes} from 'node:crypto';
@@ -20,9 +20,8 @@ const listen=s=>new Promise(r=>s.listen(0,'127.0.0.1',()=>r(`http://127.0.0.1:${
 const upstreamURL=await listen(upstream);
 const {server,settle}=createGateway({publicOrigin:origin,usersFile:store.filename,addonsFile:join(dir,'site-addons.json'),sessionsFile:join(dir,'sessions.json'),atlasUsers:['owner'],directWeb:true,webTarget:upstreamURL,serverTarget:upstreamURL,recoveryMailer:{enabled:false}});
 const base=await listen(server);
-let checks=0;const eq=(a,b)=>{assert.equal(a,b);checks++;};
+const eq=(a,b)=>assert.equal(a,b);
 const req=(path,{method='GET',cookie,body,contentType='application/json',site=origin,headers={}}={})=>new Promise((resolve,reject)=>{const q=http.request(base+path,{method,headers:{host:'streamio.test',accept:'application/json',origin:site,...(cookie?{cookie}:{}),...(body?{'content-type':contentType}:{}),...headers}},r=>{const chunks=[];r.on('data',b=>chunks.push(b));r.on('end',()=>resolve({status:r.statusCode,headers:r.headers,text:Buffer.concat(chunks).toString(),json:()=>JSON.parse(Buffer.concat(chunks).toString())}));});q.on('error',reject);q.end(body);});
-const post=(path,cookie,body,extra={})=>req(path,{method:'POST',cookie,body:JSON.stringify(body),...extra});
 const login=async username=>{const r=await req('/login',{method:'POST',contentType:'application/x-www-form-urlencoded',body:new URLSearchParams({username,password}).toString()});eq(r.status,303);return r.headers['set-cookie'][0].split(';')[0];};
 try {
  const alice=await login('alice'), bob=await login('bob');

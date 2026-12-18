@@ -27,7 +27,7 @@ const Item = ({ selected, monthInfo, date, items, profile, onClick }: Props) => 
     ], [selected, monthInfo, date]);
 
     const onItemClick = () => {
-        onClick && onClick(date);
+        if (onClick) onClick(date);
     };
 
     const onVideoClick = useCallback((event: React.MouseEvent<HTMLDivElement>, target: string) => {
@@ -40,7 +40,7 @@ const Item = ({ selected, monthInfo, date, items, profile, onClick }: Props) => 
     }, [navigateWithOrigin]);
 
     useEffect(() => {
-        active && ref.current?.scrollIntoView({
+        if (active) ref.current?.scrollIntoView({
             block: 'start',
             behavior: 'smooth',
         });

@@ -15,7 +15,7 @@ const useSearchHistory = () => {
                 action: 'ClearSearchHistory',
             },
         });
-    }, []);
+    }, [core.transport]);
 
     return {
         items,

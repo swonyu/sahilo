@@ -9,7 +9,7 @@ export function allowedOpenAccessPdfUrl(value) {
     const sequence = !url.search || /^\?sequence=[1-9]\d{0,3}$/.test(url.search);
     return url.protocol === 'https:' && ['library.oapen.org', 'directory.doabooks.org'].includes(url.hostname) &&
       !url.username && !url.password && !url.port && sequence && !url.hash &&
-      /^\/bitstream\/[A-Za-z0-9%_.\/-]+\.pdf$/i.test(url.pathname) && !/%(?:2f|5c|00)/i.test(url.pathname) ? url : null;
+      /^\/bitstream\/[A-Za-z0-9%_./-]+\.pdf$/i.test(url.pathname) && !/%(?:2f|5c|00)/i.test(url.pathname) ? url : null;
   } catch { return null; }
 }
 

@@ -16,11 +16,12 @@ const PasswordResetModal = ({ email, onCloseRequest }) => {
     const [error, setError] = React.useState('');
     const emailRef = React.useRef(null);
     const goToPasswordReset = React.useCallback(() => {
-        emailRef.current.value.length > 0 && emailRef.current.validity.valid ?
-            platform.openExternal('https://www.strem.io/reset-password/' + emailRef.current.value, '_blank')
-            :
+        if (emailRef.current.value.length > 0 && emailRef.current.validity.valid) {
+            platform.openExternal('https://www.strem.io/reset-password/' + emailRef.current.value, '_blank');
+        } else {
             setError(t('INVALID_EMAIL'));
-    }, []);
+        }
+    }, [platform, t]);
     const passwordResetModalButtons = React.useMemo(() => {
         return [
             {
@@ -37,7 +38,7 @@ const PasswordResetModal = ({ email, onCloseRequest }) => {
                 }
             }
         ];
-    }, [onCloseRequest]);
+    }, [onCloseRequest, goToPasswordReset, t]);
     const emailOnChange = React.useCallback(() => {
         setError('');
     }, []);

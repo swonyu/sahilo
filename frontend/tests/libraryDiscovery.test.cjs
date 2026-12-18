@@ -36,7 +36,7 @@ function harness({ catalog = items, nextPage = null, selectedType = null, select
     const navigations = [], navigationOptions = [], params = new URLSearchParams(search);
     const setParams = (updater) => {
         const next = updater(new URLSearchParams(params));
-        for (const key of [...params.keys()]) params.delete(key);
+        for (const key of Array.from(params.keys())) params.delete(key);
         for (const [key, value] of next) params.append(key, value);
         location = { ...location, search: params.size ? '?' + params : '', key: 'local-search-' + params.get('title') };
         dirty = true;

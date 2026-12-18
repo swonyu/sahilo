@@ -9,7 +9,7 @@ const itemId = value => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]
 const text = value => typeof value === 'string' ? value : Array.isArray(value) ? value.filter(v => typeof v === 'string').join(', ') : '';
 const truthy = value => value === true || value === 1 || value === 'true' || value === '1';
 const fileName = value => typeof value === 'string' && value.length <= 255 && value.length > 0 &&
-  !/[\x00-\x1f\x7f/\\:]/.test(value) && value !== '.' && value !== '..';
+  !/[^\x20-\x7e\x80-\uffff]|[/\\:]/.test(value) && value !== '.' && value !== '..';
 const readingFile = name => /\.(pdf|epub|cbz|cbr)$/i.test(name);
 
 export function publicLicense(value) {
@@ -165,7 +165,9 @@ export function mountPublicReading(app, { requireAuth, originCheck, transport = 
     for (const [key, value] of tokens) if (value.owner === req.auth.accountId) tokens.delete(key);
     const manifest = await metadata(req.body.id, signal), token = randomBytes(24).toString('hex');
     tokens.set(token, { owner: req.auth.accountId, manifest, token, expires: now() + PUBLIC_READING_LIMITS.lifetime, checkedAt: now(), bytes: 0 });
-    const { base, candidates, ...visible } = manifest;
+    const visible = { ...manifest };
+    delete visible.base;
+    delete visible.candidates;
     res.json({ ...visible, token, expiresAt: now() + PUBLIC_READING_LIMITS.lifetime, maximumFile: PUBLIC_READING_LIMITS.file });
   });
   route('refresh', async (req, res, signal) => {

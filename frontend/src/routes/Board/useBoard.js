@@ -21,7 +21,7 @@ const useBoard = () => {
                 args: range
             }
         }, 'board');
-    }, []);
+    }, [core.transport]);
     const board = useModelState({ model: 'board', action });
     return [board, loadRange];
 };

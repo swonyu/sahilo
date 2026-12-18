@@ -90,7 +90,8 @@ async function routes({ reader, originCheck = (req, res, next) => req.get('origi
       const response = await fetch(url + '/manga/api/reader' + path, {
         method, headers: { ...(who ? { 'x-test-account': who } : {}), ...(origin ? { origin } : {}),
           ...(body !== undefined || rawBody !== undefined ? { 'content-type': 'application/json' } : {}), ...headers },
-        body: rawBody ?? (body === undefined ? undefined : JSON.stringify(body)), redirect: 'manual',
+        ...(rawBody != null || body !== undefined ? { body: rawBody ?? JSON.stringify(body) } : {}),
+        redirect: 'manual',
       });
       return { status: response.status, headers: response.headers,
         body: response.headers.get('content-type')?.includes('application/json')

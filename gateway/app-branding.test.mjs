@@ -37,7 +37,7 @@ async function fixture() {
     res.writeHead(response.status || 200, {
       'Content-Type': response.type,
       'Set-Cookie': 'upstream=must-not-be-forwarded; Path=/',
-      ...(response.headers || {}),
+      ...response.headers,
     });
     res.end(req.method === 'HEAD' ? undefined : response.body);
   });

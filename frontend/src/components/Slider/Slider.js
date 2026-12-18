@@ -72,57 +72,84 @@ const Slider = ({
         const commit = onComplete ?? onSlide;
         if (typeof commit === 'function') commit(nextValue);
     };
-    const retainThumb = React.useCallback(() => {
-        window.addEventListener('blur', onBlur);
-        window.addEventListener('mouseup', onMouseUp);
-        window.addEventListener('touchend', onTouchEnd);
-        window.addEventListener('touchcancel', onBlur);
-        window.addEventListener('mousemove', onMouseMove);
-        window.addEventListener('touchmove', onTouchMove, { passive: false });
-        document.documentElement.className = classnames(document.documentElement.className, styles['active-slider-within']);
-    }, []);
-    const releaseThumb = React.useCallback(() => {
-        cancelThumbAnimation();
-        window.removeEventListener('blur', onBlur);
-        window.removeEventListener('mouseup', onMouseUp);
-        window.removeEventListener('touchend', onTouchEnd);
-        window.removeEventListener('touchcancel', onBlur);
-        window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('touchmove', onTouchMove);
-        const classList = document.documentElement.className.split(' ');
-        const classIndex = classList.indexOf(styles['active-slider-within']);
-        if (classIndex !== -1) {
-            classList.splice(classIndex, 1);
-            document.documentElement.className = classnames(classList);
-        }
-    }, []);
-    const onBlur = React.useCallback(() => {
-        if (typeof onSlideRef.current === 'function') {
-            onSlideRef.current(valueRef.current);
-        }
-
-        if (typeof onCompleteRef.current === 'function') {
-            onCompleteRef.current(valueRef.current);
-        }
-
-        releaseThumb();
-    }, []);
-    const onMouseUp = React.useCallback((event) => {
-        const value = calculateValueForMouseX(event.clientX);
-        if (value !== null && typeof onCompleteRef.current === 'function') {
-            onCompleteRef.current(value);
-        }
-
-        releaseThumb();
-    }, []);
-    const onMouseMove = React.useCallback((event) => {
-        requestThumbAnimation(() => {
-            const value = calculateValueForMouseX(event.clientX);
-            if (value !== null && typeof onSlideRef.current === 'function') {
-                onSlideRef.current(value);
+    // A drag owns the exact listener set that releaseThumb must detach.
+    const { retainThumb, releaseThumb } = React.useMemo(() => {
+        let dragging = false;
+        const retainThumb = () => {
+            if (dragging) return;
+            dragging = true;
+            window.addEventListener('blur', onBlur);
+            window.addEventListener('mouseup', onMouseUp);
+            window.addEventListener('touchend', onTouchEnd);
+            window.addEventListener('touchcancel', onBlur);
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('touchmove', onTouchMove, { passive: false });
+            document.documentElement.className = classnames(document.documentElement.className, styles['active-slider-within']);
+        };
+        const releaseThumb = () => {
+            if (!dragging) return;
+            dragging = false;
+            cancelThumbAnimation();
+            window.removeEventListener('blur', onBlur);
+            window.removeEventListener('mouseup', onMouseUp);
+            window.removeEventListener('touchend', onTouchEnd);
+            window.removeEventListener('touchcancel', onBlur);
+            window.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('touchmove', onTouchMove);
+            const classList = document.documentElement.className.split(' ');
+            const classIndex = classList.indexOf(styles['active-slider-within']);
+            if (classIndex !== -1) {
+                classList.splice(classIndex, 1);
+                document.documentElement.className = classnames(classList);
             }
-        });
-    }, []);
+        };
+        const onBlur = () => {
+            if (typeof onSlideRef.current === 'function') {
+                onSlideRef.current(valueRef.current);
+            }
+
+            if (typeof onCompleteRef.current === 'function') {
+                onCompleteRef.current(valueRef.current);
+            }
+
+            releaseThumb();
+        };
+        const onMouseUp = (event) => {
+            const value = calculateValueForMouseX(event.clientX);
+            if (value !== null && typeof onCompleteRef.current === 'function') {
+                onCompleteRef.current(value);
+            }
+
+            releaseThumb();
+        };
+        const onMouseMove = (event) => {
+            requestThumbAnimation(() => {
+                const value = calculateValueForMouseX(event.clientX);
+                if (value !== null && typeof onSlideRef.current === 'function') {
+                    onSlideRef.current(value);
+                }
+            });
+        };
+        const onTouchMove = (event) => {
+            requestThumbAnimation(() => {
+                const value = calculateValueForMouseX(event.touches[0]?.clientX);
+                if (value !== null && typeof onSlideRef.current === 'function') {
+                    onSlideRef.current(value);
+                }
+            });
+
+            event.preventDefault();
+        };
+        const onTouchEnd = (event) => {
+            const value = calculateValueForMouseX(event.changedTouches[0]?.clientX);
+            if (value !== null && typeof onCompleteRef.current === 'function') {
+                onCompleteRef.current(value);
+            }
+
+            releaseThumb();
+        };
+        return { retainThumb, releaseThumb };
+    }, [calculateValueForMouseX, requestThumbAnimation, cancelThumbAnimation, onSlideRef, onCompleteRef, valueRef]);
     const onMouseDown = React.useCallback((event) => {
         if (sliderDisabled || event.button !== 0) {
             return;
@@ -146,34 +173,16 @@ const Slider = ({
         retainThumb();
         event.preventDefault();
     }, [sliderDisabled, calculateValueForMouseX, onSlideRef, retainThumb]);
-    const onTouchMove = React.useCallback((event) => {
-        requestThumbAnimation(() => {
-            const value = calculateValueForMouseX(event.touches[0]?.clientX);
-            if (value !== null && typeof onSlideRef.current === 'function') {
-                onSlideRef.current(value);
-            }
-        });
-
-        event.preventDefault();
-    }, []);
-    const onTouchEnd = React.useCallback((event) => {
-        const value = calculateValueForMouseX(event.changedTouches[0]?.clientX);
-        if (value !== null && typeof onCompleteRef.current === 'function') {
-            onCompleteRef.current(value);
-        }
-
-        releaseThumb();
-    }, []);
     React.useLayoutEffect(() => {
         if (!routeFocused || sliderDisabled) {
             releaseThumb();
         }
-    }, [routeFocused, sliderDisabled]);
+    }, [routeFocused, sliderDisabled, releaseThumb]);
     React.useLayoutEffect(() => {
         return () => {
             releaseThumb();
         };
-    }, []);
+    }, [releaseThumb]);
     const thumbPosition = validRange ? (currentValue - minimum) / range : 0;
     const bufferedPosition = validRange ? (bufferedValue - minimum) / range : 0;
     return (

@@ -6,14 +6,12 @@ const styles = require('./Manga.less');
 const MangaLoading = () => {
     const { i18n } = useTranslation();
     const isArabic = i18n.language?.startsWith('ar');
-    return (
-        <MainNavBars className={styles['manga-route']} route={'manga'}>
-            <div className={styles['reader-area']} aria-busy={'true'}>
-                <div className={styles['reader-message']} role={'status'}>
-                    <p>{isArabic ? 'جارٍ فتح قارئ المانغا…' : 'Opening the Manga reader…'}</p>
-                </div>
+    return React.createElement(MainNavBars, { className: styles['manga-route'], route: 'manga' },
+        <div className={styles['reader-area']} aria-busy={'true'}>
+            <div className={styles['reader-message']} role={'status'}>
+                <p>{isArabic ? 'جارٍ فتح قارئ المانغا…' : 'Opening the Manga reader…'}</p>
             </div>
-        </MainNavBars>
+        </div>
     );
 };
 

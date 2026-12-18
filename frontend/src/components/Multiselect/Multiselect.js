@@ -30,15 +30,16 @@ const Multiselect = ({ className, mode, direction, portal = false, title, disabl
             :
             [];
     }, [props.selected]);
+    const { onClick } = props;
     const labelOnClick = React.useCallback((event) => {
-        if (typeof props.onClick === 'function') {
-            props.onClick(event);
+        if (typeof onClick === 'function') {
+            onClick(event);
         }
 
         if (!event.nativeEvent.toggleMenuPrevented) {
             toggleMenu();
         }
-    }, [props.onClick, toggleMenu]);
+    }, [onClick, toggleMenu]);
     const menuOnClick = React.useCallback((event) => {
         event.nativeEvent.toggleMenuPrevented = true;
     }, []);
@@ -59,10 +60,10 @@ const Multiselect = ({ className, mode, direction, portal = false, title, disabl
         if (!event.nativeEvent.closeMenuPrevented) {
             closeMenu();
         }
-    }, [dataset, onSelect]);
-    const mountedRef = React.useRef(false);
+    }, [dataset, onSelect, closeMenu]);
+    const previousOpen = React.useRef(menuOpen);
     React.useLayoutEffect(() => {
-        if (mountedRef.current) {
+        if (previousOpen.current !== menuOpen) {
             if (menuOpen) {
                 if (typeof onOpen === 'function') {
                     onOpen({
@@ -80,8 +81,8 @@ const Multiselect = ({ className, mode, direction, portal = false, title, disabl
             }
         }
 
-        mountedRef.current = true;
-    }, [menuOpen]);
+        previousOpen.current = menuOpen;
+    }, [menuOpen, dataset, onClose, onOpen]);
     const renderLabel = React.useCallback(({ children, className, ...props }) => (
         <Button {...props} className={classnames(className, styles['label-container'], { 'active': menuOpen })} title={title} disabled={disabled} onClick={labelOnClick}>
             {
@@ -128,7 +129,7 @@ const Multiselect = ({ className, mode, direction, portal = false, title, disabl
                     </div>
             }
         </div>
-    ), [filteredOptions, selected, menuOnKeyDown, menuOnClick, optionOnClick]);
+    ), [filteredOptions, selected, menuOnKeyDown, menuOnClick, optionOnClick, t]);
     const renderPopupLabel = React.useMemo(() => (labelProps) => {
         return renderLabel({
             ...labelProps,

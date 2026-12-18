@@ -74,7 +74,7 @@ const ToastProvider = ({ className, children }) => {
                 dispatch({ type: 'clear' });
             }
         };
-    }, []);
+    }, [itemOnClose]);
     return (
         <ToastContext.Provider value={toast}>
             {container instanceof HTMLElement ? children : null}

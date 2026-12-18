@@ -701,7 +701,7 @@ const run = ({ stage, tier, pressed, prepared, dispose, release, finish }: Optio
         request = requestAnimationFrame(loop);
         try {
             tick(time);
-        } catch (_error) {
+        } catch {
             complete();
         }
     };

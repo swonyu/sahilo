@@ -7,23 +7,21 @@ const styles = require('./styles');
 
 const NotFound = () => {
     const { t } = useTranslation();
-    return (
-        <div className={styles['not-found-container']}>
-            <HorizontalNavBar
-                className={styles['nav-bar']}
-                title={t('PAGE_NOT_FOUND')}
-                backButton={true}
-                fullscreenButton={true}
-                navMenu={true}
+    return React.createElement('div', { className: styles['not-found-container'] },
+        <HorizontalNavBar
+            className={styles['nav-bar']}
+            title={t('PAGE_NOT_FOUND')}
+            backButton={true}
+            fullscreenButton={true}
+            navMenu={true}
+        />,
+        <div className={styles['not-found-content']}>
+            <Image
+                className={styles['not-found-image']}
+                src={require('/assets/images/empty.png')}
+                alt={' '}
             />
-            <div className={styles['not-found-content']}>
-                <Image
-                    className={styles['not-found-image']}
-                    src={require('/assets/images/empty.png')}
-                    alt={' '}
-                />
-                <div className={styles['not-found-label']}>{t('PAGE_NOT_FOUND')}</div>
-            </div>
+            <div className={styles['not-found-label']}>{t('PAGE_NOT_FOUND')}</div>
         </div>
     );
 };

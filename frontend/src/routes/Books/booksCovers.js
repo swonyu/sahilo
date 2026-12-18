@@ -15,7 +15,7 @@ const safeDoabCover = (value) => {
         return url.protocol === 'https:' && !url.username && !url.password && !url.port && !url.search && !url.hash &&
             ['directory.doabooks.org', 'library.oapen.org'].includes(url.hostname) &&
             /^\/bitstream\/(?:[a-z0-9_.~-]+\/)*[a-z0-9_.~-]+\.(?:jpg|png)$/i.test(url.pathname);
-    } catch (_) { return false; }
+    } catch { return false; }
 };
 const { remoteSourcesAllowed } = require('../../common/remoteSources');
 const bookCover = (book) => {

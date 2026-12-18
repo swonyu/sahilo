@@ -9,7 +9,7 @@ const { readLibrary, keyFor } = require('../Discover/DiscoveryTools/libraryTools
 const empty = { title: '', language: '', region: 'Saudi Arabia', provider: '', date: '', version: 'dub', status: 'announced', source: '', confirmed: false };
 const snapshot = () => {
     try { const owner = getActiveAccountId(); return { owner, entries: readLanguageReleases(window.localStorage, owner), titles: readLibrary(window.localStorage, owner).filter((item) => ['series', 'anime'].includes(item.type)) }; }
-    catch (_) { return { owner: null, entries: [], titles: [] }; }
+    catch { return { owner: null, entries: [], titles: [] }; }
 };
 function LanguageReleases({ month }) {
     const [state, setState] = React.useState(snapshot);

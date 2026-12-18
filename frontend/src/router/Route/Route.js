@@ -6,16 +6,14 @@ const { ModalsContainerProvider } = require('../ModalsContainerContext');
 const { RouteFocusedProvider } = require('stremio/common/useRouteFocused');
 
 const Route = ({ component, focused }) => {
-    return (
-        <div className={'route-container'}>
-            <RouteFocusedProvider value={focused}>
-                <ModalsContainerProvider>
-                    <div className={'route-content'}>
-                        {component}
-                    </div>
-                </ModalsContainerProvider>
-            </RouteFocusedProvider>
-        </div>
+    return React.createElement('div', { className: 'route-container' },
+        <RouteFocusedProvider value={focused}>
+            <ModalsContainerProvider>
+                <div className={'route-content'}>
+                    {component}
+                </div>
+            </ModalsContainerProvider>
+        </RouteFocusedProvider>
     );
 };
 

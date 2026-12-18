@@ -10,7 +10,7 @@ const isLastWish = (book) => book?.id === lastWishId && book.providerId === 'orb
 const boundedText = (value, limit, empty = true) => typeof value === 'string' && value.length <= limit && (empty || value.trim().length > 0);
 const safeHttps = (value) => {
     if (!boundedText(value, 2048, false)) return false;
-    try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password && !url.port; } catch (_) { return false; }
+    try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password && !url.port; } catch { return false; }
 };
 const validBrowseBook = (book) => {
     if (isLastWish(book)) return book.title === 'The Last Wish' && book.authors === 'Andrzej Sapkowski' &&

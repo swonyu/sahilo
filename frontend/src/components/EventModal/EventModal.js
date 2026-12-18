@@ -21,12 +21,12 @@ const EventModal = () => {
     }, [events]);
 
     const onClose = React.useCallback(() => {
-        modal?.id && dismissEvent(modal.id);
-    }, [modal]);
+        if (modal?.id) dismissEvent(modal.id);
+    }, [modal, dismissEvent]);
 
     React.useEffect(() => {
         pullEvents();
-    }, []);
+    }, [pullEvents]);
 
     return (
         modal !== null ?

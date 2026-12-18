@@ -57,7 +57,7 @@ const GamepadModal = ({ onClose }: Props) => {
     useEffect(() => {
         gamepad?.lock('gamepad-');
         const onKeyDown = ({ key }: KeyboardEvent) => {
-            key === 'Escape' && onClose();
+            if (key === 'Escape') onClose();
         };
 
         document.addEventListener('keydown', onKeyDown);

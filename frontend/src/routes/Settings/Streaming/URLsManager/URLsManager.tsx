@@ -30,7 +30,7 @@ const URLsManager = ({ selectedUrl, settings }: Props) => {
     const handleAddUrl = useCallback((url: string) => {
         addServerUrl(url);
         setAddMode(false);
-    }, []);
+    }, [addServerUrl]);
 
     return (
         <div className={styles['wrapper']}>

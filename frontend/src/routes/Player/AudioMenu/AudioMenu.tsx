@@ -39,7 +39,7 @@ const AudioMenu = memo(forwardRef<HTMLDivElement, Props>(({ className, selectedA
 
     const onAudioTrackClick = useCallback(({ currentTarget }: MouseEvent) => {
         const id = currentTarget.getAttribute('data-id')!;
-        onAudioTrackSelected && onAudioTrackSelected(id);
+        if (onAudioTrackSelected) onAudioTrackSelected(id);
     }, [onAudioTrackSelected]);
 
     const onMouseDown = (event: MouseEvent) => {

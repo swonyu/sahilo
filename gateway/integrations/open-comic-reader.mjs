@@ -113,7 +113,7 @@ export function createOpenComicReader({ dataDirectory, fetchImpl, timeoutMs = 80
     async series(account, {q = '', page = 1} = {}) {
       validateAccount(account); pageNumber(page, 10000);
       if (typeof q !== 'string' || q.length > 100) fail('reader_invalid_request');
-      if (/[\u0000-\u001f\u007f]/.test(q)) fail('reader_invalid_request');
+      if (/[^\x20-\x7e\x80-\uffff]/.test(q)) fail('reader_invalid_request');
       const query = q.trim().toLowerCase();
       return collection(series.filter(entry => !query || entry.title.toLowerCase().includes(query))
         .map(entry => ({ ...entry, coverBookId: manifest.books.find(book => book.seriesId === entry.id).id })), page);

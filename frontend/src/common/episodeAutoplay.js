@@ -69,7 +69,7 @@ const isReadyAutomaticSource = (stream, pageOrigin = typeof window === 'object' 
         || (typeof stream.addonName === 'string' && /\btorrentio\b/i.test(stream.addonName));
     if (torrentio && !cached) return false;
     const path = stream.deepLinks?.player?.replace(/^#/, '');
-    return typeof path === 'string' && /^\/player\//.test(path) && !/[\\\r\n]/.test(path);
+    return typeof path === 'string' && path.startsWith('/player/') && !/[\\\r\n]/.test(path);
 };
 const selectAutomaticSource = (streams, filters, capabilities) => {
     const allowed = getSourceChoices(streams, filters.maxQuality, true, filters, true).all

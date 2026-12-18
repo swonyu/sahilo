@@ -87,7 +87,7 @@
       credentials: 'same-origin',
       cache: 'no-store',
       headers: {
-        ...(options.headers || {}),
+        ...options.headers,
         ...(options.body ? { 'Content-Type': 'application/json' } : {}),
         Accept: 'application/json',
         ...(accountId ? { 'X-Streamio-Account': accountId } : {}),
@@ -204,12 +204,6 @@
     return node;
   }
 
-  const grid = (items, extra) =>
-    el(
-      'ul',
-      { class: 'grid' },
-      items.map((item) => card(item, extra && extra(item))),
-    );
   const row = (title, items, sort) =>
     el('section', { class: 'shelf', 'aria-label': title },
       el('div', { class: 'shelf-heading' }, el('h2', { text: title }),
@@ -1433,7 +1427,7 @@
         el('div', {class:'source-main'}, el('h3', {dir:'auto', text:name}),
           el('span', {class:`source-state ${reader.available ? 'ready' : ''}`, text:reader.available ? 'In-app' : 'Not connected'})),
         reader.available ? el('div', {class:'source-actions'}, el('a', {class:'button primary', href:'#/files', text:'Read', 'aria-label':`Read ${name}`})) : null);
-    } catch (error) {
+    } catch {
       if (token !== route) return;
       connected.replaceChildren(
         el('div', {class:'source-main'}, el('h3', {text:'Sahilo library'}), el('span', {class:'source-state', text:'Unavailable'})),

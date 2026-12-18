@@ -21,7 +21,7 @@ const AddItem = ({ onCancel, handleAddUrl }: Props) => {
 
     const onSubmit = useCallback(() => {
         handleAddUrl(inputValue);
-    }, [inputValue]);
+    }, [inputValue, handleAddUrl]);
 
     return (
         <div className={styles['add-item']}>

@@ -15,11 +15,11 @@ type Props = InputHTMLAttributes<HTMLInputElement> & {
 const TextInput = forwardRef<HTMLInputElement, Props>((props, ref) => {
     const { onKeyDown: onKeyDownProp, onSubmit } = props;
     const onKeyDown = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
-        onKeyDownProp && onKeyDownProp(event);
+        if (onKeyDownProp) onKeyDownProp(event);
 
         if (event.key === 'Enter' && !event.defaultPrevented && !event.repeat &&
             !event.nativeEvent?.isComposing && event.nativeEvent?.keyCode !== 229) {
-            onSubmit && onSubmit(event);
+            if (onSubmit) onSubmit(event);
         }
     }, [onKeyDownProp, onSubmit]);
 

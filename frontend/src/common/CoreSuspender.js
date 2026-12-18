@@ -43,28 +43,30 @@ const withCoreSuspender = (Component, Fallback = () => { }) => {
         const core = useCore();
         const parentSuspender = useCoreSuspender();
         const [render, setRender] = React.useState(parentSuspender === null);
-        const statesRef = React.useRef({});
-        const streamsRef = React.useRef({});
-        const getState = React.useCallback((model) => {
-            if (!statesRef.current[model]) {
-                statesRef.current[model] = wrapPromise(core.transport.getState(model));
-            }
-
-            return statesRef.current[model].read();
-        }, []);
-        const decodeStream = React.useCallback((stream) => {
-            if (!streamsRef.current[stream]) {
-                streamsRef.current[stream] = wrapPromise(core.transport.decodeStream(stream));
-            }
-
-            return streamsRef.current[stream].read();
-        }, []);
-        const suspender = React.useMemo(() => ({ getState, decodeStream }), []);
+        const { transport } = core;
+        const suspender = React.useMemo(() => {
+            const states = new Map();
+            const streams = new Map();
+            return {
+                getState(model) {
+                    if (!states.has(model)) {
+                        states.set(model, wrapPromise(transport.getState(model)));
+                    }
+                    return states.get(model).read();
+                },
+                decodeStream(stream) {
+                    if (!streams.has(stream)) {
+                        streams.set(stream, wrapPromise(transport.decodeStream(stream)));
+                    }
+                    return streams.get(stream).read();
+                }
+            };
+        }, [transport]);
         React.useLayoutEffect(() => {
             if (!render) {
                 setRender(true);
             }
-        }, []);
+        }, [render]);
         return render ?
             <React.Suspense fallback={<Fallback {...props} />}>
                 <CoreSuspenderContext.Provider value={suspender}>

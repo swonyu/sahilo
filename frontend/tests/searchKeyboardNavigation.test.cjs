@@ -212,7 +212,7 @@ for (const kind of ['memory', 'hash']) {
             await new Promise(resolve => setTimeout(resolve, 20));
             assert.equal(results.requests.filter(request => request.catalog).length, 0,
                 'a query submitted from Books/Manga must not be sent to video add-ons');
-            assert.match(html, new RegExp(`type=${type}[^\"]*\" aria-current=\"page\"`));
+            assert.match(html, new RegExp(`type=${type}[^"]*" aria-current="page"`));
             assert.doesNotMatch(html, /data-loading-row|data-result-row/);
             assert.deepEqual(results.state().selected.extra, [['search', query]]);
             results.setResponse('ready');

@@ -48,9 +48,10 @@ const LibItem = ({ _id, removable, notifications, watched, detailsVideosFirst, .
         }));
     }, [_id, removable, props.progress, props.onDismissClick, playerHref, detailsHref, watched]);
 
+    const { optionOnSelect: onOptionSelected } = props;
     const optionOnSelect = React.useCallback((event) => {
-        if (typeof props.optionOnSelect === 'function') {
-            props.optionOnSelect(event);
+        if (typeof onOptionSelected === 'function') {
+            onOptionSelected(event);
         }
 
         if (!event.nativeEvent.optionSelectPrevented) {
@@ -120,7 +121,7 @@ const LibItem = ({ _id, removable, notifications, watched, detailsVideosFirst, .
                 }
             }
         }
-    }, [_id, detailsHref, navigate, navigateWithOrigin, playerHref, props.optionOnSelect, watched]);
+    }, [_id, detailsHref, navigate, navigateWithOrigin, playerHref, onOptionSelected, watched, core.transport]);
 
     return (
         <MetaItem

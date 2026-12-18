@@ -18,7 +18,7 @@
     return !expectedAccount || expectedAccount === accountId;
   };
   const canonicalRoute = value => {
-    if (typeof value !== 'string' || value.length > 4096 || !value.startsWith('/') || value.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(value)) return null;
+    if (typeof value !== 'string' || value.length > 4096 || !value.startsWith('/') || value.startsWith('//') || /[^\x20-\x7e\x80-\uffff]|\\/.test(value)) return null;
     const url = new URL('https://reader.invalid/');
     url.hash = value;
     return url.hash.slice(1).length <= 4096 ? url.hash.slice(1) : null;

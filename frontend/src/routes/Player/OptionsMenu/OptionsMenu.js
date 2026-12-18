@@ -55,7 +55,7 @@ const OptionsMenu = React.memo(React.forwardRef(({ className, stream, playbackDe
                     });
                 });
         }
-    }, [streamingUrl, downloadUrl]);
+    }, [streamingUrl, downloadUrl, toast, t]);
     const onCopyMagnetButtonClick = React.useCallback(() => {
         if (magnetUrl) {
             navigator.clipboard.writeText(magnetUrl)
@@ -77,16 +77,16 @@ const OptionsMenu = React.memo(React.forwardRef(({ className, stream, playbackDe
                     });
                 });
         }
-    }, [magnetUrl]);
+    }, [magnetUrl, t, toast]);
     const onDownloadVideoButtonClick = React.useCallback(() => {
         if (downloadUrl) {
             platform.openExternal(downloadUrl);
         }
-    }, [downloadUrl]);
+    }, [downloadUrl, platform]);
 
     const onDownloadSubtitlesClick = React.useCallback(() => {
-        subtitlesTrackUrl && platform.openExternal(subtitlesTrackUrl);
-    }, [subtitlesTrackUrl]);
+        if (subtitlesTrackUrl) platform.openExternal(subtitlesTrackUrl);
+    }, [subtitlesTrackUrl, platform]);
 
     const onMouseDown = React.useCallback((event) => {
         event.nativeEvent.optionsMenuClosePrevented = true;

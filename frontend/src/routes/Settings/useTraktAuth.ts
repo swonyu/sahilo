@@ -25,7 +25,7 @@ const useTraktAuth = (profile: Profile) => {
                 }
             });
         }
-    }, [authenticated, profile.auth]);
+    }, [authenticated, profile.auth, core.transport, platform]);
 
     useEffect(() => {
         if (authenticated && authStarted) {
@@ -37,7 +37,7 @@ const useTraktAuth = (profile: Profile) => {
             });
             setAuthStarted(false);
         }
-    }, [authenticated, authStarted]);
+    }, [authenticated, authStarted, core.transport]);
 
     return { authenticated, toggle };
 };

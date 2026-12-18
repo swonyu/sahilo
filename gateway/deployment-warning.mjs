@@ -4,7 +4,7 @@ import { UserStore } from './store.mjs';
 
 const states = new Set(['scheduled', 'maintenance', 'completed', 'cancelled']);
 const fail = (code, status = 400) => Object.assign(new Error(code), { code, status });
-const safeText = (value, limit) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit && !/[\u0000-\u001f\u007f]/.test(value);
+const safeText = (value, limit) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit && !/[^\x20-\x7e\x80-\uffff]/.test(value);
 export function validDeployment(value) {
   return value && typeof value === 'object' && states.has(value.status) &&
     safeText(value.id, 64) && Number.isSafeInteger(value.revision) && value.revision > 0 &&

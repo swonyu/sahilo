@@ -150,7 +150,7 @@ const Discover = () => {
                 args: selectedMetaItem
             }
         });
-    }, [selectedMetaItem]);
+    }, [selectedMetaItem, core.transport]);
     const removeFromLibrary = React.useCallback(() => {
         if (selectedMetaItem === null) {
             return;
@@ -163,7 +163,7 @@ const Discover = () => {
                 args: selectedMetaItem.id
             }
         });
-    }, [selectedMetaItem]);
+    }, [selectedMetaItem, core.transport]);
     const toggleWatched = React.useCallback(() => {
         if (selectedMetaItem === null) {
             return;
@@ -179,7 +179,7 @@ const Discover = () => {
                 }
             }
         });
-    }, [selectedMetaItem]);
+    }, [selectedMetaItem, core.transport]);
     const metaItemsOnFocusCapture = React.useCallback((event) => {
         if (event.target.dataset.index !== undefined && !isNaN(event.target.dataset.index)) {
             selectedTitleRef.current = event.target.dataset.browseKey ?? null;

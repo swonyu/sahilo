@@ -98,7 +98,7 @@ export function plainText(value, limit) {
   text = text
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
     .replace(/<[^>]*>/g, ' ')
-    .replace(/[<>\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ')
+    .replace(/[^\x20-\x7e\xa0-\uffff]|[<>\u202a-\u202e\u2066-\u2069]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   return text.slice(0, limit);
@@ -106,7 +106,7 @@ export function plainText(value, limit) {
 
 function articleUrl(value, feed) {
   const input = decodeEntities(scalar(value)).trim();
-  if (!input || input.length > 2048 || /[\u0000-\u0020\u007f\\]/.test(input)) return null;
+  if (!input || input.length > 2048 || /[^\x21-\x7e\x80-\uffff]|\\/.test(input)) return null;
   try {
     const url = new URL(input);
     if (

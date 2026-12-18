@@ -50,7 +50,7 @@ export function taddyFeedUrl(id) {
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
 const uuid = value => typeof value === 'string' && value.length === 36 && TADDY_UUID.test(value);
 const plain = (value, max) => typeof value === 'string'
-  ? value.slice(0, max).replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ').trim() : '';
+  ? value.slice(0, max).replace(/[^\x20-\x7e\xa0-\uffff]|[\u202a-\u202e\u2066-\u2069]/g, ' ').trim() : '';
 const restricted = entry => ['blocked', 'isBlocked', 'deleted', 'isDeleted', 'removed', 'isRemoved', 'isExclusive', 'exclusive', 'isPrivate', 'isPaid', 'requiresPayment']
   .some(key => Object.hasOwn(entry, key) && entry[key] !== false) ||
   ['BLOCKED', 'DELETED', 'REMOVED', 'EXCLUSIVE', 'PRIVATE', 'UNPUBLISHED'].includes(String(entry.status || '').toUpperCase()) ||

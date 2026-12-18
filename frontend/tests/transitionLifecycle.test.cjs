@@ -62,7 +62,7 @@ function harness({ timing = {}, duration } = {}) {
         clearTimeout: (id) => timers.delete(id),
         getComputedStyle: () => ({
             transitionProperty: 'opacity', transitionDuration: '100ms', transitionDelay: '0s',
-            ...timing, ...(tree?.props.style ?? {}),
+            ...timing, ...tree?.props.style,
         }),
     }, { filename });
     function renderOnce() {

@@ -76,8 +76,8 @@ function host(){
   async answer(call,payload=payloadA,{ok=true}={}){call.resolve({ok,json:async()=>payload});await flush();},
   async startBody(call){let resolve;call.resolve({ok:true,json:()=>new Promise(r=>{resolve=r;})});await flush();return async payload=>{resolve(payload);await flush();};},
   async reject(call){call.reject(Error('Owned request failure'));await flush();},
-  async poll(){for(const fn of [...intervals.values()])fn();await flush();},
-  async timeout(){for(const [id,fn]of [...timeouts]){timeouts.delete(id);fn();}await flush();},
+  async poll(){for(const fn of Array.from(intervals.values()))fn();await flush();},
+  async timeout(){for(const [id,fn]of Array.from(timeouts)){timeouts.delete(id);fn();}await flush();},
   async close(){for(const slot of slots)slot?.cleanup?.();slots=[];await flush();assert.equal(intervals.size,0);assert.equal(timeouts.size,0);},
   get writes(){return writes;},get timers(){return{intervals:intervals.size,timeouts:timeouts.size};},
  };

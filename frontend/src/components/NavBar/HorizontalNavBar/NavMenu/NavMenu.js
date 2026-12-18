@@ -29,23 +29,24 @@ const NavMenu = (props) => {
             window.dispatchEvent(new Event('streamio:account-open'));
         });
     }, [closeMenu]);
+    const { renderLabel: renderMenuLabel } = props;
     const renderLabel = React.useMemo(() => ({ ref, className, children }) => (
-        props.renderLabel({
+        renderMenuLabel({
             ref: (node) => { ref.current = node; accountTrigger.current = node; },
             className: classnames(className, { 'active': menuOpen }),
             onClick: popupLabelOnClick,
             expanded: menuOpen,
             children,
         })
-    ), [menuOpen, popupLabelOnClick, props.renderLabel]);
+    ), [menuOpen, popupLabelOnClick, renderMenuLabel]);
     const renderMenu = React.useCallback(() => (
         <NavMenuContent onClick={popupMenuOnClick} onAccountRequested={openAccount} />
-    ), [openAccount]);
+    ), [openAccount, popupMenuOnClick]);
     React.useEffect(() => {
         if (!routeFocused) {
             closeMenu();
         }
-    }, [routeFocused]);
+    }, [routeFocused, closeMenu]);
     return (
         <Popup
             portal={true}

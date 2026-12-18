@@ -59,7 +59,7 @@ const useExternalPlayerCallback = (
         nextSearchParams.delete('position');
         nextSearchParams.delete('lastPlayedUrl');
         setSearchParams(nextSearchParams, { replace: true, state: location.state });
-    }, [urlParams, searchParams, setSearchParams, metaDetails, location.state]);
+    }, [urlParams, searchParams, setSearchParams, metaDetails, location.state, core.transport]);
 };
 
 export default useExternalPlayerCallback;

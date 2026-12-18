@@ -4,7 +4,7 @@ const DAY = 86400000;
 const ART_HOSTS = new Set(['i.scdn.co', 'image-cdn-ak.spotifycdn.com', 'image-cdn-fa.spotifycdn.com']);
 function text(value, limit) {
     return typeof value === 'string' && value.trim() && value.length <= limit &&
-        !/[\u0000-\u001f\u007f]/.test(value) ? value.trim() : null;
+        !/[^\x20-\x7e\x80-\uffff]/.test(value) ? value.trim() : null;
 }
 function url(value, host, path) {
     if (typeof value !== 'string' || value.length > 2048) return null;

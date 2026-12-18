@@ -135,7 +135,7 @@
     reader.onload = () => done();
     reader.onerror = () => done(new Error('An attachment could not be read. Remove it and try again.'));
     reader.onabort = () => done(new Error('Attachment reading was cancelled.'));
-    try { reader.readAsDataURL(file); } catch (_) { reader.onerror(); }
+    try { reader.readAsDataURL(file); } catch { reader.onerror(); }
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();

@@ -99,7 +99,7 @@ function safeLicense(value) {
 }
 
 function escapeArchiveToken(value) {
-  return value.replace(/[+\-!(){}\[\]^"~*?:\\/|&]/g, '\\$&');
+  return value.replace(/[+\-!(){}[\]^"~*?:\\/|&]/g, '\\$&');
 }
 
 function archiveQuery(query, field) {

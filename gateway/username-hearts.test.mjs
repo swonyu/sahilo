@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { createGateway } from './server.mjs';
-import { UserStore, passwordHash, passwordMatches, validUsername } from './store.mjs';
+import { UserStore, passwordHash, validUsername } from './store.mjs';
 import { securityIdentity } from './owner-security.mjs';
 
 const ORIGIN = 'https://sahilo.example';

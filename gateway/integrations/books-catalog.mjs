@@ -32,4 +32,8 @@ export const CURATED_BOOKS = Object.freeze([
 ].map(book => Object.freeze({ ...book, providerId: 'obp', provider: 'Open Book Publishers', format: 'PDF', license: Object.freeze({ label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }),
   rightsNote: 'Credit the author and publisher, link the license, and indicate changes. Third-party material may have separate credits or permissions.' })));
 export const BOOKS = Object.freeze(CURATED_BOOKS.map(book => Object.freeze(applyPublisherPdfLink(book))));
-export const publicBooks = () => BOOKS.map(({ pdfUrl, pdfBytes, pdfSha256, ...book }) => ({ ...book, bytes: pdfBytes }));
+export const publicBooks = () => BOOKS.map(({ pdfBytes, ...book }) => {
+  delete book.pdfUrl;
+  delete book.pdfSha256;
+  return { ...book, bytes: pdfBytes };
+});

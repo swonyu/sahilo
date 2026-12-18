@@ -10,6 +10,7 @@ const useMediaSession = (
     onNextVideoRequested: () => void,
 ) => {
     const { shell } = usePlatform();
+    const { active: shellActive, send: shellSend } = shell;
 
     useEffect(() => {
         if (!('audioSession' in navigator)) return;
@@ -27,8 +28,8 @@ const useMediaSession = (
             navigator.mediaSession.playbackState = playbackState;
         }
 
-        if (shell.active) {
-            shell.send('media.status', {
+        if (shellActive) {
+            shellSend('media.status', {
                 paused: !videoState.loaded || !!videoState.paused,
             });
         }
@@ -38,9 +39,8 @@ const useMediaSession = (
                 navigator.mediaSession.playbackState = 'none';
             }
         };
-    }, [videoState.paused, videoState.loaded]);
+    }, [videoState.paused, videoState.loaded, shellActive, shellSend]);
 
-    const { active: shellActive, send: shellSend } = shell;
     useEffect(() => {
         return () => {
             if (shellActive) {
@@ -71,8 +71,8 @@ const useMediaSession = (
         const metadata = title && mediaSession ? new MediaMetadata({ title, artist, artwork }) : null;
         if (mediaSession) mediaSession.metadata = metadata;
 
-        if (title && shell.active) {
-            shell.send('media.metadata', {
+        if (title && shellActive) {
+            shellSend('media.metadata', {
                 title,
                 artist,
                 artUrl: imageUrl,
@@ -84,7 +84,7 @@ const useMediaSession = (
             // another source, or clear metadata installed by a newer owner.
             if (mediaSession && mediaSession.metadata === metadata) mediaSession.metadata = null;
         };
-    }, [player.metaItem, player.selected]);
+    }, [player.metaItem, player.selected, shellActive, shellSend]);
 
     // Callbacks
     useEffect(() => {
@@ -115,7 +115,11 @@ const useMediaSession = (
 
     useEffect(() => {
         const onMediaStatus = ({ paused }: MediaStatus) => {
-            paused ? onPauseRequested() : onPlayRequested();
+            if (paused) {
+                onPauseRequested();
+            } else {
+                onPlayRequested();
+            }
         };
 
         shell.on('media.status', onMediaStatus);

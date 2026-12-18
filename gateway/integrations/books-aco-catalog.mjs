@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 const snapshot = JSON.parse(gunzipSync(readFileSync(new URL('./data/aco-books.json.gz', import.meta.url)), { maxOutputLength: 48 * 1024 * 1024 }).toString('utf8'));
 const identifier = /^[A-Za-z0-9]+_aco\d{6}$/;
 const languages = Object.freeze({ ar: 'Arabic', en: 'English', fa: 'Persian', fr: 'French', ur: 'Urdu', aa: 'Afar', egy: 'Ancient Egyptian', und: 'Not specified' });
-const text = (value, max) => typeof value === 'string' && value.length <= max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069<>]/.test(value);
+const text = (value, max) => typeof value === 'string' && value.length <= max && !/[^\t\n\r\x20-\x7e\xa0-\uffff]|[\u202a-\u202e\u2066-\u2069<>]/.test(value);
 if (snapshot.source !== 'Arabic Collections Online' || !Array.isArray(snapshot.books) || !snapshot.books.length || snapshot.books.length > 50000 ||
     snapshot.books.length !== snapshot.distinctEditions || !Number.isFinite(Date.parse(snapshot.fetchedAt))) throw new Error('invalid_aco_catalogue');
 const ids = new Set();

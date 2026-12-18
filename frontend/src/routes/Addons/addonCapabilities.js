@@ -34,7 +34,7 @@ function findInstalledAddon(option, addons) {
         try {
             const parsed = new URL(value);
             return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : null;
-        } catch (_) { return null; }
+        } catch { return null; }
     };
     const url = canonicalUrl(option.transportUrl);
     return addons.find((addon) => addon?.installed !== false && canonicalUrl(addon?.transportUrl) &&

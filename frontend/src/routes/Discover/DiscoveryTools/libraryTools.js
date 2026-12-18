@@ -10,7 +10,7 @@ function readLibrary(storage, accountId) {
             const raw = storage.getItem(key);
             if (!raw || raw.length > 4 * 1024 * 1024) continue;
             let records;
-            try { records = JSON.parse(raw)?.items; } catch (_) { continue; }
+            try { records = JSON.parse(raw)?.items; } catch { continue; }
             if (!records || typeof records !== 'object' || Array.isArray(records)) continue;
             for (const item of Object.values(records).slice(0, 5000)) {
                 if (!item || !/^[\w:.-]{1,256}$/.test(item._id) || !['movie', 'series', 'anime'].includes(item.type)) continue;
@@ -20,7 +20,7 @@ function readLibrary(storage, accountId) {
         }
         return [...items.values()].filter((item) => !item.removed || (item.temp === true && item.state?.timeWatched > 0))
             .sort((a, b) => (Date.parse(b.state?.lastWatched || b._mtime) || 0) - (Date.parse(a.state?.lastWatched || a._mtime) || 0));
-    } catch (_) { return []; }
+    } catch { return []; }
 }
 function runtimeMinutes(value) {
     if (typeof value === 'number') return value > 0 && value <= 1440 ? value : null;
@@ -103,7 +103,7 @@ async function loadLibraryMetadata(items, { signal, fetchImpl = fetch } = {}) {
                     links: (Array.isArray(meta.links) ? meta.links : []).filter((link) => link && link.category === 'Cast' && typeof link.name === 'string').slice(0, 200),
                     videos: (Array.isArray(meta.videos) ? meta.videos : []).filter((video) => video && typeof video.id === 'string' && video.id.length <= 256).slice(0, 5000),
                 };
-            } catch (_) { if (!signal?.aborted) failures++; }
+            } catch { if (!signal?.aborted) failures++; }
             finally { clearTimeout(timer); signal?.removeEventListener('abort', abort); }
         }
     };

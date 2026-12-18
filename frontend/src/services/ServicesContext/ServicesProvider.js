@@ -5,11 +5,7 @@ const PropTypes = require('prop-types');
 const ServicesContext = require('./ServicesContext');
 
 const ServicesProvider = ({ services = {}, children }) => {
-    return (
-        <ServicesContext.Provider value={services}>
-            {children}
-        </ServicesContext.Provider>
-    );
+    return React.createElement(ServicesContext.Provider, { value: services }, children);
 };
 
 ServicesProvider.propTypes = {

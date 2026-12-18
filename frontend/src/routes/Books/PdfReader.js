@@ -56,7 +56,7 @@ const PdfReader = ({ book, identity, deviceOnly = false, language, onClose, onSe
         }
         return false;
     }, [clearForSessionChange]);
-    const saveProgress = async (session, number, completed = false) => {
+    const saveProgress = React.useCallback(async (session, number, completed = false) => {
         if (!session?.active || session !== sessionRef.current || !session.tracking || !session.id) return;
         const revision = session.saveRevision = (session.saveRevision || 0) + 1;
         session.completed = completed;
@@ -72,7 +72,7 @@ const PdfReader = ({ book, identity, deviceOnly = false, language, onClose, onSe
             session.lastSavedPage = number;
             setProgress({ status: completed ? 'finished' : 'saved', page: number });
         } catch { if (current()) setProgress({ status: 'unavailable' }); }
-    };
+    }, [identity, book]);
     React.useEffect(() => {
         let disposed = false, loadingTask;
         const prepareController = new AbortController();
@@ -257,7 +257,7 @@ const PdfReader = ({ book, identity, deviceOnly = false, language, onClose, onSe
             if (pdfPage) void (renderTask?.promise || Promise.resolve()).catch(() => { /* Cancellation is expected before page cleanup. */ }).then(() => pdfPage.cleanup());
         };
         // Saving reads only this effect's session; callback identity must not restart rendering.
-    }, [document, page, zoom, renderRevision, checkSessionAfterReaderFailure]);
+    }, [document, page, zoom, renderRevision, checkSessionAfterReaderFailure, saveProgress]);
     const navigatePage = (next) => {
         const session = sessionRef.current;
         if (!document || !session?.active || session.document !== document || !session.stillOwned()) return;

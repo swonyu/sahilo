@@ -14,7 +14,7 @@ const useAnimationFrame = () => {
             cb();
             animationFrameId.current = null;
         });
-    }, []);
+    }, [cancel]);
     return [request, cancel];
 };
 

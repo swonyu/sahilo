@@ -21,7 +21,7 @@ function httpUrl(value) {
     if (value === null || value === undefined || value === '') return '';
     if (typeof value !== 'string' || value.length > 2000) throw new Error('Export metadata is invalid.');
     let url;
-    try { url = new URL(value); } catch (_err) { throw new Error('Export metadata is invalid.'); }
+    try { url = new URL(value); } catch { throw new Error('Export metadata is invalid.'); }
     if ((url.protocol !== 'https:' && url.protocol !== 'http:') || url.username || url.password) throw new Error('Export metadata is invalid.');
     return url.href;
 }
@@ -133,7 +133,7 @@ async function buildClassicEpub(data, expected, signal) {
 }
 function decodeJson(bytes) {
     try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); }
-    catch (_err) { throw new Error('Export is invalid.'); }
+    catch { throw new Error('Export is invalid.'); }
 }
 async function readBoundedJson(res, signal) {
     const declared = Number(res.headers.get('content-length'));
@@ -153,7 +153,7 @@ async function readBoundedJson(res, signal) {
             chunks.push(step.value);
         }
     } catch (err) {
-        try { await reader.cancel(); } catch (_cancelErr) { /* The body is already closed. */ }
+        try { await reader.cancel(); } catch { /* The body is already closed. */ }
         throw err;
     }
     if (!size) throw new Error('Export is invalid.');

@@ -162,7 +162,7 @@ const AddonDetailsModal = ({ transportUrl, onCloseRequest }) => {
                 :
                 null;
         return configureButton && toggleButton ? [cancelButton, configureButton, toggleButton] : configureButton ? [cancelButton, configureButton] : toggleButton ? [cancelButton, toggleButton] : [cancelButton];
-    }, [addonDetails, onCloseRequest, requiresWatchActivityTrust, watchActivityTrusted, readOnly, serverAddons, i18n.language]);
+    }, [onCloseRequest, requiresWatchActivityTrust, watchActivityTrusted, readOnly, serverAddons, i18n.language, t, addonDetails.remoteAddon, addonDetails.localAddon, platform, transportUrl, core.transport]);
     const modalBackground = React.useMemo(() => {
         return addonDetails.remoteAddon?.content.type === 'Ready' ? addonDetails.remoteAddon.content.content.manifest.background : null;
     }, [addonDetails.remoteAddon]);

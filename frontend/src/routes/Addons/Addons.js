@@ -42,7 +42,7 @@ const Addons = () => {
     const toast = useToast();
     const installedAddons = useInstalledAddons(urlParams);
     const remoteAddons = useRemoteAddons(urlParams);
-    const [addonDetailsTransportUrl, setAddonDetailsTransportUrl] = useAddonDetailsTransportUrl(urlParams);
+    const [addonDetailsTransportUrl, setAddonDetailsTransportUrl] = useAddonDetailsTransportUrl();
     const selectInputs = useSelectableInputs(installedAddons, remoteAddons);
     const [filtersModalOpen, openFiltersModal, closeFiltersModal] = useBinaryState(false);
     const [addAddonModalOpen, openAddAddonModal, closeAddAddonModal] = useBinaryState(false);
@@ -61,7 +61,7 @@ const Addons = () => {
                 console.error('Failed to parse addon url:', e);
             }
         }
-    }, [setAddonDetailsTransportUrl]);
+    }, [setAddonDetailsTransportUrl, toast]);
     const addAddonModalButtons = React.useMemo(() => {
         return [
             {
@@ -78,7 +78,7 @@ const Addons = () => {
                 }
             }
         ];
-    }, [addAddonOnSubmit]);
+    }, [addAddonOnSubmit, closeAddAddonModal, t]);
     const [search, setSearch] = React.useState('');
     const searchInputOnChange = React.useCallback((event) => {
         setSearch(event.currentTarget.value);
@@ -103,7 +103,7 @@ const Addons = () => {
                 args: event.dataset.addon,
             }
         });
-    }, [setAddonDetailsTransportUrl]);
+    }, [setAddonDetailsTransportUrl, core.transport]);
     const onAddonUninstall = React.useCallback((event) => {
         core.transport.dispatch({
             action: 'Ctx',
@@ -112,10 +112,10 @@ const Addons = () => {
                 args: event.dataset.addon,
             }
         });
-    }, []);
+    }, [core.transport]);
     const onAddonConfigure = React.useCallback((event) => {
         platform.openExternal(event.dataset.addon.transportUrl.replace('manifest.json', 'configure'));
-    }, []);
+    }, [platform]);
     const onAddonOpen = React.useCallback((event) => {
         setAddonDetailsTransportUrl(event.dataset.addon.transportUrl);
     }, [setAddonDetailsTransportUrl]);
@@ -129,7 +129,7 @@ const Addons = () => {
     React.useLayoutEffect(() => {
         closeAddAddonModal();
         clearSharedAddon();
-    }, [urlParams, queryParams]);
+    }, [urlParams, queryParams, closeAddAddonModal, clearSharedAddon]);
     React.useLayoutEffect(() => {
         setSearch('');
     }, [urlParams]);

@@ -110,7 +110,7 @@ test('full map fails closed and uses earliest expiry for a new key', () => {
 });
 test('HTML username is escaped, bounded, and no submitted password/unknown fields are echoed', () => {
   const f = fixture(); f.busy(8);
-  const result = attempt(f, '\"><script>alert(1)</script>');
+  const result = attempt(f, '"><script>alert(1)</script>');
   assert.match(result.html, /&quot;&gt;&lt;script&gt;/);
   assert.doesNotMatch(result.html, /<script>|NEVER_ECHO_SECRET/);
   const long = attempt(f, 'x'.repeat(300));

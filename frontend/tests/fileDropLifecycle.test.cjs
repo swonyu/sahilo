@@ -113,7 +113,11 @@ test('newer import wins out of order and obsolete failures stay silent', async (
         const pending = deferred();
         const old = h.reader.read(file({ name: 'old.srt', arrayBuffer: () => pending.promise }).value);
         await h.reader.read(file({ name: 'new.srt' }).value);
-        rejectOld ? pending.reject(Error('old')) : pending.resolve(payload());
+        if (rejectOld) {
+            pending.reject(Error('old'));
+        } else {
+            pending.resolve(payload());
+        }
         await old;
         assert.deepEqual(h.received.map(([item]) => item.name), ['new.srt']);
         assert.deepEqual(h.errors, []);
@@ -126,7 +130,11 @@ test('explicit reader cancellation and consumer selection cancellation suppress 
         const h = harness({ captureReadGuard: () => () => active });
         const pending = deferred();
         const operation = h.reader.read(file({ arrayBuffer: () => pending.promise }).value);
-        cancelReader ? h.reader.cancel() : active = false;
+        if (cancelReader) {
+            h.reader.cancel();
+        } else {
+            active = false;
+        }
         pending.resolve(payload());
         await operation;
         assert.equal(h.received.length, 0);

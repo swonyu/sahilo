@@ -35,7 +35,7 @@ function DeploymentWarning() {
                     setElapsed(0);
                     setUnavailable(false);
                 }
-            } catch (_) { if (!stopped) setUnavailable(true); }
+            } catch { if (!stopped) setUnavailable(true); }
             finally { clearTimeout(timeout); busy = false; }
         };
         const visible = () => { if (!document.hidden) poll(); };

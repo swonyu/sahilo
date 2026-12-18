@@ -22,6 +22,8 @@ const map = (discover) => ({
         discover.catalog
 });
 
+const modelDependencies = ['ctx'];
+
 const useDiscover = (urlParams, queryParams) => {
     const core = useCore();
     const loadNextPage = React.useCallback(() => {
@@ -31,7 +33,7 @@ const useDiscover = (urlParams, queryParams) => {
                 action: 'LoadNextPage'
             }
         }, 'discover');
-    }, []);
+    }, [core.transport]);
     const action = React.useMemo(() => {
         if (typeof urlParams.transportUrl === 'string' && typeof urlParams.type === 'string' && typeof urlParams.catalogId === 'string') {
             const { hostname } = UrlUtils.parse(urlParams.transportUrl);
@@ -68,7 +70,7 @@ const useDiscover = (urlParams, queryParams) => {
             action: 'Unload'
         };
     }, [urlParams, queryParams]);
-    const discover = useModelState({ model: 'discover', action, map, deps: ['ctx'] });
+    const discover = useModelState({ model: 'discover', action, map, deps: modelDependencies });
     return [discover, loadNextPage];
 };
 
